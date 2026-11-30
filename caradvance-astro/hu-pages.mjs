@@ -322,7 +322,7 @@ const PICK_JSON = JSON.stringify(Object.fromEntries(PICKS.map(c => [c.n, [c.p, c
 const VIP = `<main id="ca-vipp" data-dm-skip="1">
 <header class="vp-top"><div class="vp-wrap vp-top-in">
   <a class="vp-logo" href="/vip/"><span class="vp-g">CARADVANCE</span><i>VIP</i></a>
-  <nav class="vp-nav"><a href="#szolgaltatas">Szolgáltatás</a><a href="#alkalmak">Alkalmak</a><a href="#flotta">Flotta</a><a href="#foglalas">Foglalás</a></nav>
+  <nav class="vp-nav"><a href="#flotta">Flotta</a><a href="#alkalmak">Alkalmak</a><a href="#foglalas">Foglalás</a></nav>
   <a class="vp-back" href="/">← caradvance.hu</a>
 </div></header>
 <section class="vp-hero">
@@ -354,10 +354,7 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
   <div class="vp-marq" aria-label="${OCC.map(o => o[0]).join(', ')}"><div class="vp-marq-in"><div class="vp-marq-row">${OCC.map(([t]) => `<span>${t}</span><i aria-hidden="true"></i>`).join('')}</div><div class="vp-marq-row" aria-hidden="true">${OCC.map(([t]) => `<span>${t}</span><i aria-hidden="true"></i>`).join('')}</div></div></div>
   <p class="vp-occnote">Bármelyik autónk bármelyik alkalomra bérelhető.</p>
 </div></section>
-<section class="vp-perks" id="szolgaltatas"><div class="vp-wrap vp-perks-in">
-  ${[['cal', 'Napi bérlés', 'Egy napra, egy hétvégére vagy egy hétre'], ['user', 'Személyes kapcsolattartó', 'Egy név, egy telefonszám — végig'], ['spark', 'Egyedi ajánlat', 'Az autót és az átvételt hozzád igazítjuk'], ['lock', 'Diszkréció', 'Csendes, gyors és megbízható ügyintézés']]
-    .map(([i, t, d]) => `<div class="vp-perk"><span class="vp-ic">${svg(IC[i], 24)}</span><b>${t}</b><span>${d}</span></div>`).join('')}
-</div></section>
+
 <section class="vp-sec vp-how"><div class="vp-wrap">
   <div class="vp-ey">Hogyan működik</div><h2>Három lépés a kulcsig</h2>
   <ol class="vp-steps">
