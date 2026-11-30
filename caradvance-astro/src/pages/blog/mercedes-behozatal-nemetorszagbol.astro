@@ -3,60 +3,154 @@ import Base from '../../layouts/Base.astro';
 import BlogPost from '../../components/BlogPost.astro';
 const lang = 'hu';
 const slug = 'mercedes-behozatal-nemetorszagbol';
-const title = 'Mercedes behozatal Németországból — E-osztály, Vito, Sprinter vásárlás';
-const lead = 'A Mercedes a német piac egyik legjobban dokumentált márkája. Megnézzük, melyik modell kinek való, és hogyan hozz be biztonságosan E-osztályt, Vitót vagy Sprintert.';
-const description = 'Mercedes behozatal Németországból 2026: E-osztály, C-osztály, Vito és Sprinter vásárlás. Melyik modell éri meg, mennyibe kerül a behozatal, és mire figyelj? Kulcsrakész import a CarAdvance-szal.';
+const title = 'Mercedes behozatal Németországból — költségek, regisztrációs adó, modellek';
+const lead = 'Mennyibe kerül ma egy Németországból behozott Mercedes? Kiszámolt regisztrációs adó C-, E-osztályra és GLC-re, a Vito és a Sprinter adózása, és a vásárlás buktatói.';
+const description = 'Mercedes behozatal Németországból 2026: kiszámolt regisztrációs adó C-, E-osztályra és GLC-re, Vito és Sprinter import, költségtábla, ellenőrzési lista és GYIK.';
+const faqs = [
+  ['Mennyi egy behozott Mercedes regisztrációs adója 2026-ban?', 'A teljesítménytől, a környezetvédelmi osztálytól és az autó korától függ. Egy 2020 utáni, 141–180 kW-os modern dízel (például C 220 d, E 220 d, GLC 220 d) alapadója 188 000 Ft; egy 3 éves példánynál a korkedvezmény után kb. 116 600 Ft.'],
+  ['Kell regisztrációs adót fizetni a Vito vagy a Sprinter után?', 'A regisztrációs adó a személygépkocsikat, lakóautókat és motorkerékpárokat terheli. A zárt furgon (tehergépkocsi, N1) kivitelű Vito és Sprinter jellemzően nem tartozik ide, a személyszállító (Tourer, M1) változat viszont igen. A pontos besorolást a forgalmi engedély alapján előre ellenőrizzük.'],
+  ['Elektromos Mercedes behozatalakor mennyi a regadó?', 'A tisztán elektromos (5E) személyautók — például az EQE, EQS, EQA vagy EQB — mentesek a regisztrációs adó és a vagyonszerzési illeték alól is.'],
+  ['Mennyi idő egy Mercedes behozatala?', 'Ha megvan a kiválasztott autó, a vásárlás, a szállítás és a honosítás jellemzően 5–14 nap. A konkrét autóra pontos időtervet adunk.'],
+  ['Lízingelhető a behozott Mercedes?', 'Igen, magánszemélyként és cégként is, forint vagy euró alapon. A becsült havi részletet a lízingkalkulátorral számolhatod ki.'],
+];
+const faqJson = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 <Base lang={lang} path={`/blog/${slug}`} title={`${title} | CarAdvance`} description={description}>
   <BlogPost slug={slug} title={title} lead={lead} related={["bmw-x5-vasarlas-behozatal","auto-behozatal-nemetorszagbol"]}>
-    <div class="bp-tldr">
-      <h3>Röviden</h3>
-      <p>A <strong>Mercedes</strong> a német használtautó-piac egyik legkeresettebb és legjobban dokumentált márkája — a szedánoktól a haszonjárművekig. Az <strong>E-osztály</strong> a nagy futású, kényelmes limuzint keresőknek ideális, a <strong>Vito</strong> és a <strong>Sprinter</strong> pedig a vállalkozásoknak. Behozva gyakran jobb ár-érték arányt kapsz, mint itthon — a CarAdvance pedig a keresést, az ellenőrzést, a szállítást és a honosítást is intézi.</p>
-    </div>
+    <section data-hu-only>
+      <div class="bp-tldr">
+        <h3>Röviden</h3>
+        <p>Egy <strong>Németországból behozott Mercedes</strong> végső ára a vételárból, a szállításból, a <strong>regisztrációs adóból</strong>, a vagyonszerzési illetékből és a honosításból áll össze. A 2020 után gyártott, modern dízel C-, E-osztály és GLC regadója meglepően alacsony: <strong>188 000 Ft alapadó</strong>, amit az autó kora tovább csökkent. A zárt furgon Vito és Sprinter jellemzően nem regadóköteles, az elektromos EQ-modellek pedig adómentesek. A CarAdvance a keresést, a helyszíni ellenőrzést, a szállítást és a honosítást is intézi.</p>
+      </div>
 
-    <p>Kevés márka tartja olyan jól az értékét és a minőségi imázsát, mint a Mercedes. A német piacon hatalmas a kínálat belőle, jól karbantartott, szervizkönyves példányokból. Ebben az útmutatóban megnézzük, melyik <strong>Mercedes modell</strong> kinek való, és hogyan zajlik a biztonságos <strong>behozatal Németországból</strong>.</p>
+      <p>A Mercedes a német használtautó-piac egyik legnagyobb kínálatú márkája: sok a szervizkönyves, márkaszervizben karbantartott, gazdagon felszerelt példány a cégflottákból és a lízingből visszatérő autók közül. Ebben az útmutatóban <strong>modellenként kiszámoljuk a 2026-os regisztrációs adót</strong>, megmutatjuk, mi kerül pénzbe a <strong>Mercedes behozatal Németországból</strong> során, és mire figyelj, hogy ne járj rosszul. Az általános folyamatot az <a href="/blog/auto-behozatal-nemetorszagbol/">autó behozatal Németországból</a> útmutatónk írja le — itt a Mercedes-specifikus részletekre koncentrálunk.</p>
 
-    <h2>Melyik Mercedes modell való neked?</h2>
-    <table>
-      <thead><tr><th>Modell</th><th>Kinek ajánljuk</th></tr></thead>
-      <tbody>
-        <tr><td><strong>C-osztály</strong></td><td>Prémium középkategória kompaktabb méretben — remek első Mercedes, városba és hosszú útra egyaránt.</td></tr>
-        <tr><td><strong>E-osztály</strong> (pl. E 220 d)</td><td>A klasszikus üzleti limuzin: kényelmes, takarékos dízel, ideális sok autópályás futásra.</td></tr>
-        <tr><td><strong>GLC / GLE</strong> (SUV)</td><td>Aki magasabb üléspozíciót, teret és összkerékhajtást szeretne prémium kivitelben.</td></tr>
-        <tr><td><strong>Vito</strong></td><td>Vállalkozásoknak: sokoldalú kishaszongépjármű személyszállításra és áruszállításra is.</td></tr>
-        <tr><td><strong>Sprinter</strong></td><td>Nagyobb raktér, flottákhoz és fuvarozáshoz — a kategória referenciája.</td></tr>
-      </tbody>
-    </table>
+      <h2>Melyik Mercedes modellt érdemes behozni?</h2>
+      <table>
+        <thead><tr><th>Modell</th><th>Kinek való</th><th>Jellemző behozott motor</th></tr></thead>
+        <tbody>
+          <tr><td><strong>C-osztály</strong> (W206, 2021-től)</td><td>Első prémium autónak, városba és hosszú útra egyaránt.</td><td>C 220 d, C 300 e (plug-in hibrid)</td></tr>
+          <tr><td><strong>E-osztály</strong> (W214, 2023-tól; W213 előtte)</td><td>Klasszikus üzleti limuzin és kombi: kényelmes, takarékos dízel sok autópályás futásra.</td><td>E 220 d, E 300 e (plug-in hibrid)</td></tr>
+          <tr><td><strong>GLC</strong> (X254, 2022-től)</td><td>Aki magasabb üléspozíciót, nagyobb csomagteret és összkerékhajtást szeretne.</td><td>GLC 220 d 4MATIC, GLC 300 e</td></tr>
+          <tr><td><strong>GLE / S-osztály</strong></td><td>Felső kategória — itt a legnagyobb a különbség a német és a hazai kínálat között.</td><td>GLE 350 de, S 350 d</td></tr>
+          <tr><td><strong>Vito</strong></td><td>Vállalkozásoknak: áruszállításra (furgon) vagy 8–9 fős személyszállításra (Tourer).</td><td>116 CDI, 119 CDI, eVito</td></tr>
+          <tr><td><strong>Sprinter</strong></td><td>Nagyobb raktér, flották, fuvarozás, lakóautó-alap.</td><td>314 / 317 / 319 CDI, eSprinter</td></tr>
+        </tbody>
+      </table>
 
-    <div class="bp-key">
-      <h3>Dízel vagy benzin?</h3>
-      <p>A sokat futó E-osztályhoz és a haszonjárművekhez (Vito, Sprinter) jellemzően a <strong>dízel</strong> a gazdaságos választás. Városi, kevesebbet futó autónál a benzin vagy a hibrid is szóba jöhet. A pontos döntés a futásigényedtől és az üzemeltetési profiltól függ — ebben szívesen segítünk.</p>
-    </div>
+      <h2>Regisztrációs adó Mercedesre 2026-ban — kiszámolt példák</h2>
+      <p>2025. március 1. óta a regisztrációs adót a <strong>motor teljesítménye (kW)</strong>, a <strong>környezetvédelmi osztály</strong> és az autó <strong>kora</strong> alapján számolja a NAV. A legtöbb behozott Mercedes 2020 utáni, Euro 6-os autó, így a legkedvezőbb oszlopba esik. A fizetendő adó = alapadó × korkedvezmény-szorzó.</p>
+      <table>
+        <thead><tr><th>Példa</th><th>Teljesítmény</th><th>Alapadó 2026</th><th>Kor</th><th>Szorzó</th><th>Fizetendő regadó</th></tr></thead>
+        <tbody>
+          <tr><td>C 220 d / E 220 d / GLC 220 d (dízel)</td><td>141–180 kW</td><td>188 000 Ft</td><td>1 éves (7–12. hónap)</td><td>0,82</td><td><strong>kb. 154 200 Ft</strong></td></tr>
+          <tr><td>C 220 d / E 220 d / GLC 220 d (dízel)</td><td>141–180 kW</td><td>188 000 Ft</td><td>3 éves (31–36. hónap)</td><td>0,62</td><td><strong>kb. 116 600 Ft</strong></td></tr>
+          <tr><td>E 220 d (dízel)</td><td>141–180 kW</td><td>188 000 Ft</td><td>5 éves (61–72. hónap)</td><td>0,41</td><td><strong>kb. 77 100 Ft</strong></td></tr>
+          <tr><td>C 300 e / E 300 e / GLC 300 e (plug-in hibrid)</td><td>a forgalmi P.2 rovata szerint: 141–180 kW vagy 181–250 kW</td><td>188 000 vagy 282 000 Ft</td><td>2 éves (19–24. hónap)</td><td>0,72</td><td><strong>kb. 135 400 vagy 203 000 Ft</strong></td></tr>
+          <tr><td>EQE, EQS, EQA, EQB (tisztán elektromos)</td><td>—</td><td>0 Ft</td><td>bármely</td><td>—</td><td><strong>0 Ft</strong></td></tr>
+        </tbody>
+      </table>
+      <p>Az autó pontos kW-értékét a német forgalmi engedély (Zulassungsbescheinigung Teil I) P.2 rovata mutatja; ez alapján kell a sávot kiválasztani. A teljes adótáblát és a havi bontású korkedvezményt a <a href="/blog/regisztracios-ado-2026/">regisztrációs adó 2026</a> cikkünkben találod, a konkrét autóra pedig a <a href="/honositas-kalkulator/">honosítás kalkulátor</a> számol.</p>
 
-    <h2>Mennyibe kerül egy behozott Mercedes?</h2>
-    <p>A végső ár a vételárból és a behozatal tételeiből áll össze: szállítás, a magyar regisztrációs adó (a motor és a környezetvédelmi besorolás alapján), az esetleges áfa, valamint a honosítás. Haszonjárműveknél (Vito, Sprinter) az áfa kezelése külön figyelmet igényel, mert ezek gyakran áfás konstrukcióban mozognak. Mindig a „kapun belüli", forgalomba helyezett árral számolj — erre autóra szabott, tételes kalkulációt adunk. A folyamat részleteit az <a href="/blog/auto-behozatal-nemetorszagbol">import útmutatónkban</a> írtuk le.</p>
+      <blockquote>Régebbi, rosszabb környezetvédelmi besorolású Mercedesnél (például egy 2010 körüli Euro 5-ös dízelnél) a regadó alapja a többszöröse lehet. Ilyen autónál mindig kérj előzetes kalkulációt, mielőtt foglalót fizetsz.</blockquote>
 
-    <blockquote>A regisztrációs adó és az áfa a konkrét Mercedestől és a mindenkori szabályozástól függ. Egy E 220 d és egy Sprinter végösszege teljesen más logika szerint alakul — kérj pontos, autóra szabott kalkulációt.</blockquote>
+      <h2>Vito és Sprinter behozatal — mire figyelj?</h2>
+      <ul>
+        <li><strong>Furgon vagy személyszállító?</strong> A regisztrációs adó a személygépkocsit terheli. A zárt furgon (N1, tehergépkocsi) kivitel jellemzően nem regadóköteles, a Vito Tourer / személyszállító (M1) viszont igen — ugyanazzal a kW-alapú táblával.</li>
+        <li><strong>Áfa.</strong> Haszonjárművet gyakran áfás számlával árulnak; cégként az áfa sok esetben visszaigényelhető. Ezt még a vásárlás előtt tisztázzuk.</li>
+        <li><strong>Valós használat.</strong> A sokat futott, flottás Sprintereknél a raktér, a kuplung, a futómű és a karosszéria állapota fontosabb, mint a kilométeróra.</li>
+        <li><strong>Elektromos változat.</strong> Az eVito és az eSprinter városi kiszállításra jó választás lehet; a töltési lehetőségeket előre gondold végig.</li>
+      </ul>
 
-    <h2>Mire figyelj Mercedes vásárlásakor?</h2>
-    <ul>
-      <li><strong>Szervizkönyv.</strong> A hiánytalan Mercedes szervizmúlt sokat ér, és a hosszú távú megbízhatóság alapja.</li>
-      <li><strong>Dízel részecskeszűrő és befecskendezés.</strong> Sokat futott dízeleknél érdemes ellenőriztetni.</li>
-      <li><strong>Haszonjárműnél a raktér és a futott km.</strong> A Vito/Sprinter gyakran intenzív használatban van — a valós állapot a döntő.</li>
-      <li><strong>Felszereltség.</strong> A német példányok gazdagabb kivitelben készültek; a valódiságot érdemes visszaigazolni.</li>
-      <li><strong>Teljes költség.</strong> A behozatal minden tételével kalkulálj.</li>
-    </ul>
+      <h2>Mennyibe kerül egy behozott Mercedes? A teljes költség</h2>
+      <table>
+        <thead><tr><th>Tétel</th><th>Mit tartalmaz?</th></tr></thead>
+        <tbody>
+          <tr><td>Vételár</td><td>A német kereskedő vagy magáneladó ára. Kereskedésből áfás, magánszemélytől jellemzően áfamentes.</td></tr>
+          <tr><td>Szállítás</td><td>Tréleres szállítás biztosítással, az autótól és a helyszíntől függően.</td></tr>
+          <tr><td>Regisztrációs adó</td><td>A fenti táblázat szerint; elektromosnál 0 Ft.</td></tr>
+          <tr><td>Vagyonszerzési illeték</td><td>kW és kor alapján; elektromos autónál nem fizetendő. Kiszámolja az <a href="/atiras-kalkulator/">illetékkalkulátor</a>.</td></tr>
+          <tr><td>Vizsgák és okmányok</td><td>Eredetiségvizsgálat, honosítási műszaki vizsga, forgalmi, törzskönyv, rendszám.</td></tr>
+          <tr><td>Ügyintézés</td><td>Keresés, leinformálás, helyszíni ellenőrzés, tárgyalás és honosítás — egy csomagban.</td></tr>
+        </tbody>
+      </table>
+      <p>Mindig a <strong>„kapun belüli”, forgalomba helyezett árral</strong> számolj, ne csak a német hirdetési árral. Mi minden autóra tételes, előre rögzített ajánlatot adunk — a részleteket az <a href="/auto-rendeles/">autóbehozatal Németországból</a> oldalon találod.</p>
 
-    <h2>Finanszírozható a behozott Mercedes?</h2>
-    <p>Igen — magánszemélyként és cégként is. A haszonjárművek (Vito, Sprinter) kifejezetten népszerűek céges lízingben az adóelőnyök miatt. A becsült havi részletet a <a href="/finanszirozas-lizing#kalkulator">lízingkalkulátorral</a> számolhatod ki, a céges konstrukciókról pedig hamarosan külön cikkben is írunk. Addig nézd meg az <a href="/blog/auto-lizing-maganszemelykent">autó lízing útmutatónkat</a>.</p>
+      <h2>Mire figyelj Mercedes vásárlásakor?</h2>
+      <ul>
+        <li><strong>Digitális szervizmúlt.</strong> A Mercedes szervizadatai a márkaszervizben lekérdezhetők — a hiánytalan előélet sokat ér, és a kilométeróra valódiságát is igazolja.</li>
+        <li><strong>Dízel részecskeszűrő és AdBlue-rendszer.</strong> Sokat futott dízeleknél (220 d, Vito, Sprinter) érdemes külön ellenőriztetni.</li>
+        <li><strong>Légrugózás (AIRMATIC).</strong> E-osztálynál, GLE-nél és S-osztálynál a légrugók állapota drága tétel lehet.</li>
+        <li><strong>Felszereltség.</strong> A német példányok gyakran gazdagon felszereltek (AMG Line, Burmester, MBUX csomagok); a valóságot az alvázszám alapján visszaigazoljuk.</li>
+        <li><strong>Lízingből visszatérő autók.</strong> 3–4 éves, egy tulajdonosos céges autók — jó ár-érték, de a karosszéria apró sérüléseit érdemes felmérni.</li>
+      </ul>
+      <p>Az ellenőrzés teljes listáját a <a href="/blog/nemet-hasznaltauto-vasarlas/">német használtautó vásárlás</a> útmutatónk tartalmazza.</p>
 
-    <h2>Hogyan segít a CarAdvance?</h2>
-    <p>A teljes folyamatot kulcsrakészen intézzük: felkutatjuk a megfelelő Mercedest a német piacon, a helyszínen ellenőrizzük, lebonyolítjuk a vásárlást, megszervezzük a szállítást, és elvégezzük a honosítást. Kérj ajánlatot a <a href="/auto-rendeles">behozatal oldalon</a>, vagy gyári, egyedi konfigurációhoz nézd meg az <a href="/egyedi-auto-rendeles">egyedi autó rendelést</a>.</p>
+      <h2>Új Mercedes rendelése Németországból</h2>
+      <p>Ha nem használt, hanem gyári, egyedi konfigurációjú autót szeretnél, a <a href="/mercedes-konfigurator/">Mercedes konfigurátorunkban</a> összeállíthatod, és német áron rendeljük meg neked. Az összes márkát az <a href="/egyedi-auto-rendeles/">egyedi autó rendelés</a> oldalon találod.</p>
 
-    <h2>Gyakori kérdések</h2>
-    <details class="bp-faq"><summary>Melyik a legnépszerűbb behozott Mercedes?</summary><p>A magánvevőknél az E-osztály (pl. E 220 d) és a C-osztály vezet, a vállalkozásoknál a Vito és a Sprinter. A választás a használati céltól függ.</p></details>
-    <details class="bp-faq"><summary>Haszonjárművet (Vito, Sprinter) is tudtok hozni?</summary><p>Igen, rendszeresen. A haszonjárműveknél az áfa kezelése és a raktér-kialakítás fontos szempont — ezt előre tisztázzuk.</p></details>
-    <details class="bp-faq"><summary>Mennyi idő egy Mercedes behozatala?</summary><p>A kiválasztott autótól és a honosítás ütemétől függ, jellemzően néhány héten belül forgalomba helyezhető. A konkrét autóra időtervet adunk.</p></details>
-    <details class="bp-faq"><summary>Lízingelhető a behozott Mercedes?</summary><p>Igen, forint vagy euró alapon egyaránt. Számolj a <a href="/finanszirozas-lizing#kalkulator">lízingkalkulátorral</a> a becsült havi részletért.</p></details>
+      <h2>Finanszírozható a behozott Mercedes?</h2>
+      <p>Igen — magánszemélyként és cégként is. A Vito és a Sprinter kifejezetten népszerű céges lízingben. A becsült havi részletet a <a href="/finanszirozas-lizing#kalkulator">lízingkalkulátorral</a> számolhatod ki; a részletekért nézd meg az <a href="/blog/auto-lizing-maganszemelykent/">autó lízing magánszemélyként</a> útmutatónkat.</p>
+
+      <h2>Hogyan segít a CarAdvance?</h2>
+      <p>A teljes <strong>Mercedes importot</strong> kulcsrakészen intézzük: felkutatjuk a megfelelő autót a német piacon, a helyszínen ellenőrizzük, lebonyolítjuk a vásárlást, megszervezzük a szállítást, és elvégezzük a honosítást. Magánszemélyként akár 19%-os német áfával is vásárolhatsz a Caradvance GmbH-tól. Kérj ajánlatot a <a href="/auto-rendeles/">behozatal oldalon</a>.</p>
+
+      <h2>Gyakori kérdések</h2>
+      {faqs.map(([q, a]) => (
+        <details class="bp-faq"><summary>{q}</summary><p>{a}</p></details>
+      ))}
+      <script type="application/ld+json" set:html={JSON.stringify(faqJson)}></script>
+    </section>
+    <section data-xl-only>
+      <div class="bp-tldr">
+        <h3>Röviden</h3>
+        <p>A <strong>Mercedes</strong> a német használtautó-piac egyik legkeresettebb és legjobban dokumentált márkája — a szedánoktól a haszonjárművekig. Az <strong>E-osztály</strong> a nagy futású, kényelmes limuzint keresőknek ideális, a <strong>Vito</strong> és a <strong>Sprinter</strong> pedig a vállalkozásoknak. Behozva gyakran jobb ár-érték arányt kapsz, mint itthon — a CarAdvance pedig a keresést, az ellenőrzést, a szállítást és a honosítást is intézi.</p>
+      </div>
+
+      <p>Kevés márka tartja olyan jól az értékét és a minőségi imázsát, mint a Mercedes. A német piacon hatalmas a kínálat belőle, jól karbantartott, szervizkönyves példányokból. Ebben az útmutatóban megnézzük, melyik <strong>Mercedes modell</strong> kinek való, és hogyan zajlik a biztonságos <strong>behozatal Németországból</strong>.</p>
+
+      <h2>Melyik Mercedes modell való neked?</h2>
+      <table>
+        <thead><tr><th>Modell</th><th>Kinek ajánljuk</th></tr></thead>
+        <tbody>
+          <tr><td><strong>C-osztály</strong></td><td>Prémium középkategória kompaktabb méretben — remek első Mercedes, városba és hosszú útra egyaránt.</td></tr>
+          <tr><td><strong>E-osztály</strong> (pl. E 220 d)</td><td>A klasszikus üzleti limuzin: kényelmes, takarékos dízel, ideális sok autópályás futásra.</td></tr>
+          <tr><td><strong>GLC / GLE</strong> (SUV)</td><td>Aki magasabb üléspozíciót, teret és összkerékhajtást szeretne prémium kivitelben.</td></tr>
+          <tr><td><strong>Vito</strong></td><td>Vállalkozásoknak: sokoldalú kishaszongépjármű személyszállításra és áruszállításra is.</td></tr>
+          <tr><td><strong>Sprinter</strong></td><td>Nagyobb raktér, flottákhoz és fuvarozáshoz — a kategória referenciája.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="bp-key">
+        <h3>Dízel vagy benzin?</h3>
+        <p>A sokat futó E-osztályhoz és a haszonjárművekhez (Vito, Sprinter) jellemzően a <strong>dízel</strong> a gazdaságos választás. Városi, kevesebbet futó autónál a benzin vagy a hibrid is szóba jöhet. A pontos döntés a futásigényedtől és az üzemeltetési profiltól függ — ebben szívesen segítünk.</p>
+      </div>
+
+      <h2>Mennyibe kerül egy behozott Mercedes?</h2>
+      <p>A végső ár a vételárból és a behozatal tételeiből áll össze: szállítás, a magyar regisztrációs adó (a motor és a környezetvédelmi besorolás alapján), az esetleges áfa, valamint a honosítás. Haszonjárműveknél (Vito, Sprinter) az áfa kezelése külön figyelmet igényel, mert ezek gyakran áfás konstrukcióban mozognak. Mindig a „kapun belüli", forgalomba helyezett árral számolj — erre autóra szabott, tételes kalkulációt adunk. A folyamat részleteit az <a href="/blog/auto-behozatal-nemetorszagbol">import útmutatónkban</a> írtuk le.</p>
+
+      <blockquote>A regisztrációs adó és az áfa a konkrét Mercedestől és a mindenkori szabályozástól függ. Egy E 220 d és egy Sprinter végösszege teljesen más logika szerint alakul — kérj pontos, autóra szabott kalkulációt.</blockquote>
+
+      <h2>Mire figyelj Mercedes vásárlásakor?</h2>
+      <ul>
+        <li><strong>Szervizkönyv.</strong> A hiánytalan Mercedes szervizmúlt sokat ér, és a hosszú távú megbízhatóság alapja.</li>
+        <li><strong>Dízel részecskeszűrő és befecskendezés.</strong> Sokat futott dízeleknél érdemes ellenőriztetni.</li>
+        <li><strong>Haszonjárműnél a raktér és a futott km.</strong> A Vito/Sprinter gyakran intenzív használatban van — a valós állapot a döntő.</li>
+        <li><strong>Felszereltség.</strong> A német példányok gazdagabb kivitelben készültek; a valódiságot érdemes visszaigazolni.</li>
+        <li><strong>Teljes költség.</strong> A behozatal minden tételével kalkulálj.</li>
+      </ul>
+
+      <h2>Finanszírozható a behozott Mercedes?</h2>
+      <p>Igen — magánszemélyként és cégként is. A haszonjárművek (Vito, Sprinter) kifejezetten népszerűek céges lízingben az adóelőnyök miatt. A becsült havi részletet a <a href="/finanszirozas-lizing#kalkulator">lízingkalkulátorral</a> számolhatod ki, a céges konstrukciókról pedig hamarosan külön cikkben is írunk. Addig nézd meg az <a href="/blog/auto-lizing-maganszemelykent">autó lízing útmutatónkat</a>.</p>
+
+      <h2>Hogyan segít a CarAdvance?</h2>
+      <p>A teljes folyamatot kulcsrakészen intézzük: felkutatjuk a megfelelő Mercedest a német piacon, a helyszínen ellenőrizzük, lebonyolítjuk a vásárlást, megszervezzük a szállítást, és elvégezzük a honosítást. Kérj ajánlatot a <a href="/auto-rendeles">behozatal oldalon</a>, vagy gyári, egyedi konfigurációhoz nézd meg az <a href="/egyedi-auto-rendeles">egyedi autó rendelést</a>.</p>
+
+      <h2>Gyakori kérdések</h2>
+      <details class="bp-faq"><summary>Melyik a legnépszerűbb behozott Mercedes?</summary><p>A magánvevőknél az E-osztály (pl. E 220 d) és a C-osztály vezet, a vállalkozásoknál a Vito és a Sprinter. A választás a használati céltól függ.</p></details>
+      <details class="bp-faq"><summary>Haszonjárművet (Vito, Sprinter) is tudtok hozni?</summary><p>Igen, rendszeresen. A haszonjárműveknél az áfa kezelése és a raktér-kialakítás fontos szempont — ezt előre tisztázzuk.</p></details>
+      <details class="bp-faq"><summary>Mennyi idő egy Mercedes behozatala?</summary><p>A kiválasztott autótól és a honosítás ütemétől függ, jellemzően néhány héten belül forgalomba helyezhető. A konkrét autóra időtervet adunk.</p></details>
+      <details class="bp-faq"><summary>Lízingelhető a behozott Mercedes?</summary><p>Igen, forint vagy euró alapon egyaránt. Számolj a <a href="/finanszirozas-lizing#kalkulator">lízingkalkulátorral</a> a becsült havi részletért.</p></details>
+    </section>
   </BlogPost>
 </Base>

@@ -33,7 +33,7 @@ const articleJson = {
   description: lead,
   image: SITE + post.image,
   datePublished: post.dateISO,
-  dateModified: post.dateISO,
+  dateModified: post.updatedISO ?? post.dateISO,
   inLanguage: 'hu-HU',
   keywords: post.keywords,
   articleSection: cat.label,

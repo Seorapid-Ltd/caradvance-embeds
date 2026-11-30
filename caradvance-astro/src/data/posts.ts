@@ -30,6 +30,7 @@ export type Post = {
   title: string;         // kártya- és listacím
   excerpt: string;       // rövid összefoglaló a kártyán
   dateISO: string;       // YYYY-MM-DD
+  updatedISO?: string;   // utolsó érdemi frissítés (dateModified), ha eltér
   readingMin: number;    // olvasási idő (perc)
   image: string;         // borítókép URL
   keywords: string;      // fő kulcsszavak (SEO)
@@ -219,12 +220,13 @@ export const POSTS: Post[] = [
   {
     slug: 'mercedes-behozatal-nemetorszagbol',
     cat: 'markak',
-    title: 'Mercedes behozatal Németországból — E-osztály, Vito, Sprinter vásárlás',
-    excerpt: 'A Mercedes a német piac egyik legjobban dokumentált márkája. Megnézzük, melyik modell kinek való, és hogyan hozz be biztonságosan E-osztályt, Vitót vagy Sprintert.',
+    title: 'Mercedes behozatal Németországból — költségek, regisztrációs adó, modellek',
+    excerpt: 'Mennyibe kerül ma egy Németországból behozott Mercedes? Kiszámolt regisztrációs adó C-, E-osztályra és GLC-re, a Vito és a Sprinter adózása, és a vásárlás buktatói.',
     dateISO: '2026-08-23',
+    updatedISO: '2026-11-30',
     readingMin: 7,
     image: '/cover-mercedes-behozatal-nemetorszagbol.webp',
-    keywords: 'eladó mercedes, mercedes vito eladó, mercedes sprinter eladó, mercedes e 220 cdi, mercedes behozatal',
+    keywords: 'mercedes behozatal németországból, mercedes import, mercedes regisztrációs adó, mercedes vito behozatal, mercedes sprinter behozatal, e 220 d',
   },
   {
     slug: 'bmw-x5-vasarlas-behozatal',
@@ -333,8 +335,9 @@ export const POSTS: Post[] = [
     excerpt: 'A tartós bérlet egyetlen havi díjba csomagol mindent a szervizről a biztosításig. Megnézzük, mikor jobb választás, mint a vásárlás vagy a lízing.',
     dateISO: '2026-08-22',
     readingMin: 7,
+    updatedISO: '2026-11-30',
     image: '/cover-hosszu-tavu-autoberles.webp',
-    keywords: 'hosszú távú autóbérlés, tartós autóbérlés, tartós bérlet, prémium autóbérlés',
+    keywords: 'hosszú távú autóbérlés, hosszútávú autóbérlés, tartós autóbérlés, tartós bérlet, prémium autóbérlés',
   },
 ];
 

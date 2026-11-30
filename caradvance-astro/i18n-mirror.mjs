@@ -119,13 +119,21 @@ try {
     return `${pre}${host ? SITE : ''}${L(l, tgt)}${rest}"`; // abszolút hivatkozás (canonical) abszolút marad
   });
 
+  // csak-magyar / csak-fordított blokkok (2026-11-30): <section data-hu-only> a magyar oldalon marad, a fordításokból kimarad;
+  // <section data-xl-only> csak a fordításokban jelenik meg (pl. a régi, már lefordított cikkváltozat). A blokk nem tartalmazhat <section>-t.
+  const HU_ONLY = /[ \t]*<section\b[^>]*\sdata-hu-only\b[^>]*>[\s\S]*?<\/section>\s*?\n?/g;
+  const XL_ONLY = /[ \t]*<section\b[^>]*\sdata-xl-only\b[^>]*>[\s\S]*?<\/section>\s*?\n?/g;
+  const unwrap = (h, attr) => h.replace(new RegExp('<section\\b([^>]*)\\s' + attr + '\\b([^>]*)>', 'g'), '<section$1$2>');
   for (const [pi, rel] of pages.entries()) {
-    const src = fs.readFileSync(path.join(DIST, rel), 'utf8');
+    const raw = fs.readFileSync(path.join(DIST, rel), 'utf8');
+    const hasSplit = raw.includes('data-hu-only') || raw.includes('data-xl-only');
+    const srcHu = hasSplit ? unwrap(raw.replace(XL_ONLY, ''), 'data-hu-only') : raw;
+    const src = hasSplit ? unwrap(raw.replace(HU_ONLY, ''), 'data-xl-only') : raw;
     const p = huPath(rel);
     const cluster = ['hu', ...BASE, ...(DLIVE ? DL : [])].map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${ABS(l, p)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${p}">`;
     const dropAlt = (h) => h.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>\s*\n?/g, '');
     // magyar oldal: teljes klaszter
-    let huh = linkFix(switcher(dropAlt(src), 'hu', p), 'hu'); // belső linkek perjellel (eddig minden menükattintás 308-as átirányítás volt) if (DLIVE && DL.length) huh = addSwitch(huh, DL, (c) => DU(c, p), 'hu');
+    let huh = linkFix(switcher(dropAlt(srcHu), 'hu', p), 'hu'); // belső linkek perjellel (eddig minden menükattintás 308-as átirányítás volt) if (DLIVE && DL.length) huh = addSwitch(huh, DL, (c) => DU(c, p), 'hu');
     if (!CHILD) fs.writeFileSync(path.join(DIST, rel), huh.replace(/<\/head>/i, cluster + '\n</head>'));
 
     for (const l of doLangs) {
