@@ -1073,7 +1073,8 @@ export async function handle(request, env, ctx) {
         if (withdrawn || (v.status || 'Available') === 'Sold') for (const k of ['dealer_net', 'dealer_gross', 'msrp_gross', 'pct_vs_list', 'mde_url']) delete o[k];
         return o;
       };
-      const body = JSON.stringify({ vehicles: vehicles.map(pub), public: true, at: new Date().toISOString() });
+      // cars marked "not for sale" are left out of the public list completely (30 Nov 2026)
+      const body = JSON.stringify({ vehicles: vehicles.filter(v => !offSet.has(v.id)).map(pub), public: true, at: new Date().toISOString() });
       return new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60, s-maxage=900', 'X-Built-At': String(Date.now()), 'X-Robots-Tag': 'noindex' } });
     };
     const bg = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p.catch(() => {})); };
