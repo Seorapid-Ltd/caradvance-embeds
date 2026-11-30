@@ -319,6 +319,20 @@ const WAI = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
 const PICKS = []; FLEET.forEach(([n, , p, we, wk, , id, imgs]) => { if (!PICKS.some(x => x.n === n)) PICKS.push({ n, p, we, wk, img: NOPHOTO[id] ? '' : IMG(id, imgs[0], 384) }); });
 const PICK_HTML = PICKS.map(c => `<label class="vp-pc"><input type="radio" name="car" value="${c.n}"><span class="vp-pc-img">${c.img ? `<img src="${c.img}" alt="" loading="lazy" decoding="async">` : svg(IC.spark, 22)}</span><b>${c.n}</b><i>${c.p ? eur(c.p) + ' / nap' : 'Ár kérésre'}</i></label>`).join('');
 const PICK_JSON = JSON.stringify(Object.fromEntries(PICKS.map(c => [c.n, [c.p, c.we, c.wk, c.img ? c.img.replace('w=384', 'w=828') : '']])));
+const FAQ = [
+  ['Hogyan tudok VIP autót bérelni?', 'A VIP oldalon a foglalási űrlapon három rövid lépésben kérhetsz ajánlatot, de hívhatsz minket telefonon, vagy írhatsz WhatsAppon és e-mailben is. A kapcsolattartód felveszi veled a kapcsolatot, és személyre szabott ajánlatot küld.'],
+  ['Mennyi időre bérelhetek autót?', 'Egy napra, egy hétvégére vagy egy hétre – az autók kártyáján mindhárom díjat feltüntettük. Ennél hosszabb időszakra egyedi ajánlatot adunk.'],
+  ['Mit tartalmaz a bérleti díj?', 'Minden VIP bérlésben napi 200 km benne van, a díjak áfával értendők. Az oldalon látható árak tájékoztató jellegűek, a végleges árat és a részleteket az írásos ajánlat tartalmazza.'],
+  ['Mi történik, ha napi 200 km-nél többet vezetek?', 'Ha már előre tudod, hogy többet mennél, írd meg az ajánlatkérésben a különleges kéréseknél. A többlet kilométerek díját az ajánlatban rögzítjük.'],
+  ['Kell kauciót fizetni?', 'Igen, a VIP autóknál kaució szükséges. Az összege autónként eltér, a pontos összeget az ajánlatban adjuk meg.'],
+  ['Milyen feltételekkel bérelhetek?', 'A bérlés feltételei autónként eltérhetnek. A személyes egyeztetéskor mindent elmondunk, és az írásos ajánlatban is szerepelnek.'],
+  ['Hol veszem át az autót?', 'A telephelyünkön, vagy egy egyeztetett helyszínen. Az ajánlatkérésben megadhatod, hol és mikor szeretnéd átvenni.'],
+  ['Mikor elérhetők az autók?', 'A legtöbb autó azonnal elérhető. Ahol nem, ott az autó fotóján jelöljük, hogy melyik naptól bérelhető.'],
+  ['Kötelez valamire az ajánlatkérés?', 'Nem. Az ajánlatkérés díjtalan, és nem kötelez semmire – a foglalás csak az írásos ajánlat elfogadásával válik véglegessé.'],
+  ['Bérelhetek autót rendezvényre vagy forgatásra?', 'Igen. Esküvőre, születésnapra, céges rendezvényre, film- és fotóforgatásra is bérelhetők az autók. Céges rendezvényekhez a Cégeknek oldalon további lehetőségeket is találsz.'],
+  ['Hogyan érlek el a leggyorsabban?', 'Telefonon a +36 30 233 6060-as számon, vagy WhatsAppon ugyanezen a számon. Írásban az info@caradvance.hu címen is elérsz minket.'],
+];
+
 const VIP = `<main id="ca-vipp" data-dm-skip="1">
 <header class="vp-top"><div class="vp-wrap vp-top-in">
   <a class="vp-logo" href="/vip/"><span class="vp-g">CARADVANCE</span><i>VIP</i></a>
@@ -445,6 +459,11 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
   </aside>
   </div>
 </div><script type="application/json" id="vp-cars">${PICK_JSON}</script></section>
+<section class="vp-sec vp-mfaq" id="kerdesek"><div class="vp-wrap">
+  <div class="vp-ey">Gyakori kérdések</div><h2>Amit érdemes tudni</h2>
+  <div class="vp-faq">${[0, 1, 2, 4, 6, 9].map(i => `<details><summary>${FAQ[i][0]}</summary><p>${FAQ[i][1]}</p></details>`).join('')}</div>
+  <p class="vp-faqmore"><a href="/vip/gyakori-kerdesek/">Összes kérdés →</a></p>
+</div></section>
 <footer class="vp-foot"><div class="vp-wrap">© ${new Date().getFullYear()} Caradvance · <a href="/">caradvance.hu</a> · <a href="/adatkezeles/">Adatkezelés</a> · <a href="/impresszum/">Impresszum</a></div></footer>
 <div class="vp-bar" aria-hidden="false"><a class="vp-btn vp-gold" href="#foglalas">Ajánlatot kérek</a><a class="vp-bar-ic" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAI}</a><a class="vp-bar-ic" href="tel:${TEL}" aria-label="Hívás: ${TELTXT}">${svg(IC.phone, 18)}</a></div>
 <div class="vp-lb" id="vp-lb" hidden role="dialog" aria-modal="true" aria-label="Fotónézegető"><div class="vp-lb-top"><b class="vp-lb-h"></b><span class="vp-lb-n"></span><button type="button" class="vp-lb-x" aria-label="Bezárás">${svg('<path d="M6 6l12 12M18 6 6 18"/>', 22)}</button></div><div class="vp-lb-track"></div><button type="button" class="vp-lb-p" aria-label="Előző">${svg('<path d="m15 6-6 6 6 6"/>', 24)}</button><button type="button" class="vp-lb-nx" aria-label="Következő">${svg('<path d="m9 6 6 6-6 6"/>', 24)}</button></div>
@@ -1038,19 +1057,6 @@ ${VSUB_HEAD('Hogyan működik', 'A VIP bérlés menete', 'Az első kattintástó
 <section class="vp-sec"><div class="vp-wrap"><div class="vp-ey">Minden bérlésben</div><h2>Amire számíthatsz</h2><div class="vp-incs">${HOW_INC.map(([t, d]) => `<div class="vp-inc"><span class="vp-inc-ic">${CHK}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></div></section>
 ${VSUB_CTA}
 </main>`;
-const FAQ = [
-  ['Hogyan tudok VIP autót bérelni?', 'A VIP oldalon a foglalási űrlapon három rövid lépésben kérhetsz ajánlatot, de hívhatsz minket telefonon, vagy írhatsz WhatsAppon és e-mailben is. A kapcsolattartód felveszi veled a kapcsolatot, és személyre szabott ajánlatot küld.'],
-  ['Mennyi időre bérelhetek autót?', 'Egy napra, egy hétvégére vagy egy hétre – az autók kártyáján mindhárom díjat feltüntettük. Ennél hosszabb időszakra egyedi ajánlatot adunk.'],
-  ['Mit tartalmaz a bérleti díj?', 'Minden VIP bérlésben napi 200 km benne van, a díjak áfával értendők. Az oldalon látható árak tájékoztató jellegűek, a végleges árat és a részleteket az írásos ajánlat tartalmazza.'],
-  ['Mi történik, ha napi 200 km-nél többet vezetek?', 'Ha már előre tudod, hogy többet mennél, írd meg az ajánlatkérésben a különleges kéréseknél. A többlet kilométerek díját az ajánlatban rögzítjük.'],
-  ['Kell kauciót fizetni?', 'Igen, a VIP autóknál kaució szükséges. Az összege autónként eltér, a pontos összeget az ajánlatban adjuk meg.'],
-  ['Milyen feltételekkel bérelhetek?', 'A bérlés feltételei autónként eltérhetnek. A személyes egyeztetéskor mindent elmondunk, és az írásos ajánlatban is szerepelnek.'],
-  ['Hol veszem át az autót?', 'A telephelyünkön, vagy egy egyeztetett helyszínen. Az ajánlatkérésben megadhatod, hol és mikor szeretnéd átvenni.'],
-  ['Mikor elérhetők az autók?', 'A legtöbb autó azonnal elérhető. Ahol nem, ott az autó fotóján jelöljük, hogy melyik naptól bérelhető.'],
-  ['Kötelez valamire az ajánlatkérés?', 'Nem. Az ajánlatkérés díjtalan, és nem kötelez semmire – a foglalás csak az írásos ajánlat elfogadásával válik véglegessé.'],
-  ['Bérelhetek autót rendezvényre vagy forgatásra?', 'Igen. Esküvőre, születésnapra, céges rendezvényre, film- és fotóforgatásra is bérelhetők az autók. Céges rendezvényekhez a Cégeknek oldalon további lehetőségeket is találsz.'],
-  ['Hogyan érlek el a leggyorsabban?', 'Telefonon a +36 30 233 6060-as számon, vagy WhatsAppon ugyanezen a számon. Írásban az info@caradvance.hu címen is elérsz minket.'],
-];
 const VIP_FAQ_LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) + '</script>';
 const VIP_FAQP = `<main id="ca-vipp" class="vp-sub" data-dm-skip="1">
 ${VSUB_HEAD('Gyakori kérdések', 'Kérdések a VIP bérlésről', 'A legfontosabb tudnivalók röviden. Ha nem találod a választ, kérdezz minket nyugodtan.')}
@@ -1092,6 +1098,13 @@ html[data-vip] #ca-vipp .vp-subdirect a{display:inline-flex;align-items:center;g
 html[data-vip] #ca-vipp .vp-subdirect svg{color:var(--vp-red)}
 @media(max-width:900px){html[data-vip] #ca-vipp .vp-incs{grid-template-columns:1fr 1fr}html[data-vip] #ca-vipp .vp-subcta{flex-direction:column;align-items:flex-start}}
 @media(max-width:600px){html[data-vip] #ca-vipp.vp-sub .vp-subhead{padding:120px 0 10px}html[data-vip] #ca-vipp .vp-timeline li{grid-template-columns:1fr;gap:8px;padding:22px 20px}html[data-vip] #ca-vipp .vp-incs{grid-template-columns:1fr}html[data-vip] #ca-vipp .vp-subcta{padding:24px}html[data-vip] #ca-vipp .vp-faq summary{padding:18px 18px;font-size:15.5px}html[data-vip] #ca-vipp .vp-faq details p{padding:0 18px 18px}}
+
+/* rövid GYIK a VIP oldalon, a foglalás után (a teljes lista és a FAQPage jelölés a /vip/gyakori-kerdesek/ oldalon) */
+html[data-vip] #ca-vipp .vp-mfaq .vp-wrap>:is(.vp-ey,h2){text-align:center;display:block}
+html[data-vip] #ca-vipp .vp-mfaq{padding-bottom:110px!important;position:relative;z-index:1}
+html[data-vip] #ca-vipp .vp-mfaq .vp-faq{margin:30px auto 0}
+html[data-vip] #ca-vipp .vp-faqmore{text-align:center;max-width:none!important;margin:24px auto 0!important}
+html[data-vip] #ca-vipp .vp-faqmore a{color:var(--vp-red);font-weight:700;text-decoration:none;font-size:15px}
 </style>`;
 
 
@@ -1160,7 +1173,7 @@ function run() {
   make(tpl, 'cegeknek', 'Cégeknek — Benchmark, rendezvények, céges bérlet | CarAdvance',
     'Benchmark: bármely autó beszerzése tesztre, összehasonlításra és rendezvényekre, bérelve vagy megvásárolva. Autós céges rendezvények, céges tartós bérlet.', CORP, CORP_CSS);
   make(tpl, 'vip', 'VIP luxusautó-bérlés — CarAdvance',
-    'Privát luxusautó-bérlés: sport- és luxusautók napi bérlésre, személyes kapcsolattartóval és egyedi ajánlattal.', VIP, VIP_CSS + VIP_MONO + VIP_MAIN + VIP_SHOW, 'data-vip="1"');
+    'Privát luxusautó-bérlés: sport- és luxusautók napi bérlésre, személyes kapcsolattartóval és egyedi ajánlattal.', VIP, VIP_CSS + VIP_MONO + VIP_MAIN + VIP_SHOW + VIP_SUB_CSS, 'data-vip="1"');
   make(tpl, 'vip/hogyan-mukodik', 'Hogyan működik a VIP luxusautó-bérlés? — CarAdvance',
     'A VIP luxusautó-bérlés menete öt lépésben: autóválasztás, ajánlatkérés, személyes egyeztetés, írásos ajánlat és átvétel.', VIP_HOW, VIP_CSS + VIP_MONO + VIP_MAIN + VIP_SUB_CSS, 'data-vip="1"');
   make(tpl, 'vip/gyakori-kerdesek', 'VIP luxusautó-bérlés – gyakori kérdések — CarAdvance',
