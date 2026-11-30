@@ -967,6 +967,7 @@ async function mdeSync(env, ctx, body) {
       const gross = r2(ad.gross), net = r2(ad.net) || Math.round(gross / (1 + VAT)), km = ad.km != null ? Number(ad.km) : null;
       const prevNet = d.net, prevKm = d.km;
       d.mde = { ...(d.mde || {}), id: String(ad.id || (d.mde && d.mde.id) || ''), url: (d.mde && d.mde.url) || `https://suchen.mobile.de/fahrzeuge/details.html?id=${ad.id}`, price: gross, km, at: day, checked: now };
+      delete d.mde.gone; // the ad is back
       if (km != null) d.km = km;
       // mobile.de is the master price, unless an admin locked their own price on this car (d.lock)
       const priceChanged = !d.lock && (Math.round(Number(d.gross || 0)) !== Math.round(gross) || Math.round(Number(d.net || 0)) !== Math.round(net));
@@ -997,6 +998,15 @@ async function mdeSync(env, ctx, body) {
         if (Object.keys(props).length) { try { await writePage(env, 'vehicles', 'PATCH', `/pages/${car._pid}`, { properties: props }); } catch (e) {} }
       }
       if (priceChanged || (prevKm != null && km != null && prevKm !== km)) changed.push({ id: d.id, desk: d.desk || null, net_from: prevNet, net_to: d.net, km_from: prevKm, km_to: km });
+    } else if (ad && !ad.ok && d.mde && d.mde.id && String(ad.id || '') === String(d.mde.id) && (ad.why === 'gone' || ad.status === 404 || ad.status === 410)) {
+      // Our ad was removed from mobile.de (not a block or a network error): the last price stays until an admin decides otherwise
+      // (decision of 30 Nov 2026). Marked once, with one dated entry in the price log.
+      if (!d.mde.gone) {
+        d.mde.gone = day;
+        await env.DB.prepare("INSERT INTO desk_price_log (car, day, at, source, net, gross, km, ref) VALUES (?, ?, ?, 'mobile.de', ?, ?, ?, ?)")
+          .bind(d.id, day, now, d.net ?? null, d.gross ?? null, d.km ?? null, 'ad removed from mobile.de — last price kept').run();
+        changed.push({ id: d.id, desk: d.desk || null, gone: day, net_from: d.net, net_to: d.net });
+      }
     }
     await env.DB.prepare('UPDATE desk_stocklist SET data = ?, updated = ? WHERE id = ?').bind(JSON.stringify(d), Math.floor(now / 1000), d.id).run();
   }
@@ -1060,16 +1070,17 @@ export async function handle(request, env, ctx) {
     const build = async () => {
       const { vehicles } = await loadAll(env, ctx);
       // Cars Alexander marked "no longer for sale" on the stock list also show as unavailable here (without prices).
-      let offSet = new Set();
+      let offSet = new Set(), goneSet = new Set();
       try {
         await ensureStock(env);
         const rows = (await env.DB.prepare('SELECT data FROM desk_stocklist').all()).results || [];
-        for (const r of rows) { const d = JSON.parse(r.data); if (d.off && d.desk) offSet.add(d.desk); }
+        for (const r of rows) { const d = JSON.parse(r.data); if (d.off && d.desk) offSet.add(d.desk); if (d.mde && d.mde.gone && d.desk) goneSet.add(d.desk); }
       } catch (e) {}
       // Sold cars are shown too (crossed out), so visitors see how many we sold — but without their prices.
       const pub = v => {
         const o = publicCar(v); const withdrawn = offSet.has(v.id);
         if (withdrawn) o.withdrawn = true;
+        if (goneSet.has(v.id)) delete o.mde_url;
         if (withdrawn || (v.status || 'Available') === 'Sold') for (const k of ['dealer_net', 'dealer_gross', 'msrp_gross', 'pct_vs_list', 'mde_url']) delete o[k];
         return o;
       };
