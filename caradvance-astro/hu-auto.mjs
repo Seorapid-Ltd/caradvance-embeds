@@ -24,7 +24,7 @@ const CSS = '<style id="ca-au-css">'
   // galéria
   + P + W + '.gallery .stage{border-radius:28px!important;overflow:hidden;box-shadow:0 30px 70px rgba(18,19,23,.18)!important}'
   + P + W + '.gallery .nav-btn{width:46px!important;height:46px!important;border-radius:50%!important;background:rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9)!important;color:#121317!important;font-size:22px!important;box-shadow:0 10px 24px rgba(0,0,0,.18)!important;transition:transform .25s,background .25s,color .25s}'
-  + P + W + '.gallery .nav-btn:hover{background:' + RED + '!important;color:#fff!important;transform:scale(1.06)}'
+  + P + W + '.gallery .nav-btn:hover{background:' + RED + '!important;color:#fff!important;transform:translateY(-50%) scale(1.06)}'
   + P + W + '.gallery .counter{background:rgba(18,19,23,.6)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px!important;font-weight:700}'
   + P + W + '.thumbs img{border-radius:14px!important;transition:transform .25s,opacity .25s;opacity:.72}'
   + P + W + '.thumbs img:hover{opacity:1;transform:translateY(-2px)}'
