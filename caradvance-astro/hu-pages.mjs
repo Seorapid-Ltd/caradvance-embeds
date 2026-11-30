@@ -232,7 +232,7 @@ function filt(){var n=0;$$('.vp-car').forEach(function(c){var ok=(!F.cat||c.data
 $$('.vp-f button').forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k,v=b.dataset.v;F.rec=null;rn.hidden=true;if(k==='brand'&&F.brand===v)v='';F[k]=v;$$('button',b.parentNode).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false')});filt()})});
 function resetAll(){F.cat='';F.brand='';F.rec=null;rn.hidden=true;$$('.vp-f button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===''?'true':'false')});filt()}
 R.querySelector('.vp-reset').addEventListener('click',resetAll);R.querySelector('.vp-reset3').addEventListener('click',resetAll);
-$$('.vp-tile').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();resetAll();F.rec=a.dataset.cars.split('|');rn.firstChild.textContent=a.dataset.occ+' — ajánlott autók:';rn.hidden=false;filt();document.getElementById('flotta').scrollIntoView({behavior:'smooth'})})});
+$$('.vp-tile[data-cars]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();resetAll();F.rec=a.dataset.cars.split('|');rn.firstChild.textContent=a.dataset.occ+' — ajánlott autók:';rn.hidden=false;filt();document.getElementById('flotta').scrollIntoView({behavior:'smooth'})})});
 /* forint: napi EUR/HUF árfolyam, tájékoztató jelleggel */
 fetch('https://open.er-api.com/v6/latest/EUR').then(function(r){return r.json()}).then(function(d){var k=d&&d.rates&&d.rates.HUF;if(!k)return;$$('.vp-huf').forEach(function(s){s.textContent='≈ '+(Math.round(s.dataset.eur*k/1000)*1000).toLocaleString('hu-HU')+' Ft';s.hidden=false});var r=R.querySelector('.vp-rate');if(r){r.textContent='Forintban a napi árfolyammal (1 € ≈ '+k.toFixed(1).replace('.',',')+' Ft), tájékoztató jelleggel.';r.hidden=false}}).catch(function(){});
 /* foglalás: 3 lépés + élő összesítő */
@@ -268,7 +268,7 @@ f.addEventListener('change',function(e){if(e.target.name==='place')f.querySelect
 fetch('https://open.er-api.com/v6/latest/EUR').then(function(r){return r.json()}).then(function(d){if(d&&d.rates&&d.rates.HUF){FX=d.rates.HUF;sum()}}).catch(function(){});
 function pick(car,o){if(car)setRadio('car',car);if(o)setRadio('occ',o);sum();go(1);document.getElementById('foglalas').scrollIntoView({behavior:'smooth'});var x=f.querySelector('input[name=car]:checked');x&&x.closest('label').scrollIntoView({block:'nearest',inline:'center'})}
 $$('.vp-ask').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pick(a.dataset.car,'')})});
-$$('.vp-tile').forEach(function(a){a.addEventListener('click',function(){setRadio('occ',a.dataset.occ);sum()})});
+$$('.vp-tile[data-occ]').forEach(function(a){a.addEventListener('click',function(){setRadio('occ',a.dataset.occ);sum()})});
 f.addEventListener('submit',function(e){e.preventDefault();if(!okStep(3))return;
 var ref='VIP-'+('0'+td.getDate()).slice(-2)+('0'+(td.getMonth()+1)).slice(-2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),car=rv('car'),n=days(),c=CARS[car],ee=est(c,n);
 var data={"Típus":"VIP luxusautó-bérlés – foglalási kérés","Azonosító":ref,"Autó":car||"Még nem tudom – segítséget kér","Átvétel napja":f.from.value,"Visszahozatal napja":f.to.value,"Bérlési napok":String(n),"Átvétel ideje":f.time.value,"Átvétel helye":rv('place')==='Más helyszín'?'Más helyszín: '+f.addr.value.trim():'Caradvance telephely',"Alkalom":rv('occ')||"Nem adta meg","Különleges kérés":f.m.value.trim(),"Becsült díj (oldal szerint)":ee?fmt(ee)+' (áfával)':'',"Név":f.n.value.trim(),"Telefon":f.p.value.trim(),"E-mail":f.e.value.trim().toLowerCase(),"Kapcsolatfelvétel módja":rv('via'),"Mikor hívható":rv('when'),"Adatkezelés":"Adatkezelési tájékoztató elfogadva ("+new Date().toISOString()+")","website":f.website.value};
@@ -351,7 +351,8 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
 </div></section>
 <section class="vp-sec" id="alkalmak"><div class="vp-wrap">
   <div class="vp-ey">Alkalmak</div><h2>Minden különleges naphoz a megfelelő autó</h2>
-  <div class="vp-tiles">${OCC.map(([t, d, ic, rgb, cars]) => `<a class="vp-tile" href="#flotta" data-occ="${t}" data-cars="${cars.join('|')}" style="--oc:${rgb}"><span class="vp-oi">${svg(OI[ic], 26)}</span><b>${t}</b><i>${d}</i><small>Ajánlott: ${cars.join(' · ')}</small><em>Mutasd az autókat ${ARR}</em></a>`).join('')}</div>
+  <div class="vp-marq" aria-label="${OCC.map(o => o[0]).join(', ')}"><div class="vp-marq-in"><div class="vp-marq-row">${OCC.map(([t]) => `<span>${t}</span><i aria-hidden="true"></i>`).join('')}</div><div class="vp-marq-row" aria-hidden="true">${OCC.map(([t]) => `<span>${t}</span><i aria-hidden="true"></i>`).join('')}</div></div></div>
+  <p class="vp-occnote">Bármelyik autónk bármelyik alkalomra bérelhető.</p>
 </div></section>
 <section class="vp-perks" id="szolgaltatas"><div class="vp-wrap vp-perks-in">
   ${[['cal', 'Napi bérlés', 'Egy napra, egy hétvégére vagy egy hétre'], ['user', 'Személyes kapcsolattartó', 'Egy név, egy telefonszám — végig'], ['spark', 'Egyedi ajánlat', 'Az autót és az átvételt hozzád igazítjuk'], ['lock', 'Diszkréció', 'Csendes, gyors és megbízható ügyintézés']]
@@ -948,6 +949,49 @@ html[data-vip] #ca-vipp .vp-tl li:before{border-radius:50%;border-color:var(--vp
 /* előnyök, alkalmak, lépések */
 html[data-vip] #ca-vipp .vp-perk .vp-ic,html[data-vip] #ca-vipp .vp-oi{color:var(--vp-red)!important}
 html[data-vip] #ca-vipp .vp-tile:hover{border-color:var(--vp-red)!important}
+html[data-vip] #ca-vipp .vp-tile em{display:none!important}
+html[data-vip] #ca-vipp .vp-occinfo{grid-template-columns:repeat(6,1fr)!important;gap:12px!important}
+html[data-vip] #ca-vipp .vp-occinfo .vp-tile{padding:24px 18px!important;cursor:default;text-align:center;align-items:center;transform:none!important}
+html[data-vip] #ca-vipp .vp-occinfo .vp-tile:hover{border-color:var(--vp-line)!important;box-shadow:none!important}
+html[data-vip] #ca-vipp .vp-occinfo .vp-oi{justify-content:center!important;margin-bottom:12px!important}
+html[data-vip] #ca-vipp .vp-occinfo .vp-tile b{font-size:16px!important}
+html[data-vip] #ca-vipp .vp-occinfo .vp-tile i{font-size:13px!important;line-height:1.4}
+
+html[data-vip] #ca-vipp .vp-marq{position:relative;overflow:hidden;margin:34px calc(50% - 50vw) 0;width:100vw;padding:26px 0;border-top:1px solid var(--vp-line);border-bottom:1px solid var(--vp-line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+html[data-vip] #ca-vipp .vp-marq-in{display:flex;width:max-content;animation:vpMarq 38s linear infinite}
+html[data-vip] #ca-vipp .vp-marq:hover .vp-marq-in{animation-play-state:paused}
+html[data-vip] #ca-vipp .vp-marq-row{display:flex;align-items:center;flex:none}
+html[data-vip] #ca-vipp .vp-marq-row span{font-size:clamp(30px,4.2vw,64px);font-weight:300!important;letter-spacing:-.02em!important;color:var(--vp-ink);white-space:nowrap;padding:0 34px;line-height:1.1}
+html[data-vip] #ca-vipp .vp-marq-row span:nth-of-type(even){font-style:italic;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-marq-row i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--vp-red)}
+@keyframes vpMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){html[data-vip] #ca-vipp .vp-marq-in{animation:none}html[data-vip] #ca-vipp .vp-marq{-webkit-mask-image:none;mask-image:none}html[data-vip] #ca-vipp .vp-marq-row:last-child{display:none}html[data-vip] #ca-vipp .vp-marq-in,html[data-vip] #ca-vipp .vp-marq-row{flex-wrap:wrap;justify-content:center;width:100%}}
+@media(max-width:600px){html[data-vip] #ca-vipp .vp-marq{padding:18px 0;margin-top:24px}html[data-vip] #ca-vipp .vp-marq-row span{padding:0 20px}html[data-vip] #ca-vipp .vp-marq-row i{width:7px;height:7px}html[data-vip] #ca-vipp .vp-marq-in{animation-duration:28s}}
+html[data-vip] #ca-vipp .vp-occnote{text-align:center;max-width:none!important;margin:26px auto 0!important;font-size:15px;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-occcta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:16px;font-weight:600;color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-occcta .vp-btn{display:inline-flex;align-items:center;gap:8px;width:auto!important}
+@media(max-width:1000px){html[data-vip] #ca-vipp .vp-occinfo{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:600px){html[data-vip] #ca-vipp .vp-occinfo{grid-template-columns:1fr 1fr!important;gap:10px!important}html[data-vip] #ca-vipp .vp-occinfo .vp-tile{padding:18px 12px!important}
+html[data-vip] #ca-vipp .vp-marq{position:relative;overflow:hidden;margin:34px calc(50% - 50vw) 0;width:100vw;padding:26px 0;border-top:1px solid var(--vp-line);border-bottom:1px solid var(--vp-line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+html[data-vip] #ca-vipp .vp-marq-in{display:flex;width:max-content;animation:vpMarq 38s linear infinite}
+html[data-vip] #ca-vipp .vp-marq:hover .vp-marq-in{animation-play-state:paused}
+html[data-vip] #ca-vipp .vp-marq-row{display:flex;align-items:center;flex:none}
+html[data-vip] #ca-vipp .vp-marq-row span{font-size:clamp(30px,4.2vw,64px);font-weight:300!important;letter-spacing:-.02em!important;color:var(--vp-ink);white-space:nowrap;padding:0 34px;line-height:1.1}
+html[data-vip] #ca-vipp .vp-marq-row span:nth-of-type(even){font-style:italic;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-marq-row i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--vp-red)}
+@keyframes vpMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){html[data-vip] #ca-vipp .vp-marq-in{animation:none}html[data-vip] #ca-vipp .vp-marq{-webkit-mask-image:none;mask-image:none}html[data-vip] #ca-vipp .vp-marq-row:last-child{display:none}html[data-vip] #ca-vipp .vp-marq-in,html[data-vip] #ca-vipp .vp-marq-row{flex-wrap:wrap;justify-content:center;width:100%}}
+@media(max-width:600px){html[data-vip] #ca-vipp .vp-marq{padding:18px 0;margin-top:24px}html[data-vip] #ca-vipp .vp-marq-row span{padding:0 20px}html[data-vip] #ca-vipp .vp-marq-row i{width:7px;height:7px}html[data-vip] #ca-vipp .vp-marq-in{animation-duration:28s}}
+html[data-vip] #ca-vipp .vp-occnote{text-align:center;max-width:none!important;margin:26px auto 0!important;font-size:15px;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-occcta{flex-direction:column;gap:12px;text-align:center;font-size:15px}html[data-vip] #ca-vipp .vp-occcta .vp-btn{width:100%!important;justify-content:center}}
+
+html[data-vip] #ca-vipp .vp-tile{position:relative}
+html[data-vip] #ca-vipp .vp-tarr{position:absolute;top:26px;right:26px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--vp-line);color:var(--vp-mut);transition:color .2s,border-color .2s,background-color .2s,transform .2s}
+html[data-vip] #ca-vipp .vp-tile:hover .vp-tarr,html[data-vip] #ca-vipp .vp-tile:focus-visible .vp-tarr{color:#fff;background:var(--vp-red);border-color:var(--vp-red);transform:translateX(3px)}
+html[data-vip] #ca-vipp .vp-tilehint{text-align:center;max-width:none!important;margin:28px auto 0!important;font-size:15px;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-tilehint a{color:var(--vp-red);font-weight:700;text-decoration:none;margin-left:6px;white-space:nowrap}
+@media(max-width:640px){html[data-vip] #ca-vipp .vp-tarr{top:14px;right:14px;width:30px;height:30px}html[data-vip] #ca-vipp .vp-tilehint{font-size:14px;margin-top:20px!important}}
+
 html[data-vip] #ca-vipp .vp-steps li{border-top:2px solid var(--vp-red)!important}
 html[data-vip] #ca-vipp .vp-howmore{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;max-width:none!important;margin:30px auto 0!important}html[data-vip] #ca-vipp .vp-howmore a{color:var(--vp-red);font-weight:700;text-decoration:none;font-size:15px}
 /* szűrők */
