@@ -208,6 +208,95 @@ const FLEET_HTML = FLEET.map(([name, cat, price, we, wk, specs, id, imgs]) => `<
       <div class="vp-cbbtns"><a class="vp-btn vp-gold vp-ask" href="#foglalas" data-car="${name}">Ajánlatot kérek</a>${NOPHOTO[id] ? '' : `<button type="button" class="vp-btn vp-ghost vp-zoom2">Fotók (${imgs.length})</button>`}</div>
     </div>
   </article>`).join('\n  ');
+// Görgető showroom: balra ragadó nagy fotó (áttűnéssel), jobbra a 01–15 névlista; az aktív autónál napidíj, adatok, gombok
+const PAD = n => String(n).padStart(2, '0');
+const SR_SPEC = (cat, specs) => [cat, ...specs.filter(x => x !== 'Automata'), 'Automata', '200 km / nap'].join(' · ');
+const SR_HTML = `<div class="vp-sr">
+  <div class="vp-stage" aria-hidden="false">
+    <div class="vp-st-box">
+      ${FLEET.map(([name, , , , , , id, imgs], i) => `<figure class="vp-sf${i ? '' : ' on'}" data-i="${i}">${NOPHOTO[id] ? `<div class="vp-st-np"><span>${BRAND(name)}</span>Fotó hamarosan</div>` : `<img ${i < 2 ? 'src' : 'data-src'}="${IMG(id, imgs[0], 1200)}" alt="${name}" decoding="async" width="1200" height="800">`}</figure>`).join('')}
+      <button type="button" class="vp-st-zoom" aria-label="Fotók teljes képernyőn">${svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', 17)}</button>
+    </div>
+    <div class="vp-st-meta"><span class="vp-st-n">01 / ${PAD(FLEET.length)}</span><span class="vp-st-av"><i></i><b>Azonnal elérhető</b></span><span class="vp-st-nav"><button type="button" class="vp-st-p" aria-label="Előző autó">${svg('<path d="m6 15 6-6 6 6"/>', 18)}</button><button type="button" class="vp-st-x" aria-label="Következő autó">${svg('<path d="m6 9 6 6 6-6"/>', 18)}</button></span></div>
+  </div>
+  <div class="vp-list">
+  ${FLEET.map(([name, cat, price, we, wk, specs, id, imgs], i) => `<article class="vp-it${i ? '' : ' on'}" data-i="${i}" data-cat="${cat}" data-brand="${BRAND(name)}" data-av="${AVAIL[id] ? 'Elérhető ' + AVAIL[id] : ''}">
+    <div class="vp-it-hd"><span class="vp-it-no">${PAD(i + 1)}</span><h3><button type="button" class="vp-it-nm">${name}</button></h3></div>
+    <div class="vp-it-row"><div class="vp-it-pr">${price ? `<b>${eur(price)}</b><span>/ nap</span>` : `<b>Ár kérésre</b>`}</div>
+      <div class="vp-it-btns"><a class="vp-btn vp-gold vp-ask" href="#foglalas" data-car="${name}">Ajánlatot kérek</a>${NOPHOTO[id] ? '' : `<button type="button" class="vp-btn vp-ghost vp-zoom2">Fotók (${imgs.length})</button>`}</div></div>
+    <p class="vp-it-sp">${SR_SPEC(cat, specs)}</p>
+    <p class="vp-it-sub">${price ? `Hétvége ${eur(we)} · Egy hét ${eur(wk)} · áfával <span class="vp-huf" data-eur="${price}" hidden></span>` : 'Személyre szabott ajánlat'}${AVAIL[id] ? ` · <em>Elérhető ${AVAIL[id]}</em>` : ''}</p>
+    ${NOPHOTO[id] ? '' : `<span class="vp-gal" hidden>${imgs.map((f, k) => `<img data-big="${IMG(id, f, 1920)}" alt="${name}${k ? ' – ' + (k + 1) + '. fotó' : ''}">`).join('')}</span>`}
+  </article>`).join('\n  ')}
+  </div>
+</div>`;
+const VIP_SR = `<style id="ca-dark-hu-vip-sr">
+html[data-vip] #ca-vipp .vp-sr{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:64px;margin-top:40px;align-items:start}
+html[data-vip] #ca-vipp .vp-stage{position:sticky;top:96px;height:calc(100vh - 120px);min-height:420px;max-height:760px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+html[data-vip] #ca-vipp .vp-st-box{position:relative;aspect-ratio:3/2;border-radius:24px;overflow:hidden;background:var(--vp-soft);cursor:zoom-in}
+html[data-vip] #ca-vipp .vp-sf{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s cubic-bezier(.2,0,0,1),transform 1.1s cubic-bezier(.2,0,0,1);transform:scale(1.015)}
+html[data-vip] #ca-vipp .vp-sf.on{opacity:1;transform:none}
+html[data-vip] #ca-vipp .vp-sf img{width:100%;height:100%;object-fit:cover;display:block}
+html[data-vip] #ca-vipp .vp-st-np{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--vp-soft);color:var(--vp-mut);font-size:13px;font-weight:600}
+html[data-vip] #ca-vipp .vp-st-np span{font-size:30px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-st-zoom{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#141519;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .2s}
+html[data-vip] #ca-vipp .vp-st-zoom:hover{transform:scale(1.07)}
+html[data-vip] #ca-vipp .vp-st-meta{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-st-n{font-weight:700;color:var(--vp-ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+html[data-vip] #ca-vipp .vp-st-av{display:inline-flex;align-items:center;gap:8px}
+html[data-vip] #ca-vipp .vp-st-av b{font-weight:600}
+html[data-vip] #ca-vipp .vp-st-av i{width:8px;height:8px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.15)}
+html[data-vip] #ca-vipp .vp-st-av.later i{background:#9AA3AF;box-shadow:0 0 0 4px rgba(154,163,175,.18)}
+html[data-vip] #ca-vipp .vp-st-nav{margin-left:auto;display:flex;gap:8px}
+html[data-vip] #ca-vipp .vp-st-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--vp-line);background:transparent;color:var(--vp-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s}
+html[data-vip] #ca-vipp .vp-st-nav button:hover{border-color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-st-nav button:disabled{opacity:.3;cursor:default}
+html[data-vip] #ca-vipp .vp-list{padding:calc(50vh - 260px) 0 calc(50vh - 160px)}
+html[data-vip] #ca-vipp .vp-it{position:relative;padding:26px 0 28px;border-top:1px solid var(--vp-line);transition:opacity .45s}
+html[data-vip] #ca-vipp .vp-it:last-child{border-bottom:1px solid var(--vp-line)}
+html[data-vip] #ca-vipp .vp-it[hidden]{display:none!important}
+html[data-vip] #ca-vipp .vp-it h3{margin:0!important;padding:0!important;font-size:inherit!important;min-height:0!important}
+html[data-vip] #ca-vipp .vp-it-nm{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;color:var(--vp-ink);text-align:left;font-family:inherit}
+html[data-vip] #ca-vipp .vp-it-hd{cursor:pointer;display:flex;align-items:baseline;gap:18px;text-align:left;width:100%;color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-it-no{flex:0 0 auto;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--vp-mut);font-variant-numeric:tabular-nums;transform:translateY(-4px);transition:color .35s}
+html[data-vip] #ca-vipp .vp-it-nm{font-size:clamp(26px,2.5vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.025em;opacity:.22;transition:opacity .45s}
+html[data-vip] #ca-vipp .vp-it-hd:hover .vp-it-nm{opacity:.5}
+html[data-vip] #ca-vipp .vp-it .vp-gal{display:none!important}
+html[data-vip] #ca-vipp .vp-it-row,html[data-vip] #ca-vipp .vp-it-sp,html[data-vip] #ca-vipp .vp-it-sub{padding-left:calc(18px + 2.1ch);opacity:.28;transition:opacity .45s,transform .45s cubic-bezier(.2,0,0,1)}
+html[data-vip] #ca-vipp .vp-it-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px}
+html[data-vip] #ca-vipp .vp-it-pr{display:flex;align-items:baseline;gap:8px;color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-it-pr b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+html[data-vip] #ca-vipp .vp-it-pr span{font-size:14px;color:var(--vp-mut);font-weight:600}
+html[data-vip] #ca-vipp .vp-it-btns{display:flex;gap:10px}
+html[data-vip] #ca-vipp .vp-it-btns .vp-btn{height:46px!important;padding:0 20px!important;font-size:14px!important;width:auto!important;margin:0!important;flex:none!important;white-space:nowrap}
+html[data-vip] #ca-vipp .vp-it-sp{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-it-sub{margin:6px 0 0;font-size:13.5px;color:var(--vp-mut)}
+html[data-vip] #ca-vipp .vp-it-sub em{font-style:normal;font-weight:600;color:var(--vp-ink)}
+html[data-vip] #ca-vipp .vp-it-sub .vp-huf::before{content:'· '}
+html[data-vip] #ca-vipp .vp-it-btns,html[data-vip] #ca-vipp .vp-it-btns *{visibility:hidden}
+html[data-vip] #ca-vipp .vp-it.on .vp-it-nm{opacity:1}
+html[data-vip] #ca-vipp .vp-it.on .vp-it-no{color:var(--vp-red)}
+html[data-vip] #ca-vipp .vp-it.on :is(.vp-it-row,.vp-it-sp,.vp-it-sub){opacity:1}
+html[data-vip] #ca-vipp .vp-it.on .vp-it-btns,html[data-vip] #ca-vipp .vp-it.on .vp-it-btns *{visibility:visible}
+html[data-vip] #ca-vipp .vp-it.on::before{content:'';position:absolute;left:0;top:-1px;height:2px;width:64px;background:var(--vp-red)}
+@media(max-width:1100px){html[data-vip] #ca-vipp .vp-sr{gap:40px}html[data-vip] #ca-vipp .vp-it-row{padding-left:0}html[data-vip] #ca-vipp :is(.vp-it-sp,.vp-it-sub){padding-left:0}}
+@media(max-width:900px){
+html[data-vip] #ca-vipp .vp-sr{grid-template-columns:1fr;gap:0;margin-top:24px}
+html[data-vip] #ca-vipp .vp-stage{top:76px;height:auto;min-height:0;max-height:none;z-index:3;background:var(--vp-bg)!important;padding:8px 0 12px;margin:0 -18px;padding-left:18px;padding-right:18px;gap:10px;box-shadow:0 18px 18px -18px rgba(0,0,0,.18)}
+html[data-vip] #ca-vipp .vp-st-box{border-radius:18px}
+html[data-vip] #ca-vipp .vp-st-meta{font-size:13px;gap:12px}
+html[data-vip] #ca-vipp .vp-st-nav button{width:36px;height:36px}
+html[data-vip] #ca-vipp .vp-list{padding:6px 0 30vh}
+html[data-vip] #ca-vipp .vp-it{padding:20px 0 22px}
+html[data-vip] #ca-vipp .vp-it-hd{gap:12px}
+html[data-vip] #ca-vipp .vp-it-nm{font-size:25px}
+html[data-vip] #ca-vipp :is(.vp-it-row,.vp-it-sp,.vp-it-sub){padding-left:0}
+html[data-vip] #ca-vipp .vp-it-row{margin-top:12px}
+html[data-vip] #ca-vipp .vp-it{display:flex;flex-direction:column}html[data-vip] #ca-vipp .vp-it-row{display:contents}html[data-vip] #ca-vipp .vp-it-pr{margin-top:10px;opacity:.28;transition:opacity .45s}html[data-vip] #ca-vipp .vp-it.on .vp-it-pr{opacity:1}html[data-vip] #ca-vipp .vp-it-sp{order:3}html[data-vip] #ca-vipp .vp-it-sub{order:4}html[data-vip] #ca-vipp .vp-it-btns{order:5;width:100%;margin-top:16px}
+html[data-vip] #ca-vipp .vp-it-btns .vp-btn{flex:1 1 0!important;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html[data-vip] #ca-vipp :is(.vp-sf,.vp-it,.vp-it-nm,.vp-it-row,.vp-it-sp,.vp-it-sub){transition:none!important}}
+</style>`;
 // galéria-pöttyök, teljes képernyős fotónézegető, szűrők, napi forint-árfolyam, foglalási űrlap (/api/lead), lebegő sáv
 const VIP_GAL_JS = `<script id="ca-vip-gal">(function(){var R=document.getElementById('ca-vipp');if(!R)return;var $$=function(s,c){return [].slice.call((c||R).querySelectorAll(s))};
 $$('.vp-car').forEach(function(c){var g=c.querySelector('.vp-gal'),d=c.querySelectorAll('.vp-dots i'),ap=c.querySelector('.vp-arr-p'),an=c.querySelector('.vp-arr-n');if(!g||!d.length)return;
@@ -225,10 +314,11 @@ function lbGo(s){lbt.scrollTo({left:(lbIdx()+s)*lbt.clientWidth,behavior:'smooth
 lbt.addEventListener('scroll',lbUpd,{passive:true});
 lb.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t.classList.contains('vp-lb-x'))lbClose();else if(t&&t.classList.contains('vp-lb-p'))lbGo(-1);else if(t&&t.classList.contains('vp-lb-nx'))lbGo(1);else if(e.target===lb||e.target===lbt)lbClose()});
 document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
+$$('.vp-it').forEach(function(c){var z2=c.querySelector('.vp-zoom2');if(z2)z2.addEventListener('click',function(){lbOpen(c,0)})});
 $$('.vp-car').forEach(function(c){var g=c.querySelector('.vp-gal'),z=c.querySelector('.vp-zoom');if(!g||!z)return;var o=function(){lbOpen(c,Math.round(g.scrollLeft/g.clientWidth))};z.addEventListener('click',o);var z2=c.querySelector('.vp-zoom2');if(z2)z2.addEventListener('click',function(){lbOpen(c,0)});g.addEventListener('click',function(e){if(e.target.tagName==='IMG')o()});g.addEventListener('keydown',function(e){if(e.key==='Enter')o()})});
 /* szűrők: kategória és márka együtt */
 var F={cat:'',brand:'',rec:null},cnt=R.querySelector('.vp-fcount'),rn=R.querySelector('.vp-recnote');
-function filt(){var n=0;$$('.vp-car').forEach(function(c){var ok=(!F.cat||c.dataset.cat===F.cat)&&(!F.brand||c.dataset.brand===F.brand)&&(!F.rec||F.rec.indexOf(c.querySelector('h3').textContent)>-1);c.hidden=!ok;if(ok)n++});cnt.textContent=n+' autó';R.querySelector('.vp-empty').hidden=n>0}
+function filt(){var n=0;$$('.vp-it').forEach(function(c){var ok=(!F.cat||c.dataset.cat===F.cat)&&(!F.brand||c.dataset.brand===F.brand)&&(!F.rec||F.rec.indexOf(c.querySelector('h3').textContent)>-1);c.hidden=!ok;if(ok)n++});cnt.textContent=n+' autó';R.querySelector('.vp-empty').hidden=n>0;srPick(1)}
 $$('.vp-f button').forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k,v=b.dataset.v;F.rec=null;rn.hidden=true;if(k==='brand'&&F.brand===v)v='';F[k]=v;$$('button',b.parentNode).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false')});filt()})});
 function resetAll(){F.cat='';F.brand='';F.rec=null;rn.hidden=true;$$('.vp-f button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===''?'true':'false')});filt()}
 R.querySelector('.vp-reset').addEventListener('click',resetAll);R.querySelector('.vp-reset3').addEventListener('click',resetAll);
@@ -278,6 +368,21 @@ fetch("/api/lead",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf
 var ok=R.querySelector('.vp-ok');ok.querySelector('.vp-ref').textContent=ref;ok.querySelector('.vp-tl-via').textContent={'Telefon':'Telefonon','WhatsApp':'WhatsAppon','E-mail':'E-mailben'}[rv('via')]+(rv('when')!=='Bármikor'?', '+rv('when').toLowerCase():'');ok.querySelector('.vp-tl-date').textContent=hd(f.from.value)+(f.time.value!=='Egyeztetjük'?', '+f.time.value:'');
 f.hidden=true;R.querySelector('.vp-prog').hidden=true;ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}).catch(function(){bSend.disabled=false;bSend.firstChild.nodeValue='Ajánlatot kérek ';bad('Nem sikerült elküldeni. Kérlek, próbáld újra, vagy hívj minket: +36 30 233 6060.')})});
 sum();
+/* görgető showroom */
+var SR=R.querySelector('.vp-sr'),its=SR?$$('.vp-it',SR):[],sfs=SR?$$('.vp-sf',SR):[],stN=SR&&SR.querySelector('.vp-st-n'),stA=SR&&SR.querySelector('.vp-st-av'),stP=SR&&SR.querySelector('.vp-st-p'),stX=SR&&SR.querySelector('.vp-st-x'),srCur=-1,srT=0;
+function srVis(){return its.filter(function(x){return !x.hidden})}
+function srLoad(i){var f=sfs[i],im=f&&f.querySelector('img[data-src]');if(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')}}
+function srPad(n){return (n<10?'0':'')+n}
+function srSet(i,force){var v=srVis(),k=v.indexOf(its[i]);if(k<0)return;if(i!==srCur||force){srCur=i;its.forEach(function(x){x.classList.toggle('on',x===its[i])});sfs.forEach(function(f){f.classList.toggle('on',+f.dataset.i===i)});
+var av=its[i].getAttribute('data-av');stA.classList.toggle('later',!!av);stA.querySelector('b').textContent=av||'Azonnal elérhető';srLoad(i);if(v[k+1])srLoad(+v[k+1].dataset.i);if(v[k-1])srLoad(+v[k-1].dataset.i)}
+stN.textContent=srPad(k+1)+' / '+srPad(v.length);stP.disabled=k<=0;stX.disabled=k>=v.length-1}
+function srLine(){return innerWidth<=900?SR.querySelector('.vp-stage').getBoundingClientRect().bottom+70:innerHeight*.5}
+function srPick(force){srT=0;if(!SR)return;var L=srLine(),best=null,bd=1e9,v=srVis();if(innerWidth<=900){var SB=SR.querySelector('.vp-stage').getBoundingClientRect().bottom;for(var q=0;q<v.length;q++){if(v[q].getBoundingClientRect().top>SB-24){best=v[q];break}}if(!best)best=v[v.length-1];if(best)srSet(+best.dataset.i,force);return}v.forEach(function(x){var r=x.getBoundingClientRect(),d=r.top>L?r.top-L:r.bottom<L?L-r.bottom:0;if(d<bd){bd=d;best=x}});if(best)srSet(+best.dataset.i,force)}
+function srGo(x){if(!x)return;var r=x.getBoundingClientRect(),L=srLine(),off=innerWidth<=900?r.top-SR.querySelector('.vp-stage').getBoundingClientRect().bottom+4:r.top+r.height/2-L;scrollBy({top:off,behavior:'smooth'})}
+if(SR){addEventListener('scroll',function(){if(!srT)srT=requestAnimationFrame(function(){srPick()})},{passive:true});addEventListener('resize',function(){srPick(1)});
+its.forEach(function(x){x.querySelector('.vp-it-hd').addEventListener('click',function(){srGo(x)})});
+stP.addEventListener('click',function(){var v=srVis(),k=v.indexOf(its[srCur]);srGo(v[k-1])});stX.addEventListener('click',function(){var v=srVis(),k=v.indexOf(its[srCur]);srGo(v[k+1])});
+SR.querySelector('.vp-st-box').addEventListener('click',function(){if(its[srCur])lbOpen(its[srCur],0)});srPick(1)}
 /* lebegő sáv: a fejléckép után jelenik meg, a foglalási résznél és a lábléc közelében eltűnik */
 var bar=R.querySelector('.vp-bar'),hero=R.querySelector('.vp-hero'),bk=document.getElementById('foglalas');
 var fl=document.getElementById('flotta');function bs(){var y=hero.getBoundingClientRect().bottom<60,b=bk.getBoundingClientRect(),inF=b.top<innerHeight&&b.bottom>0,q=fl.getBoundingClientRect(),inQ=q.top<innerHeight*.6&&q.bottom>innerHeight*.4;bar.classList.toggle('on',y&&!inF&&!inQ)}
@@ -358,9 +463,7 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
     <div class="vp-fmeta"><span class="vp-fcount">${FLEET.length} autó</span><button type="button" class="vp-reset">Szűrők törlése</button></div>
   </div>
   <p class="vp-recnote" hidden><span></span> <button type="button" class="vp-reset3">Összes autó</button></p>
-  <div class="vp-cars">
-  ${FLEET_HTML}
-  </div>
+  ${SR_HTML}
   <p class="vp-empty" hidden>Ebben a párosításban most nincs autónk. <button type="button" class="vp-reset2" onclick="this.closest('.vp-wrap').querySelector('.vp-reset').click()">Szűrők törlése</button></p>
 </div></section>
 <section class="vp-sec" id="alkalmak"><div class="vp-wrap">
@@ -1202,7 +1305,7 @@ function run() {
   make(tpl, 'cegeknek', 'Cégeknek — Benchmark, rendezvények, céges bérlet | CarAdvance',
     'Benchmark: bármely autó beszerzése tesztre, összehasonlításra és rendezvényekre, bérelve vagy megvásárolva. Autós céges rendezvények, céges tartós bérlet.', CORP, CORP_CSS);
   make(tpl, 'vip', 'VIP luxusautó-bérlés — CarAdvance',
-    'Privát luxusautó-bérlés: sport- és luxusautók napi bérlésre, személyes kapcsolattartóval és egyedi ajánlattal.', VIP, VIP_CSS + VIP_MONO + VIP_MAIN + VIP_SHOW + VIP_SUB_CSS, 'data-vip="1"');
+    'Privát luxusautó-bérlés: sport- és luxusautók napi bérlésre, személyes kapcsolattartóval és egyedi ajánlattal.', VIP, VIP_CSS + VIP_MONO + VIP_MAIN + VIP_SHOW + VIP_SUB_CSS + VIP_SR, 'data-vip="1"');
   make(tpl, 'vip/hogyan-mukodik', 'Hogyan működik a VIP luxusautó-bérlés? — CarAdvance',
     'A VIP luxusautó-bérlés menete öt lépésben: autóválasztás, ajánlatkérés, személyes egyeztetés, írásos ajánlat és átvétel.', VIP_HOW, VIP_CSS + VIP_MONO + VIP_MAIN + VIP_SUB_CSS, 'data-vip="1"');
   make(tpl, 'vip/gyakori-kerdesek', 'VIP luxusautó-bérlés – gyakori kérdések — CarAdvance',

@@ -136,3 +136,17 @@ html body .mobilepanel :is(#ca-hfx,a.ca-vip-m){display:flex;align-items:center;j
 /* okos menüsor minden magyar oldalon: lefelé görgetve elrejtőzik, felfelé visszajön */
 html .ca-navwrap{transition:transform .38s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
 html .ca-navwrap.ca-nav-hide{transform:translateY(calc(-100% - 24px))!important}
+/* Zoox-szerű menüsor (nagy képernyő): a logó középen, kétoldalt a menüpontok; bal szélen kereső + fiók, jobb szélen Kapcsolat + nyelv */
+@media(min-width:1280px){
+  html body .ca-navwrap .ca-nav{display:flex!important;align-items:center!important;gap:0!important}
+  html body .ca-navwrap .ca-nav>:is(ul.menu,.navright){display:contents!important}
+  html body .ca-navwrap .ca-nav .navright>.ca-sbtn{order:1}
+  html body .ca-navwrap .ca-nav .navright>.ca-pbtn{order:2;margin-left:8px!important;margin-right:auto!important}
+  html body .ca-navwrap .ca-nav ul.menu>li:nth-child(-n+4){order:3}
+  html body .ca-navwrap .ca-nav>.brand{order:4;margin:0 22px!important;flex:0 0 auto}
+  html body .ca-navwrap .ca-nav ul.menu>li:nth-child(n+5){order:5}
+  html body .ca-navwrap .ca-nav .navright>.kapcsolat{order:6;margin-left:auto!important}
+  html body .ca-navwrap .ca-nav .navright>.lang{order:7;margin-left:10px!important}
+  html body .ca-navwrap .ca-nav .navright>:not(.ca-sbtn):not(.ca-pbtn):not(.kapcsolat):not(.lang){order:8}
+  html body .ca-navwrap .ca-nav ul.menu .navlink{padding-left:11px!important;padding-right:11px!important}
+}
