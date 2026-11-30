@@ -431,6 +431,11 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
       <ol class="vp-tl"><li class="done"><b>Ajánlatkérés beérkezett</b><span>Most</span></li><li><b>Személyesen felvesszük veled a kapcsolatot</b><span class="vp-tl-via"></span></li><li><b>Írásos ajánlat</b><span>Autó, időpont, átvétel, végleges ár</span></li><li><b>Átveszed az autót</b><span class="vp-tl-date"></span></li></ol>
     </div>
   </div>
+  <div class="vp-mfaq vp-bookfaq" id="kerdesek">
+  <div class="vp-ey">Gyakori kérdések</div><h2>Amit érdemes tudni</h2>
+  <div class="vp-faq">${[0, 1, 2, 4, 6, 9].map(i => `<details><summary>${FAQ[i][0]}</summary><p>${FAQ[i][1]}</p></details>`).join('')}</div>
+  <p class="vp-faqmore"><a href="/vip/gyakori-kerdesek/">Összes kérdés →</a></p>
+</div>
   <aside class="vp-sum" data-rv aria-live="polite">
     <div class="vp-sum-card">
       <div class="vp-sum-img"><span>${svg(IC.spark, 26)}</span></div>
@@ -459,11 +464,6 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
   </aside>
   </div>
 </div><script type="application/json" id="vp-cars">${PICK_JSON}</script></section>
-<section class="vp-sec vp-mfaq" id="kerdesek"><div class="vp-wrap">
-  <div class="vp-ey">Gyakori kérdések</div><h2>Amit érdemes tudni</h2>
-  <div class="vp-faq">${[0, 1, 2, 4, 6, 9].map(i => `<details><summary>${FAQ[i][0]}</summary><p>${FAQ[i][1]}</p></details>`).join('')}</div>
-  <p class="vp-faqmore"><a href="/vip/gyakori-kerdesek/">Összes kérdés →</a></p>
-</div></section>
 <footer class="vp-foot"><div class="vp-wrap">© ${new Date().getFullYear()} Caradvance · <a href="/">caradvance.hu</a> · <a href="/adatkezeles/">Adatkezelés</a> · <a href="/impresszum/">Impresszum</a></div></footer>
 <div class="vp-bar" aria-hidden="false"><a class="vp-btn vp-gold" href="#foglalas">Ajánlatot kérek</a><a class="vp-bar-ic" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAI}</a><a class="vp-bar-ic" href="tel:${TEL}" aria-label="Hívás: ${TELTXT}">${svg(IC.phone, 18)}</a></div>
 <div class="vp-lb" id="vp-lb" hidden role="dialog" aria-modal="true" aria-label="Fotónézegető"><div class="vp-lb-top"><b class="vp-lb-h"></b><span class="vp-lb-n"></span><button type="button" class="vp-lb-x" aria-label="Bezárás">${svg('<path d="M6 6l12 12M18 6 6 18"/>', 22)}</button></div><div class="vp-lb-track"></div><button type="button" class="vp-lb-p" aria-label="Előző">${svg('<path d="m15 6-6 6 6 6"/>', 24)}</button><button type="button" class="vp-lb-nx" aria-label="Következő">${svg('<path d="m9 6 6 6-6 6"/>', 24)}</button></div>
@@ -1105,6 +1105,35 @@ html[data-vip] #ca-vipp .vp-mfaq{padding-bottom:110px!important;position:relativ
 html[data-vip] #ca-vipp .vp-mfaq .vp-faq{margin:30px auto 0}
 html[data-vip] #ca-vipp .vp-faqmore{text-align:center;max-width:none!important;margin:24px auto 0!important}
 html[data-vip] #ca-vipp .vp-faqmore a{color:var(--vp-red);font-weight:700;text-decoration:none;font-size:15px}
+
+/* GYIK a foglalási űrlap alatt, a bal oszlopban (a jobb oldali összesítő mellett), hogy ne maradjon üres hely */
+html[data-vip] #ca-vipp .vp-book{grid-template-areas:"main sum" "faq sum";row-gap:56px}
+html[data-vip] #ca-vipp .vp-book>.vp-book-main{grid-area:main}
+html[data-vip] #ca-vipp .vp-book>.vp-sum{grid-area:sum;align-self:start}
+html[data-vip] #ca-vipp .vp-bookfaq{grid-area:faq;padding:0!important;min-width:0}
+html[data-vip] #ca-vipp .vp-bookfaq>:is(.vp-ey,h2){text-align:left!important}
+html[data-vip] #ca-vipp .vp-bookfaq h2{font-size:clamp(28px,2.8vw,40px)!important}
+html[data-vip] #ca-vipp .vp-bookfaq .vp-faq{margin:22px 0 0!important;max-width:none}
+html[data-vip] #ca-vipp .vp-bookfaq .vp-faqmore{text-align:left;margin:20px 0 0!important}
+html[data-vip] #ca-vipp .vp-booksec{padding-bottom:110px!important}
+@media(max-width:1000px){html[data-vip] #ca-vipp .vp-book{grid-template-areas:"main" "sum" "faq";row-gap:28px}html[data-vip] #ca-vipp .vp-bookfaq{margin-top:28px}}
+
+/* űrlap és összesítő egymás mellett, azonos felső és alsó vonallal; a kérdések teljes szélességben alattuk */
+html[data-vip] #ca-vipp .vp-book{grid-template-areas:"main sum" "faq faq"!important;align-items:stretch!important}
+html[data-vip] #ca-vipp .vp-book>.vp-sum{position:static!important;align-self:stretch!important;display:flex!important;flex-direction:column;gap:12px}
+html[data-vip] #ca-vipp .vp-book>.vp-sum>.vp-sum-card{flex:1}
+html[data-vip] #ca-vipp .vp-sum-img{aspect-ratio:16/9!important}
+html[data-vip] #ca-vipp .vp-book>.vp-book-main{display:flex;flex-direction:column}
+html[data-vip] #ca-vipp #vp-form{flex:1;display:flex!important;flex-direction:column}
+html[data-vip] #ca-vipp #vp-form .vp-nav2{margin-top:auto!important}
+html[data-vip] #ca-vipp #vp-form .vp-step:not([hidden])+.vp-err,html[data-vip] #ca-vipp #vp-form .vp-step:not([hidden]){margin-bottom:22px}
+html[data-vip] #ca-vipp .vp-bookfaq{max-width:880px;width:100%;margin:0 auto}
+html[data-vip] #ca-vipp .vp-bookfaq>:is(.vp-ey,h2),html[data-vip] #ca-vipp .vp-bookfaq .vp-faqmore{text-align:center!important}
+@media(max-width:1000px){html[data-vip] #ca-vipp .vp-book{grid-template-areas:"main" "sum" "faq"!important}}
+
+html[data-vip] #ca-vipp .vp-book .vp-pick{max-height:none!important;overflow:visible!important}
+html[data-vip] #ca-vipp .vp-sum-img{aspect-ratio:2/1!important}
+html[data-vip] #ca-vipp .vp-bookfaq>.vp-ey{display:block!important;width:100%;text-align:center!important}
 </style>`;
 
 
