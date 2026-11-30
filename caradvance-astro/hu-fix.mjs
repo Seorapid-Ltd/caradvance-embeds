@@ -50,7 +50,7 @@ const CORP_M = '<div class="m-acc"><button class="m-accbtn" type="button">Cégek
 const VIP_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
 const VIP_BTN = '<a class="ca-vip" href="/vip/" aria-label="VIP luxusautó-bérlés">' + VIP_SVG + '<span>VIP</span></a>';
 const VIP_M = '<a class="ca-vip ca-vip-m" href="/vip/">' + VIP_SVG + '<span>VIP luxusautó-bérlés</span></a>';
-const VIP_LINKS = [["VIP luxusautó-bérlés","/vip/"],["VIP flotta","/vip/#flotta"],["Foglalás","/vip/#foglalas"],["Hogyan működik","/vip/hogyan-mukodik/"],["Gyakori kérdések","/vip/gyakori-kerdesek/"]];
+const VIP_LINKS = [["VIP flotta","/vip/"],["Alkalmak","/vip/#alkalmak"],["Foglalás","/vip/#foglalas"],["Hogyan működik","/vip/hogyan-mukodik/"],["Gyakori kérdések","/vip/gyakori-kerdesek/"]];
 const VIP_LI = '<li class="navitem ca-navvip"><button class="navlink" type="button">VIP<span class="chev">⌄</span></button><div class="dropdown"><div class="dd-inner">' + VIP_LINKS.map(([t, h]) => '<a class="ddi" href="' + h + '">' + t + '</a>').join('') + '</div></div></li>';
 const VIP_MI = '<div class="m-acc ca-mvip"><button class="m-accbtn" type="button">VIP<span class="m-plus">+</span></button><div class="m-sub">' + VIP_LINKS.map(([t, h]) => '<a href="' + h + '">' + t + '</a>').join('') + '</div></div>';
 
