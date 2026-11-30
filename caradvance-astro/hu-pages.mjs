@@ -967,6 +967,12 @@ html[data-vip] #ca-vipp .vp-marq-row i{flex:none;width:10px;height:10px;border-r
 @keyframes vpMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){html[data-vip] #ca-vipp .vp-marq-in{animation:none}html[data-vip] #ca-vipp .vp-marq{-webkit-mask-image:none;mask-image:none}html[data-vip] #ca-vipp .vp-marq-row:last-child{display:none}html[data-vip] #ca-vipp .vp-marq-in,html[data-vip] #ca-vipp .vp-marq-row{flex-wrap:wrap;justify-content:center;width:100%}}
 @media(max-width:600px){html[data-vip] #ca-vipp .vp-marq{padding:18px 0;margin-top:24px}html[data-vip] #ca-vipp .vp-marq-row span{padding:0 20px}html[data-vip] #ca-vipp .vp-marq-row i{width:7px;height:7px}html[data-vip] #ca-vipp .vp-marq-in{animation-duration:28s}}
+
+/* úszó sáv a többi szakasz stílusához igazítva: tartalomszélességű fehér kártya, főoldali félkövér betű, normál méret */
+html[data-vip] #ca-vipp .vp-marq{width:auto!important;margin:30px 0 0!important;padding:22px 0!important;border:1px solid var(--vp-line)!important;border-radius:24px!important;background:var(--vp-card)!important}
+html[data-vip] #ca-vipp .vp-marq-row span{font-size:clamp(20px,2vw,28px)!important;font-weight:800!important;letter-spacing:-.02em!important;font-style:normal!important;color:var(--vp-ink)!important;padding:0 26px!important}
+html[data-vip] #ca-vipp .vp-marq-row i{width:7px!important;height:7px!important}
+@media(max-width:600px){html[data-vip] #ca-vipp .vp-marq{padding:16px 0!important;border-radius:20px!important}html[data-vip] #ca-vipp .vp-marq-row span{font-size:18px!important;padding:0 16px!important}}
 html[data-vip] #ca-vipp .vp-occnote{text-align:center;max-width:none!important;margin:26px auto 0!important;font-size:15px;color:var(--vp-mut)}
 html[data-vip] #ca-vipp .vp-occcta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:16px;font-weight:600;color:var(--vp-ink)}
 html[data-vip] #ca-vipp .vp-occcta .vp-btn{display:inline-flex;align-items:center;gap:8px;width:auto!important}
