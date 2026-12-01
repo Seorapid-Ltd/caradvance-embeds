@@ -161,7 +161,7 @@ const SB = 'https://dojspukytlbetcrsgwld.supabase.co/storage/v1/object/public/fa
 // saját, feltöltött fotóknál (a fájlnév '/'-rel kezdődik) a helyi fájlt használjuk
 const IMG = (id, f, w = 1080) => f.startsWith('/') ? f : 'https://caradvance.de/_next/image?url=' + encodeURIComponent(SB + id + '/' + f) + '&w=' + w + '&q=75';
 const FLEET = [ // [név, kategória, napidíj, hétvége, hét, adatok, mappa, fotók] — bruttó (áfával) euró; 0 = ár kérésre
-  ['Ferrari 812 GTS Superfast', 'Sportautó', 2678, 7081, 14726, ['Automata', '800 LE', '2 ülés'], '5538', ['IMG_7994.jpg', 'IMG_7981.jpg', 'IMG_7996.jpg', 'IMG_7995.jpg']],
+  ['Ferrari 812 GTS Superfast', 'Sportautó', 2678, 7081, 14726, ['Automata', '800 LE', '2 ülés'], '5538', ['/vip/812/812-hero.jpg', '/vip/812/812-02.jpg', '/vip/812/812-03.jpg', '/vip/812/812-04.jpg', '/vip/812/812-05.jpg', '/vip/812/812-06.jpg', '/vip/812/812-07.jpg']],
   ['Ferrari SF90 Spider', 'Sportautó', 2678, 7081, 14875, ['Automata', '1001 LE', '2 ülés'], '5569', ['/vip/sf90/sf90-hero.jpg', '/vip/sf90/sf90-02.jpg', '/vip/sf90/sf90-03.jpg', '/vip/sf90/sf90-04.jpg', '/vip/sf90/sf90-05.jpg', '/vip/sf90/sf90-06.jpg']],
   ['Ferrari 296 GTS', 'Sportautó', 1695, 3950, 9900, ['Automata', 'Benzin', '2 ülés'], '5706', ['IMG_5052.jpg', 'IMG_5057.jpg', 'IMG_5053.jpg', 'IMG_5058.jpg']],
   ['Ferrari F8 Spider', 'Cabrio', 1660, 4980, 11841, ['Automata', '720 LE', '2 ülés'], '5537', ['IMG_9021.jpg', 'IMG_9023.jpg', 'IMG_9022.jpg', 'IMG_9024.jpg']],
@@ -179,6 +179,10 @@ const FLEET = [ // [név, kategória, napidíj, hétvége, hét, adatok, mappa, 
 ];
 const AVAIL = { '5532': '2026. dec. 1-től', '4946': '2026. dec. 1-től', '1110': '2026. dec. 29-től', '4940': '2027. febr. 1-től' };
 const NOPHOTO = { '5532': 1 }; // a caradvance.de-n is hiányzik a fotója // a caradvance.de-n is hiányzik a fotója
+// Borítókép autónként: flottakártya, a foglalás autóválasztója és az autóoldal telefonos fejléce ezt mutatja,
+// ha az első fotó ezekhez túl szűk kivágású (a teljes autó nem fér bele). Ha nincs megadva, az első fotó megy.
+const CAR_COVER = { '5538': '/vip/812/812-cover.jpg' };
+const COVER = (id, imgs, w) => CAR_COVER[id] || IMG(id, imgs[0], w);
 const eur = n => '€' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 const BRAND = n => n.split(/[ -]/)[0];
 // adatsorok a Romans-féle tiszta kártyához (címke: érték)
@@ -233,7 +237,7 @@ const DW_TPL = (name, cat, price, we, wk, specs, id, imgs) => `<template>
     </template>`;
 const GRID_HTML = `<div class="vp-grid">
   ${GRID_ORDER.map((ix, k) => { const [name, cat, price, we, wk, specs, id, imgs] = FLEET[ix]; const big = /s7|s6/.test(GRID_SIZE[k]); return `<article class="vp-gi vp-gi-${GRID_SIZE[k]}" data-cat="${cat}" data-brand="${BRAND(name)}" data-href="/vip/flotta/${SLUG[ix]}/">
-    <button type="button" class="vp-gi-ph" aria-label="${name} – fotók és részletek">${NOPHOTO[id] ? `<span class="vp-gi-np"><b>${BRAND(name)}</b>Fotó hamarosan</span>` : `<img src="${IMG(id, imgs[0], big ? 1200 : 828)}" alt="${name}" loading="lazy" decoding="async" width="${big ? 1200 : 828}" height="${big ? 800 : 552}">`}<span class="vp-gi-av${AVAIL[id] ? ' later' : ''}"><i></i>${AVTXT(id)}</span></button>
+    <button type="button" class="vp-gi-ph" aria-label="${name} – fotók és részletek">${NOPHOTO[id] ? `<span class="vp-gi-np"><b>${BRAND(name)}</b>Fotó hamarosan</span>` : `<img src="${COVER(id, imgs, big ? 1200 : 828)}" alt="${name}" loading="lazy" decoding="async" width="${big ? 1200 : 828}" height="${big ? 800 : 552}">`}<span class="vp-gi-av${AVAIL[id] ? ' later' : ''}"><i></i>${AVTXT(id)}</span></button>
     <div class="vp-gi-tx">
       <span class="vp-gi-ey">${BRAND(name)} · ${cat}</span>
       <h3>${H3(name)}</h3>
@@ -425,7 +429,7 @@ const CATS = ['Sportautó', 'Cabrio', 'SUV', 'Limuzin'];
 const BRANDS = [['Ferrari', '/vip-logo-ferrari.png'], ['Porsche', '/brand-porsche.png'], ['Bentley', '/vip-logo-bentley.png', '/vip-logo-bentley-w.png'], ['Mercedes', '/vip-logo-mercedes.png'], ['BMW', '/vip-logo-bmw.png'], ['Audi', '/vip-logo-audi.png']];
 const WA = 'https://wa.me/36302336060?text=' + encodeURIComponent('Szia! VIP luxusautó-bérlés miatt írok.');
 const WAI = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
-const PICKS = []; FLEET.forEach(([n, , p, we, wk, , id, imgs]) => { if (!PICKS.some(x => x.n === n)) PICKS.push({ n, p, we, wk, img: NOPHOTO[id] ? '' : IMG(id, imgs[0], 384) }); });
+const PICKS = []; FLEET.forEach(([n, , p, we, wk, , id, imgs]) => { if (!PICKS.some(x => x.n === n)) PICKS.push({ n, p, we, wk, img: NOPHOTO[id] ? '' : COVER(id, imgs, 384) }); });
 const PICK_HTML = PICKS.map(c => `<label class="vp-pc"><input type="radio" name="car" value="${c.n}"><span class="vp-pc-img">${c.img ? `<img src="${c.img}" alt="" loading="lazy" decoding="async">` : svg(IC.spark, 22)}</span><b>${c.n}</b><i>${c.p ? eur(c.p) + ' / nap' : 'Ár kérésre'}</i></label>`).join('');
 const PICK_JSON = JSON.stringify(Object.fromEntries(PICKS.map(c => [c.n, [c.p, c.we, c.wk, c.img ? c.img.replace('w=384', 'w=828') : '']])));
 const FAQ = [
@@ -1399,6 +1403,7 @@ const VIP_CAR_CSS = `<style id="ca-dark-hu-vip-car">
 /* ---- Fejléckép ---- */
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero{position:relative!important;display:flex!important;align-items:flex-end!important;min-height:max(min(76vh,780px),460px)!important;margin-top:calc(0px - var(--navh,80px))!important;background:#0B0B0D!important;overflow:hidden!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media{position:absolute!important;inset:0!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media picture{display:contents!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 70%!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media::after{content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;background:linear-gradient(0deg,#0B0B0D 0%,rgba(11,11,13,.25) 32%,rgba(11,11,13,0) 58%,rgba(11,11,13,.6) 100%)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-np{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;font-size:13px!important;font-weight:600!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:var(--vp-mut)!important}
@@ -1508,10 +1513,13 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-lb-p,html[data-vip].ca-dar
 const VIP_CAR_JS = `<script id="ca-vip-car-js">(function(){var R=document.getElementById('ca-vipp');if(!R)return;var d=document.documentElement,lb=document.getElementById('vc-lb'),gs=[].slice.call(R.querySelectorAll('.vc-g'));if(lb&&gs.length){var tr=lb.querySelector('.vc-lb-track'),nn=lb.querySelector('.vc-lb-n'),last=null;var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,cur=-1;var ix=function(){return Math.round(tr.scrollLeft/tr.clientWidth)},vs=function(i){if(i===cur)return;cur=i;[].forEach.call(tr.children,function(c,k){if(c.tagName!=='VIDEO')return;if(k===i&&!RM){try{c.currentTime=0}catch(_){}var p=c.play();p&&p.catch&&p.catch(function(){})}else c.pause()})},up=function(){nn.textContent=(ix()+1)+' / '+tr.children.length;vs(ix())};var op=function(i){last=document.activeElement;if(!tr.children.length)tr.innerHTML=gs.map(function(b){var m=b.querySelector('img'),s=b.getAttribute('data-video'),a=m.alt.replace(/"/g,'&quot;');return s?'<video src="'+s+'" muted playsinline preload="auto" aria-label="'+a+'"'+(RM?' controls poster="'+m.getAttribute('data-big')+'"':'')+'></video>':'<img src="'+m.getAttribute('data-big')+'" alt="'+a+'" decoding="async">'}).join('');lb.hidden=false;d.style.setProperty('overflow','hidden','important');requestAnimationFrame(function(){tr.scrollLeft=i*tr.clientWidth;up();lb.querySelector('.vc-lb-x').focus()})};var cl=function(){lb.hidden=true;vs(-1);d.style.removeProperty('overflow');last&&last.focus&&last.focus()},go=function(k){tr.scrollTo({left:(ix()+k)*tr.clientWidth,behavior:'smooth'})};gs.forEach(function(b,i){b.addEventListener('click',function(){op(i)})});var v=R.querySelector('.vc-view');v&&v.addEventListener('click',function(){op(0)});tr.addEventListener('scroll',up,{passive:true});lb.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t.classList.contains('vc-lb-x'))cl();else if(t&&t.classList.contains('vc-lb-p'))go(-1);else if(t&&t.classList.contains('vc-lb-nx'))go(1);else if(e.target.tagName==='VIDEO'&&!RM){var c=e.target;if(c.paused){if(c.ended)c.currentTime=0;c.play()}else c.pause()}else if(e.target===tr)cl()});document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')cl();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)})}var hv=R.querySelector('.vc-hero-video'),pb=R.querySelector('.vc-play');if(hv&&pb){var H=R.querySelector('.vc-hero'),lbl=pb.querySelector('.vc-x'),st=0;var off=function(){st=0;hv.pause();H.classList.remove('vc-vid');pb.setAttribute('aria-pressed','false');lbl.textContent=' lejátszása';setTimeout(function(){if(!st)hv.hidden=true},850)};var on=function(){st=1;hv.hidden=false;pb.setAttribute('aria-pressed','true');lbl.textContent=' megállítása';try{hv.currentTime=0}catch(_){}var p=hv.play();p&&p.catch&&p.catch(off)};hv.addEventListener('playing',function(){if(st)H.classList.add('vc-vid')});hv.addEventListener('ended',off);pb.addEventListener('click',function(){st?off():on()});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;if(!rm&&!sd&&innerWidth>700)on()}fetch('https://open.er-api.com/v6/latest/EUR').then(function(r){return r.json()}).then(function(x){var k=x&&x.rates&&x.rates.HUF;if(!k)return;[].forEach.call(R.querySelectorAll('.vp-huf'),function(s){s.textContent='≈ '+(Math.round(s.dataset.eur*k/1000)*1000).toLocaleString('hu-HU')+' Ft';s.hidden=false})}).catch(function(){});})();</script>`;
 // Bemutatóvideó (intro) autónként: az autóoldal fejlécképén indul (asztali gépen magától, némán; telefonon gombnyomásra),
 // a végén visszaáll a képre. Kulcs: a FLEET mappa-azonosítója. CAR_HERO: külön fejléckép az autóoldalra (ha nincs, az első fotó).
-const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro.mp4' };
-const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg' };
+const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro-2.mp4' };
+const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-hero.jpg' };
 // Az autóoldal galériáját (és a fotónézegetőt) nyitó rövid videó autónként; poster: a csempén látszó állókép.
-const CAR_GAL_VIDEO = { '5569': { src: '/vip/sf90/sf90-lights.mp4', poster: '/vip/sf90/sf90-lights.jpg' } };
+const CAR_GAL_VIDEO = {
+  '5569': { src: '/vip/sf90/sf90-lights.mp4', poster: '/vip/sf90/sf90-lights.jpg' },
+  '5538': { src: '/vip/812/812-lights.mp4', poster: '/vip/812/812-lights.jpg' },
+};
 const CAR_ABOUT = (name, cat, price) => `${name}: ${cat === 'SUV' ? cat : cat.toLowerCase()} a CarAdvance VIP flottájából, napi, hétvégi vagy heti bérlésre. Minden bérlésben napi 200 km benne van${price ? ', az árak áfával értendők' : ''}. ${price ? 'A végleges árat' : 'Az árat'}, a kauciót és a feltételeket a személyes, írásos ajánlat tartalmazza; az autót a telephelyünkön vagy egy egyeztetett helyszínen veheted át.`;
 const CAR_PAGE = ix => {
   const [name, cat, price, we, wk, specs, id, imgs] = FLEET[ix];
@@ -1520,7 +1528,7 @@ const CAR_PAGE = ix => {
   const pr = (l, v) => `<div><span>${l}</span><b>${eur(v)}<small class="vp-huf" data-eur="${v}" hidden></small></b></div>`;
   return `<main id="ca-vipp" class="vp-carpage" data-dm-skip="1">
 <section class="vc-hero">
-  <div class="vc-hero-media">${n ? `<img src="${CAR_HERO[id] || IMG(id, imgs[0], 1920)}" alt="${name}" width="1920" height="${CAR_HERO[id] ? 1086 : 1280}" fetchpriority="high" decoding="async">` : `<div class="vc-hero-np"><b>${brand}</b>Fotó hamarosan</div>`}${vid ? `<video class="vc-hero-video" src="${vid}" muted playsinline preload="none" hidden aria-label="${name} – bemutatóvideó"></video>` : ''}</div>
+  <div class="vc-hero-media">${n ? `${CAR_COVER[id] ? `<picture><source media="(max-width:700px)" srcset="${CAR_COVER[id]}">` : ''}<img src="${CAR_HERO[id] || IMG(id, imgs[0], 1920)}" alt="${name}" width="1920" height="${CAR_HERO[id] ? 1086 : 1280}" fetchpriority="high" decoding="async">${CAR_COVER[id] ? '</picture>' : ''}` : `<div class="vc-hero-np"><b>${brand}</b>Fotó hamarosan</div>`}${vid ? `<video class="vc-hero-video" src="${vid}" muted playsinline preload="none" hidden aria-label="${name} – bemutatóvideó"></video>` : ''}</div>
   <div class="vp-wrap vc-hero-in">
     <nav class="vc-crumb" aria-label="Morzsamenü"><a href="/vip/?look=reserve#flotta">VIP flotta</a><span aria-hidden="true">›</span><span>${brand}</span><span aria-hidden="true">›</span><span aria-current="page">${name}</span></nav>
     <div class="vc-hero-btns">${vid ? `<button type="button" class="vp-btn vp-ghost vc-play" aria-pressed="false">${svg('<path d="M8 5.5v13l10.5-6.5z"/>', 17)}${svg('<path d="M7 7h10v10H7z"/>', 17)}<span>Videó<span class="vc-x"> lejátszása</span></span></button>` : ''}${all > 1 ? `<button type="button" class="vp-btn vp-ghost vc-view">${svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', 17)}<span>Képek<span class="vc-x"> megtekintése</span> (${all})</span></button>` : ''}</div>
