@@ -31,7 +31,9 @@ const SITEMAP  = path.join(DIST, 'sitemap.xml');
 const BAZIS    = 'https://www.caradvance.hu';
 const URL_PATH = '/honositas-kalkulator/';
 
-const CIM  = 'Honosítás és regisztrációs adó kalkulátor 2026 – ingyenes | CarAdvance';
+// 2026-12-01: a fő kulcsszó („honosítás kalkulátor”) újra a cím elején. A nov. 6-i
+// „Honosítás és regisztrációs adó kalkulátor…” cím után a kulcsszó 9–10. helyről 44.-re esett (GSC).
+const CIM  = 'Honosítás kalkulátor 2026 – regisztrációs adó és költség | CarAdvance';
 const LEIR = 'Ingyenes honosítás kalkulátor: a külföldről hozott autó regisztrációs adója és a honosítás teljes költsége (vagyonszerzési illeték, eredetiségvizsgálat, okmányok) a NAV 2026-os táblái alapján.';
 
 // A hero az Import (beszerzési folyamat) oldal heroját tükrözi. A .hero, .scrim,
