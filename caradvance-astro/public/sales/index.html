@@ -3250,6 +3250,9 @@ $('#ofList').addEventListener('click',async e=>{
   const slPics=c=>{const dc=c.desk&&(S.cars||[]).find(x=>x.id===c.desk);const p=dc?pics(dc):[];return p.length?p:(c.photos&&c.photos.length?c.photos:(c.photo?[c.photo]:[]))};
   const pOpts=c=>{const seen=new Set();return (c.prices||[]).slice().sort((a,b)=>String(b.iso||b.date).localeCompare(String(a.iso||a.date))).filter(x=>{const k=Math.round(Number(x.price));if(!k||seen.has(k))return false;seen.add(k);return true})};
   const gapOf=c=>{const g=n0(c.gross),p=(c.comp||[]).map(x=>x.price).filter(Boolean);if(!g||!p.length)return null;const avg=p.reduce((a,b)=>a+b,0)/p.length;return{min:Math.min(...p),avg,d:(avg-g)/g}};
+  // same order as Járművek: P1-01, P1-02 … P2-…, S26-…, V-…; cars without a desk number last (1 Dec 2026)
+  const deskKey=c=>{const m=String(c.desk||'').match(/^(P1|P2|S26|V)-(\d+)/);return m?[{P1:0,P2:1,S26:2,V:3}[m[1]],+m[2]]:[9,+String(c.id).replace(/\D/g,'')||0]};
+  const deskCmp=(a,b)=>{const x=deskKey(a),y=deskKey(b);return x[0]-y[0]||x[1]-y[1]};
   function render(){
     const d=SL.data;if(!d)return;const cars=d.cars||[];
     const mk=$('#slMake'),so=$('#slSort');const mv=mk.value,sv=so.value||'id';
@@ -3259,7 +3262,7 @@ $('#ofList').addEventListener('click',async e=>{
     const q=$('#slQ').value.trim().toLowerCase();
     let L=cars.filter(c=>(!mv||c.make===mv)&&(!q||[c.id,c.model,c.aka,c.colour,c.vin,c.plate,c.desk].join(' ').toLowerCase().includes(q)));
     const G=c=>{const g=gapOf(c);return g?g.d:9};
-    L.sort(sv==='price'?(a,b)=>(n0(b.gross)||0)-(n0(a.gross)||0):sv==='priceasc'?(a,b)=>(n0(a.gross)||1e12)-(n0(b.gross)||1e12):sv==='km'?(a,b)=>(n0(a.km)||1e9)-(n0(b.km)||1e9):(a,b)=>a.id.localeCompare(b.id));
+    L.sort(sv==='price'?(a,b)=>(n0(b.gross)||0)-(n0(a.gross)||0):sv==='priceasc'?(a,b)=>(n0(a.gross)||1e12)-(n0(b.gross)||1e12):sv==='km'?(a,b)=>(n0(a.km)||1e9)-(n0(b.km)||1e9):deskCmp);
     $('#slCount').textContent=`${L.length} / ${cars.length}`;
     let tb=document.getElementById('slTest');if(d.priceMode==='test'){if(!tb){tb=document.createElement('p');tb.id='slTest';tb.className='sltest';$('#slRows').before(tb)}tb.textContent=t('sl_testbar')}else if(tb)tb.remove();
     const can=!!SL.data.canPrice,loc=window.__loc||'en-GB';
