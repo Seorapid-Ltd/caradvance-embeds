@@ -338,7 +338,7 @@
     li: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0A66C2"/><rect x="12" y="19" width="5.4" height="17" fill="#fff"/><circle cx="14.7" cy="13.6" r="3.2" fill="#fff"/><path fill="#fff" d="M21.6 19h5.2v2.4c.8-1.4 2.6-2.8 5.3-2.8 5.4 0 6.4 3.5 6.4 8.1V36h-5.4v-8.1c0-2-.1-4.4-2.7-4.4-2.7 0-3.1 2.1-3.1 4.3V36h-5.4V19z"/></svg>'
   };
   var CSS = '' +
-    '@media (min-width:1100px){.mm-on .ca-nav .menu .dropdown{display:none!important}.mm-on .ca-nav .menu .navitem.mm-act>.navlink{color:#E2001A}}' +
+    '@media (min-width:1100px){.mm-on .ca-nav .menu .dropdown{display:none!important}.mm-on .ca-nav .menu .navitem.mm-act>.navlink{color:#E2001A}.mm-on .ca-nav .menu .navitem:hover .navlink .chev{transform:none}.mm-on .ca-nav .menu .navitem.mm-act .navlink .chev{transform:rotate(180deg);color:#E2001A}}' +
     '@media (max-width:1099.98px){.mm-panel{display:none!important}}' +
     '.mm-panel{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,6px);width:min(1320px,calc(100vw - 28px));background:#fff;border-radius:26px;box-shadow:0 22px 60px rgba(8,8,10,.22);opacity:0;visibility:hidden;transition:opacity .16s ease,transform .16s ease,visibility 0s .16s;z-index:1001;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#14151A}' +
     '.mm-panel.open{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .16s ease,transform .16s ease}' +
@@ -735,9 +735,8 @@
     items.forEach(function (li, i) {
       var btn = li.querySelector('.navlink'); if (!btn) return;
       btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
-      li.addEventListener('mouseenter', function () { if (!desktop()) return; clearTimeout(tOpen); clearTimeout(tClose); tOpen = setTimeout(function () { open(i); }, panel.classList.contains('open') ? 60 : 140); });
-      li.addEventListener('mouseleave', function () { if (!desktop()) return; clearTimeout(tOpen); closeSoon(); });
-      btn.addEventListener('click', function (e) { if (!desktop()) return; e.preventDefault(); e.stopImmediatePropagation(); if (/^\s*VIP\b/.test(btn.textContent)) { close(); location.href = '/vip/'; return; } if (panel.classList.contains('open') && cur === i) close(); else open(i); }, true);
+      /* a menü csak kattintásra nyílik (rámutatásra nem) */
+      btn.addEventListener('click', function (e) { if (!desktop()) return; e.preventDefault(); e.stopImmediatePropagation(); if (panel.classList.contains('open') && cur === i) close(); else open(i); }, true);
       btn.addEventListener('keydown', function (e) { if (!desktop()) return; if (e.key === 'ArrowDown') { e.preventDefault(); open(i); var a = panel.querySelector('a'); if (a) a.focus(); } });
     });
     panel.addEventListener('mouseenter', function () { clearTimeout(tClose); });
@@ -749,7 +748,6 @@
       [].forEach.call(panel.querySelectorAll('.mm-tab'), function (x) { var on = x.getAttribute('data-tab') === SALE_TAB; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
       [].forEach.call(panel.querySelectorAll('.mm-pane'), function (x) { x.classList.toggle('off', x.getAttribute('data-pane') !== SALE_TAB); });
     });
-    panel.addEventListener('mouseleave', closeSoon);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) { var b = items[cur] && items[cur].querySelector('.navlink'); close(); if (b) b.focus(); } });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
     panel.addEventListener('focusout', function (e) { if (e.relatedTarget && !panel.contains(e.relatedTarget) && !wrap.querySelector('.menu').contains(e.relatedTarget)) close(); });
