@@ -161,7 +161,7 @@ const SB = 'https://dojspukytlbetcrsgwld.supabase.co/storage/v1/object/public/fa
 // saját, feltöltött fotóknál (a fájlnév '/'-rel kezdődik) a helyi fájlt használjuk
 const IMG = (id, f, w = 1080) => f.startsWith('/') ? f : 'https://caradvance.de/_next/image?url=' + encodeURIComponent(SB + id + '/' + f) + '&w=' + w + '&q=75';
 const FLEET = [ // [név, kategória, napidíj, hétvége, hét, adatok, mappa, fotók] — bruttó (áfával) euró; 0 = ár kérésre
-  ['Ferrari 812 GTS Superfast', 'Sportautó', 2678, 7081, 14726, ['Automata', '800 LE', '2 ülés'], '5538', ['/vip/812/812-hero.jpg', '/vip/812/812-02.jpg', '/vip/812/812-03.jpg', '/vip/812/812-04.jpg', '/vip/812/812-05.jpg', '/vip/812/812-06.jpg', '/vip/812/812-07.jpg']],
+  ['Ferrari 812 GTS Superfast', 'Sportautó', 2678, 7081, 14726, ['Automata', '800 LE', '2 ülés'], '5538', ['/vip/812/812-01.jpg', '/vip/812/812-02.jpg', '/vip/812/812-03.jpg', '/vip/812/812-04.jpg', '/vip/812/812-05.jpg', '/vip/812/812-06.jpg', '/vip/812/812-07.jpg']],
   ['Ferrari SF90 Spider', 'Sportautó', 2678, 7081, 14875, ['Automata', '1001 LE', '2 ülés'], '5569', ['/vip/sf90/sf90-hero.jpg', '/vip/sf90/sf90-02.jpg', '/vip/sf90/sf90-03.jpg', '/vip/sf90/sf90-04.jpg', '/vip/sf90/sf90-05.jpg', '/vip/sf90/sf90-06.jpg']],
   ['Ferrari 296 GTS', 'Sportautó', 1695, 3950, 9900, ['Automata', 'Benzin', '2 ülés'], '5706', ['IMG_5052.jpg', 'IMG_5057.jpg', 'IMG_5053.jpg', 'IMG_5058.jpg']],
   ['Ferrari F8 Spider', 'Cabrio', 1660, 4980, 11841, ['Automata', '720 LE', '2 ülés'], '5537', ['IMG_9021.jpg', 'IMG_9023.jpg', 'IMG_9022.jpg', 'IMG_9024.jpg']],
@@ -1401,7 +1401,7 @@ const VIP_RSV_ON = `<script id="ca-vip-rsv-js">(function(){try{var d=document.do
 // A FLEET adataiból és fotóiból épül — új autó felvételekor magától létrejön az oldala.
 const VIP_CAR_CSS = `<style id="ca-dark-hu-vip-car">
 /* ---- Fejléckép ---- */
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero{position:relative!important;display:flex!important;align-items:flex-end!important;min-height:max(min(76vh,780px),460px)!important;margin-top:calc(0px - var(--navh,80px))!important;background:#0B0B0D!important;overflow:hidden!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero{position:relative!important;display:flex!important;align-items:flex-end!important;min-height:max(min(76vh,780px,62vw),460px)!important;margin-top:calc(0px - var(--navh,80px))!important;background:#0B0B0D!important;overflow:hidden!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media{position:absolute!important;inset:0!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media picture{display:contents!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 70%!important}
@@ -1484,19 +1484,21 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-lb-track video{cursor:poin
 @media(max-width:1000px){
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-cols{grid-template-columns:minmax(0,1fr)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-buy{grid-column:1!important;grid-row:auto!important;position:static!important;margin-top:32px!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero{display:block!important;min-height:0!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media{position:relative!important;inset:auto!important;height:min(calc(var(--navh,80px) + 58vw),76vh)!important;min-height:300px!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media::after{background:linear-gradient(0deg,#0B0B0D 0%,rgba(11,11,13,0) 18%,rgba(11,11,13,0) 62%,rgba(11,11,13,.6) 100%)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-in{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:16px!important;padding-top:18px!important;padding-bottom:0!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-view,html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-play{background:transparent!important}
 }
 @media(max-width:700px){
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero{display:block!important;min-height:0!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media{position:relative!important;inset:auto!important;height:calc(var(--navh,80px) + 58vw)!important;min-height:300px!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-media::after{background:linear-gradient(0deg,#0B0B0D 0%,rgba(11,11,13,0) 18%,rgba(11,11,13,0) 62%,rgba(11,11,13,.6) 100%)!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-in{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:16px!important;padding-top:18px!important;padding-bottom:0!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-in{align-items:stretch!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-crumb{flex-wrap:nowrap!important;min-width:0!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-crumb > :nth-child(2),html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-crumb > :nth-child(3){display:none!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-crumb a{flex:none!important;white-space:nowrap!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-crumb [aria-current]{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-btns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-btns > :only-child{grid-column:1 / -1!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-view,html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-play{justify-content:center!important;padding:0 12px!important;background:transparent!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-view,html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-play{justify-content:center!important;padding:0 12px!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-x{display:none!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-btns > :only-child .vc-x{display:inline!important}
 }
@@ -1514,7 +1516,7 @@ const VIP_CAR_JS = `<script id="ca-vip-car-js">(function(){var R=document.getEle
 // Bemutatóvideó (intro) autónként: az autóoldal fejlécképén indul (asztali gépen magától, némán; telefonon gombnyomásra),
 // a végén visszaáll a képre. Kulcs: a FLEET mappa-azonosítója. CAR_HERO: külön fejléckép az autóoldalra (ha nincs, az első fotó).
 const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro-2.mp4' };
-const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-hero.jpg' };
+const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-wide.jpg' };
 // Az autóoldal galériáját (és a fotónézegetőt) nyitó rövid videó autónként; poster: a csempén látszó állókép.
 const CAR_GAL_VIDEO = {
   '5569': { src: '/vip/sf90/sf90-lights.mp4', poster: '/vip/sf90/sf90-lights.jpg' },
