@@ -1505,14 +1505,17 @@ const VIP_CAR_JS = `<script id="ca-vip-car-js">(function(){var R=document.getEle
 // a végén visszaáll a képre. Kulcs: a FLEET mappa-azonosítója. CAR_HERO: külön fejléckép az autóoldalra (ha nincs, az első fotó).
 const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro.mp4' };
 const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg' };
+// Az autóoldalról (galéria, fotónézegető) kihagyott fotók; a flottakártyán és a foglalásnál megmaradnak.
+const CAR_GAL_SKIP = { '5569': ['/vip/sf90/sf90-01.jpg'] };
 const CAR_ABOUT = (name, cat, price) => `${name}: ${cat === 'SUV' ? cat : cat.toLowerCase()} a CarAdvance VIP flottájából, napi, hétvégi vagy heti bérlésre. Minden bérlésben napi 200 km benne van${price ? ', az árak áfával értendők' : ''}. ${price ? 'A végleges árat' : 'Az árat'}, a kauciót és a feltételeket a személyes, írásos ajánlat tartalmazza; az autót a telephelyünkön vagy egy egyeztetett helyszínen veheted át.`;
 const CAR_PAGE = ix => {
   const [name, cat, price, we, wk, specs, id, imgs] = FLEET[ix];
-  const n = NOPHOTO[id] ? 0 : imgs.length, brand = BRAND(name), vid = CAR_VIDEO[id];
+  const pics = imgs.filter(f => !(CAR_GAL_SKIP[id] || []).includes(f));
+  const n = NOPHOTO[id] ? 0 : pics.length, brand = BRAND(name), vid = CAR_VIDEO[id];
   const pr = (l, v) => `<div><span>${l}</span><b>${eur(v)}<small class="vp-huf" data-eur="${v}" hidden></small></b></div>`;
   return `<main id="ca-vipp" class="vp-carpage" data-dm-skip="1">
 <section class="vc-hero">
-  <div class="vc-hero-media">${n ? `<img src="${CAR_HERO[id] || IMG(id, imgs[0], 1920)}" alt="${name}" width="1920" height="${CAR_HERO[id] ? 1086 : 1280}" fetchpriority="high" decoding="async">` : `<div class="vc-hero-np"><b>${brand}</b>Fotó hamarosan</div>`}${vid ? `<video class="vc-hero-video" src="${vid}" muted playsinline preload="none" hidden aria-label="${name} – bemutatóvideó"></video>` : ''}</div>
+  <div class="vc-hero-media">${n ? `<img src="${CAR_HERO[id] || IMG(id, pics[0], 1920)}" alt="${name}" width="1920" height="${CAR_HERO[id] ? 1086 : 1280}" fetchpriority="high" decoding="async">` : `<div class="vc-hero-np"><b>${brand}</b>Fotó hamarosan</div>`}${vid ? `<video class="vc-hero-video" src="${vid}" muted playsinline preload="none" hidden aria-label="${name} – bemutatóvideó"></video>` : ''}</div>
   <div class="vp-wrap vc-hero-in">
     <nav class="vc-crumb" aria-label="Morzsamenü"><a href="/vip/?look=reserve#flotta">VIP flotta</a><span aria-hidden="true">›</span><span>${brand}</span><span aria-hidden="true">›</span><span aria-current="page">${name}</span></nav>
     <div class="vc-hero-btns">${vid ? `<button type="button" class="vp-btn vp-ghost vc-play" aria-pressed="false">${svg('<path d="M8 5.5v13l10.5-6.5z"/>', 17)}${svg('<path d="M7 7h10v10H7z"/>', 17)}<span>Videó<span class="vc-x"> lejátszása</span></span></button>` : ''}${n > 1 ? `<button type="button" class="vp-btn vp-ghost vc-view">${svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', 17)}<span>Képek<span class="vc-x"> megtekintése</span> (${n})</span></button>` : ''}</div>
@@ -1537,7 +1540,7 @@ const CAR_PAGE = ix => {
     <div class="vc-block"><h2>Adatok</h2><dl class="vc-spec">${ROWS(cat, specs).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
   </div>
 </div></section>
-${n > 1 ? `<section class="vp-sec vc-galsec"><div class="vp-wrap"><div class="vp-ey">Galéria</div><h2>${n} fotó</h2><div class="vc-gal vc-gal-r${n % 3}">${imgs.map((f, i) => { const big = i < [0, 4, 2][n % 3]; return `<button type="button" class="vc-g" aria-label="${name} – ${i + 1}. fotó nagyban"><img src="${IMG(id, f, big ? 1200 : 828)}" data-big="${IMG(id, f, 1920)}" alt="${name} – ${i + 1}. fotó" loading="lazy" decoding="async" width="${big ? 1200 : 828}" height="${big ? 800 : 552}"></button>`; }).join('')}</div></div></section>` : ''}
+${n > 1 ? `<section class="vp-sec vc-galsec"><div class="vp-wrap"><div class="vp-ey">Galéria</div><h2>${n} fotó</h2><div class="vc-gal vc-gal-r${n % 3}">${pics.map((f, i) => { const big = i < [0, 4, 2][n % 3]; return `<button type="button" class="vc-g" aria-label="${name} – ${i + 1}. fotó nagyban"><img src="${IMG(id, f, big ? 1200 : 828)}" data-big="${IMG(id, f, 1920)}" alt="${name} – ${i + 1}. fotó" loading="lazy" decoding="async" width="${big ? 1200 : 828}" height="${big ? 800 : 552}"></button>`; }).join('')}</div></div></section>` : ''}
 <section class="vp-sec vc-backsec"><div class="vp-wrap"><a class="vc-back" href="/vip/?look=reserve#flotta">← Vissza a VIP flottához</a></div></section>
 ${n > 1 ? `<div class="vc-lb" id="vc-lb" hidden role="dialog" aria-modal="true" aria-label="Fotónézegető"><div class="vc-lb-top"><b>${name}</b><span class="vc-lb-n"></span><button type="button" class="vc-lb-x" aria-label="Bezárás">${svg('<path d="M6 6l12 12M18 6 6 18"/>', 22)}</button></div><div class="vc-lb-track"></div><button type="button" class="vc-lb-p" aria-label="Előző">${svg('<path d="m15 6-6 6 6 6"/>', 24)}</button><button type="button" class="vc-lb-nx" aria-label="Következő">${svg('<path d="m9 6 6 6-6 6"/>', 24)}</button></div>` : ''}
 </main>` + VIP_CAR_JS;
