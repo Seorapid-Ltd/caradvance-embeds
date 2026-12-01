@@ -1286,22 +1286,23 @@ html[data-vip] #ca-vipp .vp-car .vp-prsub{flex-wrap:wrap;text-align:right}html[d
 //  • Színek: CarAdvance paletta (#0B0B0D, #E8EBF0, #A3ADBC, #E2001A, #B80015). A Cormorant Garamond betűtípus csak ebben a nézetben töltődik be.
 //  • A „Lapozz lejjebb…” felirat egyelőre CSS-ből jön (content) — véglegesítéskor a HTML-be kell tenni.
 const VIP_RSV_CSS = `<style id="ca-dark-hu-vip-rsv">
-html[data-vip].ca-dark.vp-rsv{--vp-bg:#0B0B0D;--vp-card:#121316;--vp-soft:#1A1B1F;--vp-line:rgba(232,235,240,.16);--vp-ink:#E8EBF0;--vp-mut:#A3ADBC;--vp-red:#E2001A;--vp-btn:#B80015;--vp-btn-t:#FFFFFF;--rsv-serif:"Cormorant Garamond","Times New Roman",serif;--rsv-head:#F4F1EA;--rsv-red-soft:#FF5266;--rsv-r:2px}
+html[data-vip].ca-dark.vp-rsv{--vp-bg:#0B0B0D;--vp-card:#121316;--vp-soft:#1A1B1F;--vp-line:rgba(232,235,240,.16);--vp-ink:#E8EBF0;--vp-mut:#A3ADBC;--vp-red:#DDE1E7;--vp-btn:#F4F1EA;--vp-btn-t:#0B0B0D;--rsv-serif:"Cormorant Garamond","Times New Roman",serif;--rsv-head:#F4F1EA;--rsv-r:2px}
 html[data-vip].ca-dark.vp-rsv,html[data-vip].ca-dark.vp-rsv body{background-color:#0B0B0D!important}
 /* ---- Általános: szélesség, gombok, címkék, címsorok ---- */
 html[data-vip].ca-dark.vp-rsv #ca-vipp{font-variant-numeric:lining-nums!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-wrap{max-width:1360px!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-btn{border-radius:var(--rsv-r)!important;font-weight:600!important;letter-spacing:.01em!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-btn .cbx-sh{border-radius:var(--rsv-r)!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-gold,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-hero .vp-gold{background:var(--vp-btn)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-gold:hover,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-hero .vp-gold:hover{background:var(--vp-red)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-gold,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-hero .vp-gold{background:var(--vp-btn)!important;border-color:var(--vp-btn)!important;color:var(--vp-btn-t)!important;-webkit-text-fill-color:var(--vp-btn-t)!important;box-shadow:none!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-gold:hover,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-hero .vp-gold:hover{background:#FFFFFF!important;border-color:#FFFFFF!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ghost{background:transparent!important;color:var(--vp-ink)!important;border-color:rgba(232,235,240,.42)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ghost:hover{background:rgba(232,235,240,.08)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ey{font-size:12px!important;font-weight:600!important;letter-spacing:.28em!important;text-transform:uppercase!important;color:var(--vp-mut)!important;text-align:left!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ey::before{content:""!important;display:inline-block!important;width:28px!important;height:1px!important;margin-right:14px!important;vertical-align:middle!important;background:var(--vp-red)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp h2{margin-left:0!important;margin-right:0!important;font-family:var(--rsv-serif)!important;font-weight:500!important;font-size:clamp(38px,4.2vw,58px)!important;line-height:1.05!important;letter-spacing:-.01em!important;color:var(--rsv-head)!important;text-align:left!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-sec .vp-wrap>p{margin-left:0!important;margin-right:0!important;text-align:left!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-howmore a,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faqmore a{color:var(--rsv-red-soft)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-howmore a,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faqmore a{color:var(--vp-red)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-howmore a:hover,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faqmore a:hover{color:#FFFFFF!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-howmore{justify-content:flex-start!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faqmore{text-align:left!important}
 /* ---- Hero ---- */
@@ -1375,6 +1376,13 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-bookfaq{grid-column:1!important;max-w
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-occp label,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-occp label span,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ck input{border-radius:var(--rsv-r)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-lg{font-family:var(--rsv-serif)!important;font-size:30px!important;font-weight:500!important;letter-spacing:0!important;color:var(--rsv-head)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-prog li{border-top-width:2px!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-prog li.on i{background:var(--vp-btn)!important;border-color:var(--vp-btn)!important;color:var(--vp-btn-t)!important;-webkit-text-fill-color:var(--vp-btn-t)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-seg input:checked+span{background:var(--vp-btn)!important;color:var(--vp-btn-t)!important;-webkit-text-fill-color:var(--vp-btn-t)!important;box-shadow:none!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-pc:has(input:checked)::after{background-color:var(--vp-btn)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ok-ic{background:var(--vp-btn)!important;color:var(--vp-btn-t)!important;-webkit-text-fill-color:var(--vp-btn-t)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-fl :is(input,select,textarea):focus{box-shadow:0 0 0 3px rgba(221,225,231,.14)!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-ck a{text-decoration:underline!important;text-underline-offset:3px!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-tile:hover .vp-tarr,html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-tile:focus-visible .vp-tarr{color:var(--vp-btn-t)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-pc{background:var(--vp-soft)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-sum-car{font-family:var(--rsv-serif)!important;font-size:30px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.1!important;color:var(--rsv-head)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-sum-eur{font-family:var(--rsv-serif)!important;font-size:42px!important;font-weight:500!important;letter-spacing:0!important;color:var(--rsv-head)!important}
@@ -1383,6 +1391,7 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-direct a b{font-family:var(--rsv-seri
 /* ---- Gyakori kérdések ---- */
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faq{gap:0!important;border-top:1px solid var(--vp-line)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faq details{background:none!important;border:0!important;border-bottom:1px solid var(--vp-line)!important;border-radius:0!important}
+html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faq summary::after{background-color:var(--vp-red)!important;background-image:linear-gradient(#0B0B0D,#0B0B0D),linear-gradient(#0B0B0D,#0B0B0D)!important;box-shadow:none!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faq summary{padding-left:0!important;padding-right:0!important;font-family:var(--rsv-serif)!important;font-size:25px!important;font-weight:500!important;letter-spacing:0!important;color:var(--rsv-head)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-faq details p{padding-left:0!important;padding-right:0!important}
 /* ---- Autó részletei (oldalsó panel) ---- */
