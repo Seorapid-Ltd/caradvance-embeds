@@ -1,0 +1,129 @@
+/* ---- Fejléckép ---- */
+§.vp-carpage .vc-hero{position:relative; display:flex; align-items:flex-end; min-height:max(min(76vh,780px,62vw),460px); margin-top:calc(0px - var(--navh,80px)); background:#0B0B0D; overflow:hidden}
+§.vp-carpage .vc-hero-media{position:absolute; inset:0}
+§.vp-carpage .vc-hero-media picture{display:contents}
+§.vp-carpage .vc-hero-media img{display:block; width:100%; height:100%; object-fit:cover; object-position:center 70%}
+§.vp-carpage .vc-hero-media::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,#0B0B0D 0%,rgba(11,11,13,.25) 32%,rgba(11,11,13,0) 58%,rgba(11,11,13,.6) 100%)}
+§.vp-carpage .vc-hero-np{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--vp-mut)}
+§.vp-carpage .vc-hero-np b{font-size:clamp(40px,6vw,72px); font-weight:800; letter-spacing:-.03em; text-transform:none; color:var(--rsv-head)}
+§.vp-carpage .vc-hero-in{position:relative; z-index:1; width:100%; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 24px; padding-top:calc(var(--navh,80px) + 40px); padding-bottom:34px}
+§.vp-carpage .vc-crumb{display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:13.5px; font-weight:600; letter-spacing:0; color:#DDE1E7}
+§.vp-carpage .vc-crumb a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(232,235,240,.5)}
+§.vp-carpage .vc-crumb a:hover{border-bottom-color:#fff}
+§.vp-carpage .vc-hero-btns{display:flex; flex-wrap:wrap; gap:12px}
+§.vp-carpage .vc-view,§.vp-carpage .vc-play{gap:10px; height:50px; padding:0 22px; background:rgba(11,11,13,.55); color:#fff; border-color:rgba(232,235,240,.55); font-size:14.5px}
+§.vp-carpage .vc-view:hover,§.vp-carpage .vc-play:hover{background:rgba(11,11,13,.8)}
+§.vp-carpage .vc-hero-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s}
+§.vp-carpage .vc-hero-video[hidden]{display:none}
+§.vp-carpage .vc-hero.vc-vid .vc-hero-video{opacity:1}
+§.vp-carpage .vc-play svg + svg{display:none}
+§.vp-carpage .vc-play[aria-pressed="true"] svg:first-child{display:none}
+§.vp-carpage .vc-play[aria-pressed="true"] svg + svg{display:block}
+
+/* ---- Cím, leírás, adatok + ajánlatkérő panel ---- */
+§.vp-carpage .vc-body{padding-top:52px; padding-bottom:40px}
+§.vp-carpage .vc-cols{display:grid; grid-template-columns:minmax(0,1fr) 400px; column-gap:64px; row-gap:0; align-items:start}
+§.vp-carpage .vc-head,§.vp-carpage .vc-main{grid-column:1; min-width:0}
+§.vp-carpage h1{margin:16px 0 14px; font-weight:800; font-size:clamp(34px,4.2vw,60px); line-height:1.06; letter-spacing:-.03em; text-transform:none; text-wrap:balance; color:var(--rsv-head)}
+§.vp-carpage .vc-var{margin:0; font-size:15.5px; font-weight:400; color:var(--vp-mut)}
+§.vp-carpage .vc-block{margin-top:44px; padding-top:30px; border-top:1px solid var(--vp-line)}
+§.vp-carpage .vc-block h2{margin:0 0 18px; font-size:clamp(24px,2.2vw,30px)}
+§.vp-carpage .vc-block p{margin:0; max-width:680px; font-size:16.5px; line-height:1.65; color:var(--vp-mut)}
+§.vp-carpage .vc-incs{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 36px}
+§.vp-carpage .vc-incs li{position:relative; display:flex; flex-direction:column; gap:4px; padding-left:30px; font-size:14.5px; line-height:1.5; color:var(--vp-mut)}
+§.vp-carpage .vc-incs li svg{position:absolute; left:0; top:4px; color:var(--vp-red)}
+§.vp-carpage .vc-incs b{font-size:16px; font-weight:600; color:var(--vp-ink)}
+§.vp-carpage .vc-spec{margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 44px}
+§.vp-carpage .vc-spec div{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--vp-line); font-size:15px}
+§.vp-carpage .vc-spec dt{color:var(--vp-mut)}
+§.vp-carpage .vc-spec dd{margin:0; font-weight:600; text-align:right; color:var(--vp-ink)}
+§.vp-carpage .vc-buy{grid-column:2; grid-row:1 / span 2; position:sticky; top:calc(var(--navh,80px) + 24px); display:flex; flex-direction:column; gap:20px; padding:28px; background:var(--vp-card); border:1px solid var(--vp-line)}
+§.vp-carpage .vc-av{margin:0; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--vp-ink)}
+§.vp-carpage .vc-av i{flex:none; width:9px; height:9px; border-radius:50%; background:#1DB954}
+§.vp-carpage .vc-av.later i{background:#9AA3AF}
+§.vp-carpage .vc-prices{display:flex; flex-direction:column; border-top:1px solid var(--vp-line)}
+§.vp-carpage .vc-prices div{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--vp-line)}
+§.vp-carpage .vc-prices span{font-size:14px; font-weight:600; color:var(--vp-mut)}
+§.vp-carpage .vc-prices b{font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.1; text-align:right; color:var(--rsv-head)}
+§.vp-carpage .vc-prices div:first-child b{font-size:32px}
+§.vp-carpage .vc-prices small{display:block; margin-top:4px; font-family:var(--font,"Plus Jakarta Sans",system-ui,sans-serif); font-size:12px; font-weight:400; color:var(--vp-mut)}
+§.vp-carpage .vc-buy .vp-btn{width:100%; height:54px; margin:0; justify-content:center}
+§.vp-carpage .vc-contact{display:flex; gap:12px}
+§.vp-carpage .vc-contact a{flex:1; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border:1px solid var(--vp-line); color:var(--vp-ink); text-decoration:none; font-size:14px; font-weight:600}
+§.vp-carpage .vc-contact a:hover{background:rgba(232,235,240,.08)}
+§.vp-carpage .vc-note{margin:0; font-size:13px; line-height:1.5; color:var(--vp-mut)}
+
+/* ---- Galéria ---- */
+§.vp-carpage .vc-galsec{padding-top:40px}
+§.vp-carpage .vc-gal{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; margin-top:32px}
+§.vp-carpage .vc-g{position:relative; grid-column:span 2; aspect-ratio:3/2; padding:0; border:0; border-radius:0; background:var(--vp-soft); overflow:hidden; cursor:zoom-in}
+§.vp-carpage .vc-gal-r1 .vc-g:nth-child(-n+4),§.vp-carpage .vc-gal-r2 .vc-g:nth-child(-n+2){grid-column:span 3}
+§.vp-carpage .vc-g img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s}
+§.vp-carpage .vc-g:hover img{transform:scale(1.04)}
+§.vp-carpage .vc-g:focus-visible{outline:2px solid var(--vp-red); outline-offset:3px}
+§.vp-carpage .vc-g-v{cursor:pointer}
+§.vp-carpage .vc-g-pl{position:absolute; left:50%; top:50%; display:flex; align-items:center; justify-content:center; width:64px; height:64px; margin:-32px 0 0 -32px; padding-left:3px; border:1px solid rgba(232,235,240,.7); border-radius:50%; background:rgba(11,11,13,.55); color:#fff; pointer-events:none; transition:background .3s}
+§.vp-carpage .vc-g-v:hover .vc-g-pl{background:rgba(11,11,13,.85)}
+§.vp-carpage .vc-backsec{padding-top:0}
+§.vp-carpage .vc-back{display:inline-block; padding:12px 0; color:var(--rsv-red-soft); font-size:15px; font-weight:700; text-decoration:none}
+
+/* ---- Fotónézegető ---- */
+§.vp-carpage .vc-lb{position:fixed; inset:0; z-index:9500; display:flex; flex-direction:column; background:#050507}
+§.vp-carpage .vc-lb[hidden]{display:none}
+§.vp-carpage .vc-lb-top{display:flex; align-items:center; gap:16px; height:64px; padding:0 12px 0 28px; color:#fff}
+§.vp-carpage .vc-lb-top b{font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--rsv-head)}
+§.vp-carpage .vc-lb-n{margin-left:auto; font-size:13px; color:var(--vp-mut)}
+§.vp-carpage .vc-lb button{display:flex; align-items:center; justify-content:center; width:48px; height:48px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.06); color:#fff; cursor:pointer}
+§.vp-carpage .vc-lb button:hover{background:rgba(255,255,255,.14)}
+§.vp-carpage .vc-lb-p,§.vp-carpage .vc-lb-nx{position:absolute; top:50%; transform:translateY(-50%)}
+§.vp-carpage .vc-lb-p{left:16px}
+§.vp-carpage .vc-lb-nx{right:16px}
+§.vp-carpage .vc-lb-track{flex:1; min-height:0; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none}
+§.vp-carpage .vc-lb-track::-webkit-scrollbar{display:none}
+§.vp-carpage .vc-lb-track img,§.vp-carpage .vc-lb-track video{flex:0 0 100%; width:100%; height:100%; object-fit:contain; scroll-snap-align:center}
+§.vp-carpage .vc-lb-track video{cursor:pointer}
+
+@media(max-width:1000px){
+§.vp-carpage .vc-cols{grid-template-columns:minmax(0,1fr)}
+§.vp-carpage .vc-buy{grid-column:1; grid-row:auto; position:static; margin-top:32px}
+§.vp-carpage .vc-hero{display:block; min-height:0}
+§.vp-carpage .vc-hero-media{position:relative; inset:auto; height:min(calc(var(--navh,80px) + 58vw),76vh); min-height:300px}
+§.vp-carpage .vc-hero-media::after{background:linear-gradient(0deg,#0B0B0D 0%,rgba(11,11,13,0) 18%,rgba(11,11,13,0) 62%,rgba(11,11,13,.6) 100%)}
+§.vp-carpage .vc-hero-in{flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:16px; padding-top:18px; padding-bottom:0}
+§.vp-carpage .vc-view,§.vp-carpage .vc-play{background:transparent}
+}
+@media(max-width:700px){
+§.vp-carpage .vc-hero-in{align-items:stretch}
+§.vp-carpage .vc-crumb{flex-wrap:nowrap; min-width:0}
+§.vp-carpage .vc-crumb > :nth-child(2),§.vp-carpage .vc-crumb > :nth-child(3){display:none}
+§.vp-carpage .vc-crumb a{flex:none; white-space:nowrap}
+§.vp-carpage .vc-crumb [aria-current]{min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+§.vp-carpage .vc-hero-btns{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+§.vp-carpage .vc-hero-btns > :only-child{grid-column:1 / -1}
+§.vp-carpage .vc-view,§.vp-carpage .vc-play{justify-content:center; padding:0 12px}
+§.vp-carpage .vc-x{display:none}
+§.vp-carpage .vc-hero-btns > :only-child .vc-x{display:inline}
+}
+@media(max-width:640px){
+§.vp-carpage .vc-incs,§.vp-carpage .vc-spec{grid-template-columns:minmax(0,1fr)}
+§.vp-carpage .vc-gal{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+§.vp-carpage .vc-gal .vc-g:nth-child(n){grid-column:auto}
+§.vp-carpage .vc-gal .vc-g:first-child,§.vp-carpage .vc-gal .vc-g:last-child:nth-child(even){grid-column:span 2}
+§.vp-carpage .vc-g-pl{width:54px; height:54px; margin:-27px 0 0 -27px}
+§.vp-carpage .vc-buy{padding:22px}
+§.vp-carpage .vc-lb-p,§.vp-carpage .vc-lb-nx{display:none}
+}
+
+/* ---- 2. változat (alapértelmezett; vp-o2r osztály): lekerekített formák és a design-változat címbetűje. Az 1. változatból (?look=1) érkezve ez a rész nem él. ---- */
+html[data-vip].ca-dark.vp-rsv.vp-o2r{--rsv-r:14px; --rsv-head:#F4F1EA; --vp-btn:#F4F1EA}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp .vp-btn{border-radius:999px; font-weight:600; letter-spacing:.01em}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp .vp-ey{font-size:12px; font-weight:600; letter-spacing:.28em}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-buy{border-radius:16px}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-g{border-radius:12px}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-contact a{border-radius:999px}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage h1{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:clamp(40px,5vw,72px); line-height:1.02; letter-spacing:-.01em}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage h2{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:clamp(28px,2.7vw,38px); line-height:1.08; letter-spacing:-.01em}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-prices b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:27px; letter-spacing:0}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-prices div:first-child b{font-size:40px}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-lb-top b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:24px; letter-spacing:0}
+html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-hero-np b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; letter-spacing:.12em}

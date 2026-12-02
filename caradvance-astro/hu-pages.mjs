@@ -183,6 +183,8 @@ const NOPHOTO = { '5532': 1 }; // a caradvance.de-n is hiányzik a fotója // a 
 // ha az első fotó ezekhez túl szűk kivágású (a teljes autó nem fér bele). Ha nincs megadva, az első fotó megy.
 const CAR_COVER = { '5538': '/vip/812/812-cover.jpg' };
 const COVER = (id, imgs, w) => CAR_COVER[id] || IMG(id, imgs[0], w);
+// Rövid, néma videóelőnézet a flottakártyán (2. változat: rámutatásra / érintésre indul a fotó helyén). Ahol nincs, a kártya csak megnő.
+const CAR_PREVIEW = { '5569': '/vip/sf90/sf90-preview.mp4', '5538': '/vip/812/812-preview.mp4' };
 const eur = n => '€' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 const BRAND = n => n.split(/[ -]/)[0];
 // adatsorok a Romans-féle tiszta kártyához (címke: érték)
@@ -236,7 +238,7 @@ const DW_TPL = (name, cat, price, we, wk, specs, id, imgs) => `<template>
       </div>
     </template>`;
 const GRID_HTML = `<div class="vp-grid">
-  ${GRID_ORDER.map((ix, k) => { const [name, cat, price, we, wk, specs, id, imgs] = FLEET[ix]; const big = /s7|s6/.test(GRID_SIZE[k]); return `<article class="vp-gi vp-gi-${GRID_SIZE[k]}" data-cat="${cat}" data-brand="${BRAND(name)}" data-href="/vip/flotta/${SLUG[ix]}/">
+  ${GRID_ORDER.map((ix, k) => { const [name, cat, price, we, wk, specs, id, imgs] = FLEET[ix]; const big = /s7|s6/.test(GRID_SIZE[k]); return `<article class="vp-gi vp-gi-${GRID_SIZE[k]}" data-cat="${cat}" data-brand="${BRAND(name)}" data-href="/vip/flotta/${SLUG[ix]}/"${CAR_PREVIEW[id] ? ` data-pv="${CAR_PREVIEW[id]}"` : ''}>
     <button type="button" class="vp-gi-ph" aria-label="${name} – fotók és részletek">${NOPHOTO[id] ? `<span class="vp-gi-np"><b>${BRAND(name)}</b>Fotó hamarosan</span>` : `<img src="${COVER(id, imgs, big ? 1200 : 828)}" alt="${name}" loading="lazy" decoding="async" width="${big ? 1200 : 828}" height="${big ? 800 : 552}">`}<span class="vp-gi-av${AVAIL[id] ? ' later' : ''}"><i></i>${AVTXT(id)}</span></button>
     <div class="vp-gi-tx">
       <span class="vp-gi-ey">${BRAND(name)} · ${cat}</span>
@@ -1280,14 +1282,18 @@ html[data-vip] #ca-vipp .vp-car .vp-prsub{flex-wrap:wrap;text-align:right}html[d
 @media(max-width:600px){html[data-vip] #ca-vipp .vp-car>.vp-cb>h3{font-size:26px!important}html[data-vip] #ca-vipp .vp-cbbtns{flex-direction:column}html[data-vip] #ca-vipp .vp-cbbtns .vp-btn{width:100%!important;flex:none}html[data-vip] #ca-vipp .vp-car .vp-prrow b{font-size:28px!important}html[data-vip] #ca-vipp .vp-cbtop .vp-cbav{display:none}html.vp-anim[data-vip] #ca-vipp .vp-car[data-rv]>.vp-cb{transform:translateY(20px)}}
 </style>`;
 
-// VIP „Reserve” megjelenés — KÍSÉRLET, alapból KI van kapcsolva (a /vip/ oldal nélküle változatlan).
-//  • Be: /vip/?look=reserve vagy ?look=1 (1. változat), /vip/?look=2 (2. változat) – a böngészőlap megjegyzi, amíg nyitva van · Ki: /vip/?look=off
+// VIP megjelenések. A /vip/ oldal ALAPÉRTELMEZETT megjelenése a 2. változat (vp-o2); a fejlesztés erre épül.
+//  • Összevetéshez: /vip/?look=off = a korábbi (piros) megjelenés, /vip/?look=1 vagy ?look=reserve = 1. változat („Reserve”),
+//    /vip/?look=2 = vissza az alapértelmezettre – a böngészőlap megjegyzi, amíg nyitva van.
+//  • A stílusok FORRÁSA a caradvance-astro/vip-look/ mappában van (vip-o2.src.css, vip-reserve.src.css, vip-car.src.css).
+//    Az alábbi három <style> blokkot (rsv, o2, car) NE itt szerkeszd: a forrást írd át, majd futtasd:
+//    node caradvance-astro/vip-look/build.mjs   (leírás: vip-look/README.md)
 //  • Sötét megjelenés: ha a készülék világos módban van, a kapcsoló a meglévő ?tema=sotet paraméterrel sötétre vált.
 //  • A flotta ebben a nézetben lapozható sor (fotó felül, nyilakkal); a kártyára kattintva az autó saját oldala nyílik meg
 //    (/vip/flotta/<slug>/) az oldalsó panel helyett. Az autóoldalak mindig ebben a megjelenésben vannak.
 //  • Betűk: az 1. változatban ugyanazok, mint az alap /vip/ oldalon (Plus Jakarta Sans); a 2. változat címsorai a design-változat
 //    címbetűjével (Cormorant Garamond) jelennek meg – ez a betűtípus csak a 2. változatban töltődik be.
-//  • Színek: fekete alap (#0B0B0D), piros helyett fehér kiemelés (#DDE1E7) és fehér gombok; az alap nézet piros marad.
+//  • Színek: fekete alap (#0B0B0D), piros helyett fehér kiemelés (#DDE1E7) és fehér gombok; a korábbi nézet (?look=off) piros marad.
 //  • Térközök: tömör elrendezés (alacsonyabb nyitókép, a flotta rögtön alatta, 3 kártya egy sorban).
 const VIP_RSV_CSS = `<style id="ca-dark-hu-vip-rsv">
 html[data-vip].ca-dark.vp-rsv{--vp-bg:#0B0B0D;--vp-card:#121316;--vp-soft:#1A1B1F;--vp-line:rgba(232,235,240,.16);--vp-ink:#E8EBF0;--vp-mut:#A3ADBC;--vp-red:#DDE1E7;--vp-btn:#FFFFFF;--vp-btn-t:#0B0B0D;--rsv-head:#E8EBF0;--rsv-r:2px}
@@ -1412,7 +1418,7 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-dw-pn{background:var(--vp-card)!impor
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-dw-top{background:var(--vp-card)!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp .vp-dw-prices>div{border-radius:var(--rsv-r)!important}
 </style>`;
-// VIP 2. változat (a második minta szerint) — KÍSÉRLET, a /vip/?look=2 kapcsolja be; ugyanaz a lapozó és ugyanazok az autóoldalak.
+// VIP 2. változat (a második minta szerint) — ez az alapértelmezett megjelenés. Forrás: vip-look/vip-o2.src.css (ne itt szerkeszd).
 const VIP_O2_CSS = `<style id="ca-dark-hu-vip-o2">
 html[data-vip]:not(.vp-o2) #ca-vipp [data-o2]{display:none!important}
 html[data-vip].ca-dark.vp-o2{--vp-bg:#0B0B0D;--vp-card:#121316;--vp-soft:#1A1B1F;--vp-line:rgba(232,235,240,.16);--vp-ink:#E8EBF0;--vp-mut:#A3ADBC;--vp-red:#DDE1E7;--vp-btn:#F4F1EA;--vp-btn-t:#0B0B0D;--o2-r:16px;--o2-serif:"Cormorant Garamond","Times New Roman",serif;--o2-head:#F4F1EA}
@@ -1465,7 +1471,7 @@ html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-hero{min-height:max(min(64vh,640px),50
 /* ---- VIP flotta: lapozható sor, 3 lekerekített kártya (kattintásra az autó saját oldala) ---- */
 html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap{display:flex!important;flex-direction:column!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>.vp-ey,html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>h2,html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>p{align-self:center!important}
-html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid{order:1!important;display:flex!important;align-items:stretch!important;gap:16px!important;margin-top:28px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;grid-template-columns:none!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid{order:1!important;display:flex!important;align-items:stretch!important;gap:16px!important;margin:6px -16px -30px!important;padding:22px 16px 30px!important;scroll-padding-inline:16px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;grid-template-columns:none!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid::-webkit-scrollbar{display:none!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-rsv-nav{order:2!important;display:flex!important;justify-content:center!important;gap:12px!important;margin-top:20px!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-rsv-nav button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;background:transparent!important;color:var(--vp-ink)!important;border:1px solid rgba(232,235,240,.42)!important;cursor:pointer!important}
@@ -1497,9 +1503,31 @@ html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-row{flex-direction:row-reverse!impo
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi{flex-basis:46%!important}
 }
 @media(max-width:640px){
-html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid{gap:12px!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid{gap:12px!important;margin-inline:-12px!important;padding-inline:12px!important;scroll-padding-inline:12px!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi{flex-basis:84%!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-tx{padding:14px 16px 16px!important}
+}
+/* ---- Rámutatás: a kártya finoman megnő, a fotó helyén rövid, néma videóelőnézet indul ----
+   A videót, a némítás-jelet és az "Előnézet" címkét a kapcsoló szkript teszi a kártyába (csak ahol az autóhoz van előnézet: data-pv).
+   .vp-gi-on = az előnézet éppen megy. Érintőképernyőn nincs nagyítás, ott az első koppintás indítja az előnézetet. */
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi{transition:transform .38s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .38s!important}
+@media(hover:hover) and (pointer:fine){
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi:hover{z-index:3!important;transform:scale(1.05)!important;border-color:rgba(244,241,234,.5)!important;box-shadow:0 18px 34px -16px rgba(0,0,0,.85)!important}
+}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi.vp-gi-on{border-color:rgba(244,241,234,.5)!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-av{z-index:2!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-pv{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;background:#0B0B0D!important;border-radius:0!important;opacity:0!important;transition:opacity .4s!important;pointer-events:none!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-on .vp-gi-pv{opacity:1!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-mu,html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-pl{position:absolute!important;right:12px!important;bottom:12px!important;z-index:2!important;align-items:center!important;justify-content:center!important;background:rgba(11,11,13,.74)!important;color:var(--vp-ink)!important;pointer-events:none!important;transition:opacity .3s!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-mu{display:flex!important;width:34px!important;height:34px!important;border-radius:50%!important;opacity:0!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-on .vp-gi-mu{opacity:1!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-pl{display:none!important;gap:7px!important;padding:8px 13px 8px 11px!important;border-radius:999px!important;font-size:12px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important}
+@media(hover:none){
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-pl{display:inline-flex!important}
+}
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-on .vp-gi-pl{opacity:0!important}
+@media(prefers-reduced-motion:reduce){
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi,html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi:hover{transition:none!important;transform:none!important}
 }
 /* ---- Alkalmak: csempék ikonnal (a futó szövegsor helyett) ---- */
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-marq{display:none!important}
@@ -1556,8 +1584,8 @@ html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-sum-price{background:var(--vp-soft)!im
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-direct a{border-radius:12px!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-err{border-radius:10px!important}
 </style>`;
-const VIP_RSV = `<script id="ca-vip-rsv-js">(function(){try{var d=document.documentElement,u=new URL(location.href),q=u.searchParams.get('look'),s=sessionStorage;if(q==='reserve'||q==='1')s.setItem('vpLook','reserve');else if(q==='2')s.setItem('vpLook','o2');else if(q==='off')s.removeItem('vpLook');var m=s.getItem('vpLook');if(m!=='reserve'&&m!=='o2')return;if(!d.classList.contains('ca-dark')&&u.searchParams.get('tema')!=='sotet'){u.searchParams.set('tema','sotet');location.replace(u.href);return}d.classList.add(m==='o2'?'vp-o2':'vp-rsv');if(m==='o2'){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap';document.head.appendChild(l);}document.addEventListener('DOMContentLoaded',function(){var R=document.getElementById('ca-vipp'),g=R&&R.querySelector('.vp-grid');if(!g)return;if(m==='o2')[].forEach.call(R.querySelectorAll('[data-o2]'),function(e){e.hidden=false});var n=document.createElement('div');n.className='vp-rsv-nav';n.innerHTML='<button type="button" aria-label="Előző autók"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><button type="button" aria-label="Következő autók"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>';g.parentNode.insertBefore(n,g);var b=n.querySelectorAll('button');function st(){var c=g.querySelector('.vp-gi');return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(g).columnGap)||28):320}function up(){b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>g.scrollWidth-4}b[0].addEventListener('click',function(){g.scrollBy({left:-st(),behavior:'smooth'})});b[1].addEventListener('click',function(){g.scrollBy({left:st(),behavior:'smooth'})});g.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();[].forEach.call(g.querySelectorAll('.vp-gi[data-href]'),function(c){c.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();location.href=c.dataset.href},true)})});}catch(e){}})();</script>` + VIP_RSV_CSS + VIP_O2_CSS;
-const VIP_RSV_ON = `<script id="ca-vip-rsv-js">(function(){try{var d=document.documentElement,u=new URL(location.href);var m='';try{m=sessionStorage.getItem('vpLook');if(m!=='o2')sessionStorage.setItem('vpLook','reserve')}catch(e){}if(!d.classList.contains('ca-dark')&&u.searchParams.get('tema')!=='sotet'){u.searchParams.set('tema','sotet');location.replace(u.href);return}d.classList.add('vp-rsv');if(m==='o2'){d.classList.add('vp-o2r');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap';document.head.appendChild(l);}}catch(e){}})();</script>`;
+const VIP_RSV = `<script id="ca-vip-rsv-js">(function(){try{var d=document.documentElement,u=new URL(location.href),q=u.searchParams.get('look'),m=q==='reserve'||q==='1'?'reserve':q==='2'?'o2':q==='off'||q==='0'?'off':'';try{var s=sessionStorage;if(m)s.setItem('vpLook',m);else m=s.getItem('vpLook')}catch(e){}if(m==='off')return;if(m!=='reserve')m='o2';if(!d.classList.contains('ca-dark')&&u.searchParams.get('tema')!=='sotet'){u.searchParams.set('tema','sotet');location.replace(u.href);return}d.classList.add(m==='o2'?'vp-o2':'vp-rsv');if(m==='o2'){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap';document.head.appendChild(l);}document.addEventListener('DOMContentLoaded',function(){var R=document.getElementById('ca-vipp'),g=R&&R.querySelector('.vp-grid');if(!g)return;if(m==='o2')[].forEach.call(R.querySelectorAll('[data-o2]'),function(e){e.hidden=false});var n=document.createElement('div');n.className='vp-rsv-nav';n.innerHTML='<button type="button" aria-label="Előző autók"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><button type="button" aria-label="Következő autók"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>';g.parentNode.insertBefore(n,g);var b=n.querySelectorAll('button');function st(){var c=g.querySelector('.vp-gi');return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(g).columnGap)||28):320}function up(){b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>g.scrollWidth-4}b[0].addEventListener('click',function(){g.scrollBy({left:-st(),behavior:'smooth'})});b[1].addEventListener('click',function(){g.scrollBy({left:st(),behavior:'smooth'})});g.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();var pv=null;if(m==='o2'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(navigator.connection&&navigator.connection.saveData)){(function(){var cur=null;function vid(c){var p=c.querySelector('.vp-gi-ph'),v=p.querySelector('.vp-gi-pv');if(!v){v=document.createElement('video');v.className='vp-gi-pv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.setAttribute('disablepictureinpicture','');v.tabIndex=-1;v.preload='auto';v.src=c.dataset.pv;v.addEventListener('playing',function(){if(c._pv)c.classList.add('vp-gi-on')});p.appendChild(v)}return v}function off(c){c._pv=0;clearTimeout(c._ht);clearTimeout(c._pt);c.classList.remove('vp-gi-on');var v=c.querySelector('.vp-gi-pv');if(v)c._pt=setTimeout(function(){v.pause();try{v.currentTime=0}catch(e){}},420);if(cur===c)cur=null}function on(c){if(cur&&cur!==c)off(cur);cur=c;c._pv=1;clearTimeout(c._pt);var v=vid(c),r=v.play();if(r&&r.catch)r.catch(function(){});if(!v.paused&&v.readyState>2)c.classList.add('vp-gi-on')}[].forEach.call(g.querySelectorAll('.vp-gi[data-pv]'),function(c){var p=c.querySelector('.vp-gi-ph');if(!p)return;p.insertAdjacentHTML('beforeend','<span class="vp-gi-mu" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg></span><span class="vp-gi-pl" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l15-8.5z"/></svg>Előnézet</span>');c.addEventListener('pointerdown',function(e){c._ty=e.pointerType},true);c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(c._ht);c._ht=setTimeout(function(){on(c)},110)});c.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse')return;off(c)})});document.addEventListener('pointerdown',function(e){if(cur&&e.pointerType!=='mouse'&&!cur.contains(e.target))off(cur)},true);if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.target===cur&&x.intersectionRatio<.5)off(cur)})},{threshold:[.5]});[].forEach.call(g.querySelectorAll('.vp-gi[data-pv]'),function(c){io.observe(c)})}addEventListener('pagehide',function(){if(cur)off(cur)});pv=function(c,e){var t=c._ty;c._ty='';if(!c.dataset.pv||!t||t==='mouse'||c._pv||!e.target.closest||!e.target.closest('.vp-gi-ph'))return false;on(c);return true}})()}[].forEach.call(g.querySelectorAll('.vp-gi[data-href]'),function(c){c.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();if(pv&&pv(c,e))return;location.href=c.dataset.href},true)})});}catch(e){}})();</script>` + VIP_RSV_CSS + VIP_O2_CSS;
+const VIP_RSV_ON = `<script id="ca-vip-rsv-js">(function(){try{var d=document.documentElement,u=new URL(location.href);var m='';try{m=sessionStorage.getItem('vpLook')}catch(e){}if(!d.classList.contains('ca-dark')&&u.searchParams.get('tema')!=='sotet'){u.searchParams.set('tema','sotet');location.replace(u.href);return}d.classList.add('vp-rsv');if(m!=='reserve'){d.classList.add('vp-o2r');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap';document.head.appendChild(l);}}catch(e){}})();</script>`;
 
 // ---------------------------------------------------------------- VIP autóoldalak (/vip/flotta/<slug>/)
 // Autónként egy oldal: fejléckép + képnézegető, cím, ajánlatkérő panel (árak; telefonon közvetlenül a cím alatt), áttekintés, „minden bérlésben”, adatok, ajánlatkérő panel (árak), galéria.
@@ -1675,7 +1703,7 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-g-pl{width:54px!important;
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-buy{padding:22px!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-lb-p,html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-lb-nx{display:none!important}
 }
-/* ---- A 2. változatból (/vip/?look=2) érkezve: lekerekített formák és a design-változat címbetűje ---- */
+/* ---- 2. változat (alapértelmezett; vp-o2r osztály): lekerekített formák és a design-változat címbetűje. Az 1. változatból (?look=1) érkezve ez a rész nem él. ---- */
 html[data-vip].ca-dark.vp-rsv.vp-o2r{--rsv-r:14px!important;--rsv-head:#F4F1EA!important;--vp-btn:#F4F1EA!important}
 html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp .vp-btn{border-radius:999px!important;font-weight:600!important;letter-spacing:.01em!important}
 html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp .vp-ey{font-size:12px!important;font-weight:600!important;letter-spacing:.28em!important}

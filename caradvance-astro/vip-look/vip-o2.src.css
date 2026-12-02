@@ -1,0 +1,187 @@
+/* ==========================================================================
+   CarAdvance VIP — 2. változat (a második minta szerint), sötét mód
+   Az alap /vip/ oldal megjelenésére épül (középre zárt címsorok, pirula-gombok),
+   és ezt írja felül: lapozható flotta 3 lekerekített kártyával,
+   alkalom-csempék ikonnal, számozott lépések vonallal, „Egyedi igényed van?” sáv.
+   Betűk: a design-változat címbetűje (Cormorant Garamond, 500) a címsorokon, neveken
+   és árakon; a folyó szöveg az oldal saját betűje marad. A betűtípus csak itt töltődik be.
+   Színek: fekete alap, piros helyett fehér kiemelés, törtfehér címsorok és gombok.
+   Ez a /vip/ oldal alapértelmezett megjelenése (<html> elemen a "vp-o2" osztály, a kapcsoló szkript teszi rá).
+   Összevetéshez: /vip/?look=off = a korábbi megjelenés, /vip/?look=1 = 1. változat, /vip/?look=2 = vissza ide.
+   ========================================================================== */
+:vars{
+  --vp-bg:#0B0B0D; --vp-card:#121316; --vp-soft:#1A1B1F; --vp-line:rgba(232,235,240,.16);
+  --vp-ink:#E8EBF0; --vp-mut:#A3ADBC; --vp-red:#DDE1E7; --vp-btn:#F4F1EA; --vp-btn-t:#0B0B0D;
+  --o2-r:16px; --o2-serif:"Cormorant Garamond","Times New Roman",serif; --o2-head:#F4F1EA
+}
+:page{background-color:#0B0B0D}
+
+/* ---- Általános: szélesség, gombok, kiemelt állapotok (fehér alapon sötét jel) ---- */
+§{font-variant-numeric:lining-nums}
+§ .vp-wrap{max-width:1360px}
+§ [data-o2]{display:block}
+§ .vp-gold,§ .vp-hero .vp-gold{background:var(--vp-btn); border-color:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t); box-shadow:none}
+§ .vp-gold:hover,§ .vp-hero .vp-gold:hover{background:#FFFFFF; border-color:#FFFFFF}
+§ .vp-ghost,§ .vp-hero .vp-ghost{background:transparent; color:#FFFFFF; -webkit-text-fill-color:#FFFFFF; border:1px solid rgba(232,235,240,.55)}
+§ .vp-ghost:hover,§ .vp-hero .vp-ghost:hover{background:rgba(232,235,240,.1)}
+§ .vp-ey{color:var(--vp-mut)}
+§ .vp-hero .vp-ey{color:#DDE1E7}
+§ .vp-howmore a:hover,§ .vp-faqmore a:hover{color:#FFFFFF}
+§ .vp-prog li.on i{background:var(--vp-btn); border-color:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t)}
+§ .vp-seg input:checked+span{background:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t); box-shadow:none}
+§ .vp-pc:has(input:checked)::after{background-color:var(--vp-btn); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+§ .vp-ok-ic{background:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t)}
+§ .vp-fl :is(input,select,textarea):focus{box-shadow:0 0 0 3px rgba(221,225,231,.14)}
+§ .vp-ck a{text-decoration:underline; text-underline-offset:3px}
+§ .vp-faq summary::after{background-color:var(--vp-red); background-image:linear-gradient(#0B0B0D,#0B0B0D),linear-gradient(#0B0B0D,#0B0B0D); box-shadow:none}
+
+/* ---- Betűk: a design-változat címbetűje ---- */
+§ .vp-btn{font-weight:600; letter-spacing:.01em}
+§ .vp-ey{font-size:12px; font-weight:600; letter-spacing:.28em; text-transform:uppercase}
+§ .vp-hero .vp-ey{font-size:13px; font-weight:500; letter-spacing:.3em}
+§ h2{font-family:var(--o2-serif); font-weight:500; font-size:clamp(36px,4vw,56px); line-height:1.06; letter-spacing:-.01em; color:var(--o2-head)}
+§ .vp-hero h1{font-family:var(--o2-serif); font-weight:500; font-size:clamp(48px,6.4vw,96px); line-height:1; letter-spacing:-.01em; text-transform:none; text-shadow:none; color:var(--o2-head)}
+§ .vp-hero h1 .vp-g{font-family:inherit; font-weight:inherit; font-size:inherit; letter-spacing:inherit}
+§ .vp-hero h1,§ .vp-gi h3{--hf:var(--o2-serif)}
+§ .vp-hero p{font-size:17px; line-height:1.55}
+§ .vp-otile b{font-family:var(--o2-serif); font-size:22px; font-weight:500; letter-spacing:0; line-height:1.15; color:var(--o2-head)}
+§ .vp-steps li b{font-family:var(--o2-serif); font-size:25px; font-weight:500; letter-spacing:0; line-height:1.2; color:var(--o2-head)}
+§ .vp-lg{font-family:var(--o2-serif); font-size:28px; font-weight:500; letter-spacing:0; color:var(--o2-head)}
+§ .vp-sum-car{font-family:var(--o2-serif); font-size:28px; font-weight:500; letter-spacing:0; line-height:1.1; color:var(--o2-head)}
+§ .vp-sum-eur{font-family:var(--o2-serif); font-size:40px; font-weight:500; letter-spacing:0; color:var(--o2-head)}
+§ .vp-direct a b{font-family:var(--o2-serif); font-size:23px; font-weight:500; letter-spacing:0}
+§ .vp-faq summary{font-family:var(--o2-serif); font-size:23px; font-weight:500; letter-spacing:0; color:var(--o2-head)}
+
+/* ---- Térközök (tömör, mint a mintán) ---- */
+§ .vp-sec{padding-top:clamp(30px,2.9vw,42px); padding-bottom:clamp(30px,2.9vw,42px)}
+§ .vp-sec.vp-how{padding-top:clamp(30px,2.9vw,42px)}
+§ .vp-sec.vp-booksec{padding-top:clamp(40px,3.8vw,56px); padding-bottom:clamp(52px,5vw,72px)}
+§ .vp-sec .vp-ey{margin-bottom:10px}
+§ .vp-sec h2{margin-bottom:10px}
+§ .vp-book-head{margin-bottom:26px}
+
+/* ---- Nyitókép: mint az alap oldalon, csak a magasság a képernyőhöz igazodik ---- */
+@media(min-width:701px){
+§ .vp-hero{min-height:max(min(64vh,640px),500px)}
+}
+
+/* ---- VIP flotta: lapozható sor, 3 lekerekített kártya (kattintásra az autó saját oldala) ---- */
+§ #flotta .vp-wrap{display:flex; flex-direction:column}
+§ #flotta .vp-wrap>.vp-ey,§ #flotta .vp-wrap>h2,§ #flotta .vp-wrap>p{align-self:center}
+§ .vp-grid{order:1; display:flex; align-items:stretch; gap:16px; margin:6px -16px -30px; padding:22px 16px 30px; scroll-padding-inline:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; grid-template-columns:none}
+§ .vp-grid::-webkit-scrollbar{display:none}
+§ .vp-rsv-nav{order:2; display:flex; justify-content:center; gap:12px; margin-top:20px}
+§ .vp-rsv-nav button{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; padding:0; border-radius:50%; background:transparent; color:var(--vp-ink); border:1px solid rgba(232,235,240,.42); cursor:pointer}
+§ .vp-rsv-nav button:hover{background:rgba(232,235,240,.08)}
+§ .vp-rsv-nav button:disabled{opacity:.35; cursor:default; background:transparent}
+§ #flotta .vp-dw{order:3}
+§ .vp-gi{flex:0 0 calc((100% - 32px) / 3); min-width:0; grid-column:auto; display:flex; flex-direction:column; scroll-snap-align:start; background:var(--vp-card); border:1px solid var(--vp-line); border-radius:var(--o2-r); overflow:hidden; cursor:pointer}
+§ .vp-gi-ph{position:relative; aspect-ratio:5/3; width:100%; height:auto; min-height:0; margin:0; border-radius:0}
+§ .vp-gi-ph img{border-radius:0; transition:transform .6s}
+§ .vp-gi:hover .vp-gi-ph img{transform:scale(1.04)}
+§ .vp-gi-av{left:12px; top:12px; padding:7px 12px; gap:8px; border-radius:999px; background:rgba(11,11,13,.74); color:var(--vp-ink); font-size:12px; font-weight:700; letter-spacing:0; text-transform:none}
+§ .vp-gi-av i{width:8px; height:8px}
+§ .vp-gi-np b{font-family:var(--o2-serif); font-weight:500; letter-spacing:.12em; color:var(--o2-head)}
+§ .vp-gi-tx{position:relative; flex:1; display:flex; flex-direction:column; padding:16px 20px 18px}
+§ .vp-gi-tx::after{content:""; position:absolute; right:18px; top:13px; width:36px; height:36px; border:1px solid var(--vp-line); border-radius:50%; background:var(--vp-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8EBF0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat; transition:background-color .2s,border-color .2s}
+§ .vp-gi:hover .vp-gi-tx::after{background-color:#FFFFFF; border-color:#FFFFFF; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E")}
+§ .vp-gi-ey,§ .vp-gi-btns{display:none}
+§ .vp-gi h3{margin:0; padding:0 48px 0 0; border:0; font-family:var(--o2-serif); font-size:25px; font-weight:500; line-height:1.15; letter-spacing:0; text-wrap:balance; color:var(--o2-head)}
+§ .vp-gi-b,§ .vp-gi-m{display:inline}
+§ .vp-gi-row{flex:none; display:flex; flex-direction:column-reverse; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start; gap:8px; margin-top:auto; padding-top:6px}
+§ .vp-gi-pr{justify-content:flex-start; align-items:baseline; column-gap:7px}
+§ .vp-gi-pr b{font-family:var(--o2-serif); font-size:25px; font-weight:500; letter-spacing:0; line-height:1.1; color:var(--o2-head)}
+§ .vp-gi-pr span{font-family:var(--o2-serif); font-size:18px; font-weight:400; color:var(--vp-mut)}
+§ .vp-gi-sp{margin:0; font-size:13.5px; letter-spacing:0; text-transform:none}
+@media(min-width:1241px){
+§ .vp-gi-row{flex-direction:row-reverse; align-items:baseline; justify-content:space-between; gap:14px}
+}
+@media(max-width:1000px){
+§ .vp-gi{flex-basis:46%}
+}
+@media(max-width:640px){
+§ .vp-grid{gap:12px; margin-inline:-12px; padding-inline:12px; scroll-padding-inline:12px}
+§ .vp-gi{flex-basis:84%}
+§ .vp-gi-tx{padding:14px 16px 16px}
+}
+
+/* ---- Rámutatás: a kártya finoman megnő, a fotó helyén rövid, néma videóelőnézet indul ----
+   A videót, a némítás-jelet és az "Előnézet" címkét a kapcsoló szkript teszi a kártyába (csak ahol az autóhoz van előnézet: data-pv).
+   .vp-gi-on = az előnézet éppen megy. Érintőképernyőn nincs nagyítás, ott az első koppintás indítja az előnézetet. */
+§ .vp-gi{transition:transform .38s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .38s}
+@media(hover:hover) and (pointer:fine){
+§ .vp-gi:hover{z-index:3; transform:scale(1.05); border-color:rgba(244,241,234,.5); box-shadow:0 18px 34px -16px rgba(0,0,0,.85)}
+}
+§ .vp-gi.vp-gi-on{border-color:rgba(244,241,234,.5)}
+§ .vp-gi-av{z-index:2}
+§ .vp-gi-pv{position:absolute; inset:0; z-index:1; display:block; width:100%; height:100%; object-fit:cover; background:#0B0B0D; border-radius:0; opacity:0; transition:opacity .4s; pointer-events:none}
+§ .vp-gi-on .vp-gi-pv{opacity:1}
+§ .vp-gi-mu,§ .vp-gi-pl{position:absolute; right:12px; bottom:12px; z-index:2; align-items:center; justify-content:center; background:rgba(11,11,13,.74); color:var(--vp-ink); pointer-events:none; transition:opacity .3s}
+§ .vp-gi-mu{display:flex; width:34px; height:34px; border-radius:50%; opacity:0}
+§ .vp-gi-on .vp-gi-mu{opacity:1}
+§ .vp-gi-pl{display:none; gap:7px; padding:8px 13px 8px 11px; border-radius:999px; font-size:12px; font-weight:700; line-height:1; letter-spacing:0}
+@media(hover:none){
+§ .vp-gi-pl{display:inline-flex}
+}
+§ .vp-gi-on .vp-gi-pl{opacity:0}
+@media(prefers-reduced-motion:reduce){
+§ .vp-gi,§ .vp-gi:hover{transition:none; transform:none}
+}
+
+/* ---- Alkalmak: csempék ikonnal (a futó szövegsor helyett) ---- */
+§ .vp-marq{display:none}
+§ .vp-otiles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px}
+§ .vp-otile{display:flex; align-items:center; gap:16px; min-width:0; padding:18px 20px; background:var(--vp-card); border:1px solid var(--vp-line); border-radius:var(--o2-r); text-align:left}
+§ .vp-otile svg{flex:none; width:30px; height:30px; color:var(--vp-ink)}
+§ .vp-otile span{min-width:0}
+§ .vp-otile b{display:block}
+§ .vp-otile small{display:block; margin-top:3px; font-size:13px; line-height:1.4; color:var(--vp-mut)}
+§ .vp-occnote{margin-top:18px}
+@media(max-width:900px){
+§ .vp-otiles{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+}
+@media(max-width:560px){
+§ .vp-otiles{grid-template-columns:minmax(0,1fr)}
+§ .vp-otile{padding:15px 16px}
+}
+
+/* ---- Hogyan működik: számozott körök, vonallal összekötve ---- */
+§ .vp-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin-top:30px}
+§ .vp-steps li{position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:0; border:0; background:none; text-align:center}
+§ .vp-steps li::after{display:none}
+§ .vp-steps .vp-num{position:relative; z-index:1; display:flex; align-items:center; justify-content:center; grid-row:auto; width:46px; height:46px; margin:0 0 12px; border:1.5px solid var(--vp-red); border-radius:50%; background:var(--vp-bg); font-family:var(--o2-serif); font-size:21px; font-weight:500; letter-spacing:0; line-height:1; color:var(--o2-head); -webkit-text-fill-color:var(--o2-head)}
+§ .vp-steps li>span:not(.vp-num){max-width:320px}
+§ .vp-howmore{margin-top:22px}
+@media(min-width:761px){
+§ .vp-steps li:not(:last-child)::after{content:""; display:block; position:absolute; top:23px; right:auto; left:calc(50% + 40px); width:calc(100% - 52px); height:1px; border:0; background:var(--vp-line); transform:none}
+}
+@media(max-width:760px){
+§ .vp-steps{grid-template-columns:minmax(0,1fr); gap:22px}
+}
+
+/* ---- „Egyedi igényed van?” sáv ---- */
+§ .vp-o2cta{padding-top:6px}
+§ .vp-o2cta-in{position:relative; display:flex; align-items:center; min-height:210px; padding:36px 40px; background:var(--vp-card); border:1px solid var(--vp-line); border-radius:20px; overflow:hidden}
+§ .vp-o2cta-in img{position:absolute; right:0; top:0; width:60%; height:100%; object-fit:cover; object-position:center 55%}
+§ .vp-o2cta-in::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,#121316 40%,rgba(18,19,22,.82) 56%,rgba(18,19,22,.18) 100%)}
+§ .vp-o2cta-tx{position:relative; z-index:1; max-width:520px; text-align:left}
+§ .vp-o2cta-tx h2{margin:0 0 10px; font-size:clamp(30px,3vw,42px); text-align:left}
+§ .vp-o2cta-tx p{margin:0 0 20px; max-width:none; font-size:15.5px; line-height:1.6; text-align:left; color:var(--vp-mut)}
+§ .vp-o2cta-tx .vp-btn{height:48px; padding:0 24px}
+@media(max-width:700px){
+§ .vp-o2cta-in{min-height:0; padding:26px 22px}
+§ .vp-o2cta-in img{width:100%}
+§ .vp-o2cta-in::after{background:linear-gradient(90deg,#121316 0%,rgba(18,19,22,.9) 55%,rgba(18,19,22,.7) 100%)}
+}
+
+/* ---- Foglalás: lekerekített dobozok ---- */
+§ .vp-book-main,§ .vp-sum-card,§ .vp-trust{background:var(--vp-card); border-color:var(--vp-line); border-radius:var(--o2-r)}
+§ .vp-pc{background:var(--vp-soft); border-radius:12px}
+§ .vp-pc-img{border-radius:8px}
+§ .vp-seg{border-radius:12px}
+§ .vp-seg span{border-radius:9px}
+§ .vp-fl input,§ .vp-fl select,§ .vp-fl textarea{border-radius:10px}
+§ .vp-occp label,§ .vp-occp label span{border-radius:12px}
+§ .vp-sum-price{background:var(--vp-soft); border-radius:12px}
+§ .vp-direct a{border-radius:12px}
+§ .vp-err{border-radius:10px}
