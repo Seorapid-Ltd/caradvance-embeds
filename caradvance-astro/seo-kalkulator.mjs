@@ -124,6 +124,7 @@ const STILUS = `#ca-kalk{
 #ca-kalk h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--ink);text-wrap:balance}
 #ca-kalk .lede{color:var(--muted);font-size:14.5px;max-width:74ch;margin:0}
 #ca-kalk .lede b{color:var(--ink)}
+#ca-kalk.dm-t .lede b{color:#fff} /* 2026-12-02: sötét módban a kiemelés eddig láthatatlan volt (sötét szöveg sötét alapon) */
 #ca-kalk .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 #ca-kalk table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
 #ca-kalk th,#ca-kalk td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -167,8 +168,8 @@ const STILUS = `#ca-kalk{
 const TORZS = `<section class="sec" data-hu-only>
   <h2>Honosítás kalkulátor: mennyibe kerül a honosítás 2026-ban?</h2>
   <p class="lede"><b>Röviden:</b> egy 3 éves, 150 kW-os, 2020 után forgalomba helyezett Euro 6-os dízel autó honosításának
-  hatósági költsége kb. <b>296 000 Ft</b>, egy 5 éves, 110 kW-os benzinesé kb. <b>158 000 Ft</b>, egy elektromos autóé
-  pedig kb. <b>35 000 Ft</b>, mert után sem regisztrációs adót, sem vagyonszerzési illetéket nem kell fizetni. A saját autódra
+  hatósági költsége kb. <b>296 000 Ft</b>, egy 5 éves, 110 kW-os benzinesé kb. <b>158 000 Ft</b>, egy elektromos autóé
+  pedig kb. <b>35 000 Ft</b>, mert után sem regisztrációs adót, sem vagyonszerzési illetéket nem kell fizetni. A saját autódra
   a lenti <a href="#kalkulator">autó honosítás kalkulátor</a> 1 perc alatt kiszámolja a pontos összeget.</p>
   <div class="scroll">
     <table>
