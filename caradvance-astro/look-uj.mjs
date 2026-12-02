@@ -18,13 +18,15 @@ try {
     const css = fs.readFileSync(SRC, 'utf8');
     fs.writeFileSync(path.join(dist, 'look-uj.css'), css);
     const v = crypto.createHash('sha1').update(css).digest('hex').slice(0, 10);
-    const tag = '<link rel="stylesheet" id="ca-look-uj" href="/look-uj.css?v=' + v + '">';
+    const js = fs.existsSync(path.join(dist, 'look-uj.js')) ? fs.readFileSync(path.join(dist, 'look-uj.js'), 'utf8') : '';
+    const vj = crypto.createHash('sha1').update(js).digest('hex').slice(0, 10);
+    const tag = '<link rel="stylesheet" id="ca-look-uj" href="/look-uj.css?v=' + v + '">' + (js ? '<script id="ca-look-uj-js" src="/look-uj.js?v=' + vj + '" defer></script>' : '');
     let n = 0;
     for (const f of [path.join(dist, 'index.html'), path.join(dist, '_np', 'index.html')]) {
       if (!fs.existsSync(f)) continue;
       let h = fs.readFileSync(f, 'utf8');
       const h0 = h;
-      h = h.replace(/<script id="ca-look-uj-tog">[\s\S]*?<\/script>/, '').replace(/<link rel="stylesheet" id="ca-look-uj" href="[^"]*">/, '');
+      h = h.replace(/<script id="ca-look-uj-tog">[\s\S]*?<\/script>/, '').replace(/<link rel="stylesheet" id="ca-look-uj" href="[^"]*">/, '').replace(/<script id="ca-look-uj-js"[^>]*><\/script>/, '');
       h = h.replace(/<head>/i, (m) => m + TOG).replace('</head>', tag + '</head>');
       if (h !== h0) { fs.writeFileSync(f, h); n++; }
     }
