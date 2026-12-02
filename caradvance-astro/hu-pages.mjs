@@ -1471,6 +1471,10 @@ html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-hero{min-height:max(min(64vh,640px),50
 /* ---- VIP flotta: lapozható sor, 3 lekerekített kártya (kattintásra az autó saját oldala) ---- */
 html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap{display:flex!important;flex-direction:column!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>.vp-ey,html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>h2,html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>p{align-self:center!important}
+/* A címsor alatti két szövegsor (napi 200 km + áfa, forint-árfolyam) ebben a megjelenésben nem látszik: a kártyákon csak
+   euró ár van, a napi 200 km és az áfa pedig a foglalási összesítőben és a gyakori kérdésekben szerepel. A címsor után rögtön a kártyák jönnek. */
+html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>p{display:none!important}
+html[data-vip].ca-dark.vp-o2 #ca-vipp #flotta .vp-wrap>h2{margin-bottom:8px!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid{order:1!important;display:flex!important;align-items:stretch!important;gap:16px!important;margin:6px -16px -30px!important;padding:22px 16px 30px!important;scroll-padding-inline:16px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;grid-template-columns:none!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-grid::-webkit-scrollbar{display:none!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-rsv-nav{order:2!important;display:flex!important;justify-content:center!important;gap:12px!important;margin-top:20px!important}
