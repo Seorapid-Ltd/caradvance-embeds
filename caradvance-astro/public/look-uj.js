@@ -105,7 +105,7 @@
 
     /* 8. GYIK — kép bal oldalt, a valódi kérdések (és a SEO-szöveg) áthelyezve */
     if (gyik) {
-      var faq = el('<section class="lu lu-faq" id="lu-gyik"><div class="w"><div class="media lu-rvl"><img src="' + I + 'tanacsadas.webp" alt="Személyes tanácsadás — kérdésekre válaszolunk" loading="lazy"></div><div class="col lu-rvl"><span class="ey">' + esc(txt($('.eyebrow', gyik))) + '</span><h2 class="lu-faqh">Gyakori kérdések</h2></div></div><div class="w lu-morew"></div></section>');
+      var faq = el('<section class="lu lu-faq" id="lu-gyik"><div class="w"><div class="media lu-rvl"><img src="' + I + 'kulcs.webp" alt="BMW kijelzős autókulcs" loading="lazy"></div><div class="col lu-rvl"><span class="ey">' + esc(txt($('.eyebrow', gyik))) + '</span><h2 class="lu-faqh">Gyakori kérdések</h2></div></div><div class="w lu-morew"></div></section>');
       var col = $('.col', faq), seoH = $('.ca-seo-h', gyik), list = $('.faq-list', gyik), btn = $('.ca-faq-btn', gyik), more = $('details.ca-more', gyik);
       if (seoH) { seoH.classList.add('lu-seoh'); col.appendChild(seoH); }
       if (list) col.appendChild(list);
