@@ -17,6 +17,10 @@ for (const c of EGYEDI_CARS as any[]) {
     if (u.length) CA_GAL[c.slug] = u as string[];
   } catch (e) {}
 }
+// 2026-12-02: a kártyákat a böngésző rakja ki (render()); JavaScript nélkül (AI-keresők, gyors robotok) eddig üres volt a lista.
+// Ugyanezek a modellek egyszerű, linkelt listaként a HTML-ben is benne vannak — a render() első futása lecseréli (grid.innerHTML='').
+const STATIC_GROUPS: [string, any[]][] = ([['BMW', 'BMW'], ['MINI', 'MINI'], ['Mercedes-Benz', 'MB'], ['Audi', 'AUDI']] as [string, string][])
+  .map(([label, b]) => [label, (EGYEDI_CARS as any[]).filter((c) => c.brand === b)] as [string, any[]]).filter(([, l]) => l.length);
 const { lang = 'hu' } = Astro.props;
 const _rebuild='rebuild-nudge-3';
 ---
@@ -117,6 +121,7 @@ const _rebuild='rebuild-nudge-3';
 .egl-faq2 details[open] .pl{transform:rotate(45deg)}
 .egl-faq2 p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 15px}
 @media(max-width:820px){.egl-brands{grid-template-columns:repeat(2,1fr)}.egl-land-inner{padding:30px 22px}}
+.egl-static{grid-column:1/-1}.egl-static h2{font-size:20px;font-weight:800;margin:18px 0 8px}.egl-static ul{columns:3 240px;margin:0;padding:0 0 0 18px}.egl-static li{margin:0 0 6px;break-inside:avoid}.egl-static a{font-weight:700;color:inherit}.egl-static span{opacity:.7;font-size:13px}
 </style>
 
 <script is:inline>
@@ -155,7 +160,7 @@ const _rebuild='rebuild-nudge-3';
     </div>
 
     <div class="egl-count" id="eglCount"></div>
-    <div class="egl-grid" id="eglGrid"></div>
+    <div class="egl-grid" id="eglGrid"><section data-hu-only class="egl-static" aria-label="Rendelhető modellek">{STATIC_GROUPS.map(([label, list]) => (<div class="egl-sgrp"><h2>Új {label} rendelés Németországból — {list.length} modell</h2><ul>{list.map((c: any) => (<li><a href={`/egyedi-auto-rendeles/${c.slug}/`}>{c.name}</a> <span>· {c.body} · {(c.fuels || [c.fuel]).join(' / ')}</span></li>))}</ul></div>))}</section></div>
   </div>
 
   <div class="egl-modal" id="eglOrder" aria-hidden="true">
