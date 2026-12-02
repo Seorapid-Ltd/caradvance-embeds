@@ -107,10 +107,17 @@
 
 /* ---- Rámutatás: a kártya finoman megnő, a fotó helyén rövid, néma videóelőnézet indul ----
    A videót, a némítás-jelet és az "Előnézet" címkét a kapcsoló szkript teszi a kártyába (csak ahol az autóhoz van előnézet: data-pv).
-   .vp-gi-on = az előnézet éppen megy. Érintőképernyőn nincs nagyítás, ott az első koppintás indítja az előnézetet. */
-§ .vp-gi{transition:transform .38s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .38s}
+   .vp-gi-on = az előnézet éppen megy. Érintőképernyőn nincs nagyítás, ott az első koppintás indítja az előnézetet.
+   Nagyítás: a rámutatott kártya 20%-kal nő, a mellette lévők 10%-kal kisebbek lesznek és félrehúzódnak, így a sor
+   szélessége nem változik, és a megnövő kártya semmit nem takar ki (1,2 + 0,9 + 0,9 = 3 kártyányi hely).
+   A méretet és az eltolást a szkript adja kártyánként (--pvs = méretarány, --pvx = vízszintes eltolás); a sor szélén
+   álló kártya befelé nő. .vp-gi-hv = a rámutatott kártya. Egérrel használt eszközön a sor fölött és alatt több a hely,
+   hogy a megnövő kártya ne érjen a fölötte lévő szövegbe és az alatta lévő nyilakba. */
+§ .vp-gi{transform:translateX(var(--pvx,0px)) scale(var(--pvs,1)); transition:transform .38s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .38s}
+§ .vp-gi.vp-gi-hv{z-index:3; border-color:rgba(244,241,234,.5); box-shadow:0 26px 54px -20px rgba(0,0,0,.95)}
 @media(hover:hover) and (pointer:fine){
-§ .vp-gi:hover{z-index:3; transform:scale(1.05); border-color:rgba(244,241,234,.5); box-shadow:0 18px 34px -16px rgba(0,0,0,.85)}
+§ .vp-grid{margin-top:0; margin-bottom:-60px; padding-top:44px; padding-bottom:60px}
+§ .vp-rsv-nav{margin-top:46px}
 }
 § .vp-gi.vp-gi-on{border-color:rgba(244,241,234,.5)}
 § .vp-gi-av{z-index:2}
@@ -125,7 +132,7 @@
 }
 § .vp-gi-on .vp-gi-pl{opacity:0}
 @media(prefers-reduced-motion:reduce){
-§ .vp-gi,§ .vp-gi:hover{transition:none; transform:none}
+§ .vp-gi{transition:none; transform:none}
 }
 
 /* ---- Alkalmak: csempék ikonnal (a futó szövegsor helyett) ---- */
