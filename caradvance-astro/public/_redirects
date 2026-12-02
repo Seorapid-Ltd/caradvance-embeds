@@ -762,25 +762,3 @@
 /cs/berelheto-auto/audi-a5-avant-e-hybrid-berles /cs/berelheto-auto/audi-a5-avant-berles/ 301
 /cs/berelheto-auto/audi-a5-avant-e-hybrid-berles/ /cs/berelheto-auto/audi-a5-avant-berles/ 301
 # sk / cs / pl: előnézet a /sk/ /cs/ /pl/ alatt, élesben caradvance.sk / .cz / .pl (functions/_middleware.js).
-
-# 2026-12-02: a Sales Desk és az ikonstúdió csak egy példányban létezik — a nyelvi tükrök (404-es szkriptekkel) helyett az eredeti
-/en/sales /sales/ 301
-/en/sales/ /sales/ 301
-/en/sales/* /sales/ 301
-/en/icons/* /icons/:splat 301
-/de/sales /sales/ 301
-/de/sales/ /sales/ 301
-/de/sales/* /sales/ 301
-/de/icons/* /icons/:splat 301
-/fr/sales /sales/ 301
-/fr/sales/ /sales/ 301
-/fr/sales/* /sales/ 301
-/fr/icons/* /icons/:splat 301
-/uk/sales /sales/ 301
-/uk/sales/ /sales/ 301
-/uk/sales/* /sales/ 301
-/uk/icons/* /icons/:splat 301
-/zh/sales /sales/ 301
-/zh/sales/ /sales/ 301
-/zh/sales/* /sales/ 301
-/zh/icons/* /icons/:splat 301
