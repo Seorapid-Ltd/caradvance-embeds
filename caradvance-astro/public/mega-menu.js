@@ -735,11 +735,14 @@
     items.forEach(function (li, i) {
       var btn = li.querySelector('.navlink'); if (!btn) return;
       btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
-      /* a menü csak kattintásra nyílik (rámutatásra nem) */
+      /* 2026-12-02: rámutatásra is nyílik, mint az élő oldalon (kattintásra továbbra is) */
+      li.addEventListener('mouseenter', function () { if (!desktop()) return; clearTimeout(tOpen); clearTimeout(tClose); tOpen = setTimeout(function () { open(i); }, panel.classList.contains('open') ? 60 : 140); });
+      li.addEventListener('mouseleave', function () { if (!desktop()) return; clearTimeout(tOpen); closeSoon(); });
       btn.addEventListener('click', function (e) { if (!desktop()) return; e.preventDefault(); e.stopImmediatePropagation(); if (panel.classList.contains('open') && cur === i) close(); else open(i); }, true);
       btn.addEventListener('keydown', function (e) { if (!desktop()) return; if (e.key === 'ArrowDown') { e.preventDefault(); open(i); var a = panel.querySelector('a'); if (a) a.focus(); } });
     });
     panel.addEventListener('mouseenter', function () { clearTimeout(tClose); });
+    panel.addEventListener('mouseleave', closeSoon);
     /* a panelen belüli linkre kattintva a panel bezárul (ugyanazon az oldalon maradó #horgony-linkeknél is) */
     panel.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) setTimeout(close, 0); });
     panel.addEventListener('click', function (e) {
