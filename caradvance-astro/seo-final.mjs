@@ -116,6 +116,8 @@ function sitemapPass() {
       if (seen.has(u.href)) { drop++; why.dup++; return ''; } seen.add(u.href);
       if (/\.[a-z0-9]{2,5}$/i.test(u.pathname)) return blk;
       let p = decodeURIComponent(u.pathname); if (!p.endsWith('/')) p += '/';
+      // belső eszközoldalak (értékesítési lista, ikonmappa) nem valók a sitemapba — a /sales/ noindexe HTTP-fejlécben jön, ezért itt külön szűrjük
+      if (/^\/(?:(?:en|de|fr|uk|zh|hu|sk|cs|pl|it|es)\/)?(?:sales|icons|belso|ajanlat|partner|adatok)\//.test(p)) { drop++; why.noindex++; return ''; }
       const file = path.join(DIST, root, p, 'index.html');
       if (!fs.existsSync(file)) { drop++; why.missing++; return ''; }
       const h = fs.readFileSync(file, 'utf8');

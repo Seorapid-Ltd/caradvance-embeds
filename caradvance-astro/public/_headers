@@ -65,3 +65,11 @@
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex, nofollow
   Permissions-Policy: microphone=(), geolocation=()
+
+# 2026-12-02: a belső értékesítési lista (/sales/) nyelvi tükrei és az ikonmappa ne kerüljenek a keresőbe
+# (a /sales/ gyökeroldalt a functions/sales/_middleware.js már noindexeli)
+/:lang/sales/*
+  X-Robots-Tag: noindex, nofollow
+
+/icons/*
+  X-Robots-Tag: noindex

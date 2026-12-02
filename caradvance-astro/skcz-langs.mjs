@@ -68,7 +68,8 @@ const SUF = { 1: 'es', 2: 'es', 3: 'as', 4: 'es', 5: 'ös', 6: 'os', 7: 'es', 8:
 const TENS = { 1: 'es', 2: 'as', 3: 'as', 4: 'es', 5: 'es', 6: 'as', 7: 'es', 8: 'as', 9: 'es' };
 function sufOf(n) { const d = n.replace(/\D/g, ''); if (!d) return null; const last = d.slice(-1); if (last !== '0') return SUF[last]; if (/000$/.test(d)) return 'es'; if (/00$/.test(d)) return 'as'; return TENS[d.slice(-2, -1)] || 'es'; }
 function huPost(h) {
-  return h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/i).map((part, i) => (i % 2 ? part : part
+  // csak szövegcsomópontokban: a tagek attribútumai (src/href/srcset) érintetlenek — különben a bmw-5-os-… fájlnévből bmw-5-ös lesz (404). 2026-12-02
+  return h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/i).map((part, i) => (i % 2 ? part : part
     .replace(/(^|[\s>(„"])([Aa]) (Audi|IONIQ|Ioniq)\b/g, (m, p, a, b) => p + a + 'z ' + b)
     .replace(/(\d[\d   ]*)-(es|as|os|ös)(?![\p{L}])/gu, (m, n, s) => { const x = sufOf(n); return x ? n + '-' + x : m; }))).join('');
 }

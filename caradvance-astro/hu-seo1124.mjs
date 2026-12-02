@@ -21,6 +21,7 @@ const META = {
   '/szerzodes/': 'A CarAdvance bérleti szerződés online felülete: a tartós bérlet szerződésének adatai kitölthetők és előkészíthetők. Kérdés esetén kollégáink segítenek.',
 };
 const TITLE = {
+  '/berles-elonyei/': 'Tartós bérlet előnyei – prémium autó havidíjért, 6 hónaptól', // 2026-12-02: a régi cím „…, 6”-ra csonkolódott
   '/kapcsolat/': 'Kapcsolat – CarAdvance autóimport és tartós bérlet',
 };
 

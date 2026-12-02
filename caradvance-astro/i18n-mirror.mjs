@@ -169,7 +169,7 @@ try {
       const cover = hit / Math.max(1, hit + miss);
       h = h.replace(/[ \t]*<meta\s+name=["']robots["'][^>]*>\s*\n?/gi, '');
       if (cover < MIN_COVER || (isDom && !DLIVE)) h = h.replace(/<\/head>/i, '<meta name="robots" content="noindex,follow">\n</head>');
-      else if (isDom) domMap[l].push(url); else sitemapAdd.push([pi, LANGS.indexOf(l), url]);
+      else if (isDom) domMap[l].push(url); else if (!/^\/(sales|icons)\//.test(p)) sitemapAdd.push([pi, LANGS.indexOf(l), url]);
       if (isDom) h = skczPost(h, l, fxOf(M, l), LEGAL.test(rel));
       if (p === '/berelheto/') { const t = L(l, '/autoink/') + '#berelheto'; h = `<!DOCTYPE html><html lang="${HREFLANG[l]}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}${L(l, '/autoink/')}"><meta http-equiv="refresh" content="0;url=${t}"><script>location.replace(${JSON.stringify(t)})</script></head><body><a href="${t}">${t}</a></body></html>`; }
       const out = path.join(DIST, L(l, p).replace(/^\//, ''), 'index.html'); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, h);
