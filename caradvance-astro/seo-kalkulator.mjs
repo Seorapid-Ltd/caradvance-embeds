@@ -31,7 +31,9 @@ const SITEMAP  = path.join(DIST, 'sitemap.xml');
 const BAZIS    = 'https://www.caradvance.hu';
 const URL_PATH = '/honositas-kalkulator/';
 
-const CIM  = 'Honosítás és regisztrációs adó kalkulátor 2026 – ingyenes | CarAdvance';
+// 2026-12-01: a fő kulcsszó („honosítás kalkulátor”) újra a cím elején. A nov. 6-i
+// „Honosítás és regisztrációs adó kalkulátor…” cím után a kulcsszó 9–10. helyről 44.-re esett (GSC).
+const CIM  = 'Honosítás kalkulátor 2026 – regisztrációs adó és költség | CarAdvance';
 const LEIR = 'Ingyenes honosítás kalkulátor: a külföldről hozott autó regisztrációs adója és a honosítás teljes költsége (vagyonszerzési illeték, eredetiségvizsgálat, okmányok) a NAV 2026-os táblái alapján.';
 
 // A hero az Import (beszerzési folyamat) oldal heroját tükrözi. A .hero, .scrim,
@@ -162,7 +164,27 @@ const STILUS = `#ca-kalk{
 #ca-kalk .ca-jt a{color:var(--red);font-weight:700}
 @media(prefers-reduced-motion:reduce){#ca-kalk *{animation:none!important;transition:none!important}}`;
 
-const TORZS = `<div class="lk" id="kalkulator">
+const TORZS = `<section class="sec" data-hu-only>
+  <h2>Honosítás kalkulátor: mennyibe kerül a honosítás 2026-ban?</h2>
+  <p class="lede"><b>Röviden:</b> egy 3 éves, 150 kW-os, 2020 után forgalomba helyezett Euro 6-os dízel autó honosításának
+  hatósági költsége kb. <b>296 000 Ft</b>, egy 5 éves, 110 kW-os benzinesé kb. <b>158 000 Ft</b>, egy elektromos autóé
+  pedig kb. <b>35 000 Ft</b>, mert után sem regisztrációs adót, sem vagyonszerzési illetéket nem kell fizetni. A saját autódra
+  a lenti <a href="#kalkulator">autó honosítás kalkulátor</a> 1 perc alatt kiszámolja a pontos összeget.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Példa</th><th class="n">Regisztrációs adó</th><th class="n">Vagyonszerzési illeték</th><th class="n">Eredetiségvizsgálat + okmányok</th><th class="n">Összesen</th></tr></thead>
+      <tbody>
+        <tr><td>3 éves (31–36. hónap), 150 kW, dízel, 2020 utáni Euro 6</td><td class="n">116 560 Ft</td><td class="n">142 500 Ft</td><td class="n">36 975 Ft</td><td class="n"><b>296 035 Ft</b></td></tr>
+        <tr><td>5 éves (61–72. hónap), 110 kW, benzines, 2020 utáni Euro 6</td><td class="n">38 540 Ft</td><td class="n">82 500 Ft</td><td class="n">36 975 Ft</td><td class="n"><b>158 015 Ft</b></td></tr>
+        <tr><td>Elektromos (5E), bármilyen korú és teljesítményű</td><td class="n">0 Ft</td><td class="n">0 Ft</td><td class="n">34 950 Ft</td><td class="n"><b>34 950 Ft</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">A példák a lenti kalkulátorral, a NAV 2026-os tábláival készültek. A honosítási műszaki vizsga és a rendszám díja
+  vizsgaállomásonként eltér, ezért ezeket külön számold.</p>
+</section>
+
+<div class="lk" id="kalkulator">
   <div class="lk-head">
     <span class="lk-eyebrow">Kalkulátor</span>
     <h2 class="lk-title">Honosítás költség kalkulátor — regisztrációs adó + illeték</h2>
@@ -263,6 +285,20 @@ const TORZS = `<div class="lk" id="kalkulator">
     </div>
   </div>
 </div>
+
+<section class="sec" data-hu-only>
+  <h2>Regisztrációs adó kalkulátor — így számol</h2>
+  <p class="lede">A fenti honosítás kalkulátor egyben <b>regisztrációs adó kalkulátor</b> is: a NAV 2026-os táblája alapján
+  a fizetendő adó = <b>alapadó × korkedvezmény-szorzó</b>.</p>
+  <ol class="lede">
+    <li><b>Teljesítmény (kW):</b> a forgalmi engedély P.2 rovata — ez adja a sort az adótáblában (pl. 141–180 kW).</li>
+    <li><b>Környezetvédelmi osztály:</b> ez adja az oszlopot. A 2020 után forgalomba helyezett Euro 6-os és a hibrid autók a legkedvezőbb oszlopba esnek, az elektromos (5E) autók adómentesek.</li>
+    <li><b>Az autó kora hónapokban:</b> minél régebbi, annál kisebb a szorzó — a 31–36. hónapban 0,62, a 61–72. hónapban 0,41, a 121–132. hónapban 0,19.</li>
+  </ol>
+  <p class="lede">A teljes táblát és a havi bontású korkedvezményt lent találod; részletes magyarázat a
+  <a href="/blog/regisztracios-ado-2026/">regisztrációs adó 2026</a> cikkünkben. Ha a behozott autót utána tovább is adnád,
+  a tulajdonosváltás költségét az <a href="/atiras-kalkulator/">átírás kalkulátor</a> számolja.</p>
+</section>
 
 <section class="sec">
   <h2>A hivatalos adótábla</h2>
