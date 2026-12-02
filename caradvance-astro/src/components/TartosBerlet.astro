@@ -137,6 +137,24 @@ const RB_HTML = '<div class="rb-wrap"><div class="rb-grid">\n<div class="rb-card
 </div>
 </div></section>
 
+<section class="section tb-sec tb-facts" id="roviden" data-hu-only><div class="wrap tb-text">
+<span class="eyebrow">Röviden</span>
+<h2>Autó tartós bérlet röviden — a lényeg egy táblázatban</h2>
+<p>Az <strong>autó tartós bérlet</strong> (más néven tartós autóbérlés vagy gépkocsi tartós bérlet) nálunk így működik:</p>
+<div class="tb-tw"><table class="tb-table"><tbody>
+<tr><th scope="row">Futamidő</th><td>{TB_MIN} hónaptól — 12, 24 vagy akár 36 hónapig</td></tr>
+<tr><th scope="row">Önerő</th><td>Nincs — csak egyszeri, visszajáró kaució ({sp(depMin)}–{sp(depMax)} €, modelltől függően)</td></tr>
+<tr><th scope="row">Havidíj</th><td>{fmt(min)} Ft/hó-tól (nettó); magánszemélyként a nettó díj + 19% német áfa</td></tr>
+<tr><th scope="row">Benne van a díjban</th><td>Casco és kötelező biztosítás, szerviz és karbantartás, gépjárműadó, nyári és téli gumi</td></tr>
+<tr><th scope="row">Nincs benne</th><td>Üzemanyag vagy töltés, útdíjak és parkolás, túlfutott kilométer, önrész káresetnél</td></tr>
+<tr><th scope="row">Futáskeret</th><td>Havi 2 000–4 000 km, autótól függően</td></tr>
+<tr><th scope="row">Rendszám</th><td>Német — az autó a Caradvance GmbH (München) nevén fut</td></tr>
+<tr><th scope="row">Kinek</th><td>Cégeknek és magánszemélyeknek egyaránt</td></tr>
+<tr><th scope="row">Választék</th><td>{cars.length} bérelhető új modell: {brands.map((b) => b.name).join(', ')} — <a href="#autok">autók és árak</a> · <a href="#kalkulator">költség kalkulátor</a></td></tr>
+</tbody></table></div>
+<p class="tb-mini">A bérlet végén visszaadod az autót, és ha nincs kár vagy túlfutás, a kaució visszajár. Részletek: <a href="/berlesi-feltetelek/">feltételek és kaució</a>.</p>
+</div></section>
+
 <section class="section tb-sec" id="havidij">
 <div class="wrap center"><span class="eyebrow">Havidíj</span><h2 class="sec-title">Mit tartalmaz a havidíj — és mit nem?</h2></div>
 <div class="wrap tb-two">
@@ -353,4 +371,6 @@ const RB_HTML = '<div class="rb-wrap"><div class="rb-grid">\n<div class="rb-card
 .tb-cta h2{color:#fff !important;margin:0 0 6px}.tb-cta p{color:#cfd6e2;margin:0}
 @media(max-width:980px){.tb-steps{grid-template-columns:repeat(2,1fr)}.tb-split{grid-template-columns:1fr}.tb-split-r .tb-split-t{order:1}.tb-split-r .tb-split-c{order:2}.tb-evs{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.tb-two{grid-template-columns:1fr}.tb-split-c{grid-template-columns:1fr}.tb-evs{grid-template-columns:1fr}.tb-cf{grid-template-columns:1fr}.tb-cr{grid-template-columns:repeat(2,1fr)}.tb-introbox{padding:26px 20px;text-align:left}.tb .wrap.tb-calc{padding:20px 18px}.tb-chips span{font-size:12.5px;padding:6px 12px}.tb-steps{grid-template-columns:1fr}.tb .wrap.tb-toc{padding:12px;gap:8px}.tb-toc a{font-size:13.5px;padding:9px 13px}.tb-brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tb-brands b{font-size:15px}.tb-bprice{font-size:13.5px}}
+.tb-facts .tb-table th,.tb-facts .tb-table td{white-space:normal;vertical-align:top;font-size:15px;line-height:1.5}.tb-facts .tb-table th{width:30%;background:#F6F7FA;color:var(--ink);font-weight:700}.tb-facts .tb-tw{margin:16px 0 12px}
+@media(max-width:560px){.tb-facts .tb-table th{width:38%}}
 </style>

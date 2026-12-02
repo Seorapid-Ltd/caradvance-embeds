@@ -169,7 +169,7 @@ const TORZS = `<section class="sec" data-hu-only>
   <h2>Honosítás kalkulátor: mennyibe kerül a honosítás 2026-ban?</h2>
   <p class="lede"><b>Röviden:</b> egy 3 éves, 150 kW-os, 2020 után forgalomba helyezett Euro 6-os dízel autó honosításának
   hatósági költsége kb. <b>296 000 Ft</b>, egy 5 éves, 110 kW-os benzinesé kb. <b>158 000 Ft</b>, egy elektromos autóé
-  pedig kb. <b>35 000 Ft</b>, mert után sem regisztrációs adót, sem vagyonszerzési illetéket nem kell fizetni. A saját autódra
+  pedig kb. <b>35 000 Ft</b>, mert utána sem regisztrációs adót, sem vagyonszerzési illetéket nem kell fizetni. A saját autódra
   a lenti <a href="#kalkulator">autó honosítás kalkulátor</a> 1 perc alatt kiszámolja a pontos összeget.</p>
   <div class="scroll">
     <table>

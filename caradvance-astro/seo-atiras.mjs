@@ -101,6 +101,7 @@ const STILUS = `#ca-kalk{
 #ca-kalk h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--ink);text-wrap:balance}
 #ca-kalk .lede{color:var(--muted);font-size:14.5px;max-width:74ch;margin:0}
 #ca-kalk .lede b{color:var(--ink)}
+#ca-kalk.dm-t .lede b{color:#fff}
 #ca-kalk .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 #ca-kalk table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
 #ca-kalk th,#ca-kalk td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -162,7 +163,27 @@ const HERO = `<style>.hero.hero-calc{min-height:0!important}.hero.hero-calc .scr
   </button>
 </section>`;
 
-const TORZS = `<div class="lk" id="kalkulator">
+const TORZS = `<section class="sec" data-hu-only>
+  <h2>Átírás kalkulátor: mennyibe kerül egy autó átírása 2026-ban?</h2>
+  <p class="lede"><b>Röviden:</b> egy 10 éves, 110 kW-os, 1,6 literes használt autó átírásának teljes költsége kb. <b>97 500 Ft</b>,
+  egy 5 éves, 150 kW-os, 2 liter feletti autóé kb. <b>166 500 Ft</b>, egy elektromos autóé pedig csak <b>34 950 Ft</b>, mert
+  utána nem kell vagyonszerzési illetéket fizetni. A saját autódra a lenti <a href="#kalkulator">autó átírás kalkulátor</a>
+  1 perc alatt kiszámolja a pontos összeget.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Példa</th><th class="n">Vagyonszerzési illeték</th><th class="n">Eredetiségvizsgálat</th><th class="n">Okmányok</th><th class="n">Összesen</th></tr></thead>
+      <tbody>
+        <tr><td>10 éves, 110 kW, 1401–2000 cm³</td><td class="n">60 500 Ft</td><td class="n">24 975 Ft</td><td class="n">12 000 Ft</td><td class="n"><b>97 475 Ft</b></td></tr>
+        <tr><td>5 éves, 150 kW, 2000 cm³ felett</td><td class="n">127 500 Ft</td><td class="n">27 000 Ft</td><td class="n">12 000 Ft</td><td class="n"><b>166 500 Ft</b></td></tr>
+        <tr><td>2 éves, 70 kW, 1400 cm³-ig</td><td class="n">52 500 Ft</td><td class="n">22 950 Ft</td><td class="n">12 000 Ft</td><td class="n"><b>87 450 Ft</b></td></tr>
+        <tr><td>Elektromos (5E), bármilyen korú és teljesítményű</td><td class="n">0 Ft</td><td class="n">22 950 Ft</td><td class="n">12 000 Ft</td><td class="n"><b>34 950 Ft</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede">A példák a lenti kalkulátorral, a NAV 2026-os illetéktáblájával készültek. Okmányok: forgalmi engedély 6 000 Ft + törzskönyv 6 000 Ft.</p>
+</section>
+
+<div class="lk" id="kalkulator">
   <div class="lk-head">
     <span class="lk-eyebrow">Kalkulátor</span>
     <h2 class="lk-title">Gépjármű átírási költség kalkulátor</h2>
@@ -240,6 +261,15 @@ const TORZS = `<div class="lk" id="kalkulator">
     </div>
   </div>
 </div>
+
+<section class="sec" data-hu-only>
+  <h2>Elektromos autó átírás — mennyibe kerül?</h2>
+  <p class="lede">Az <b>elektromos autó átírása</b> illetékmentes: a tisztán elektromos és a nulla emissziós (5E/5Z) autók után
+  nincs vagyonszerzési illeték, bármilyen korúak és erősek. Csak az eredetiségvizsgálat (22 950 Ft) és az okmányok
+  (12 000 Ft) díját kell kifizetni, így az <b>elektromos autó átírási költsége</b> összesen <b>34 950 Ft</b>.
+  A kalkulátorban pipáld be az „Adómentes átírás” mezőt. Külföldről hozott elektromos autónál regisztrációs adó
+  sincs — a honosítás költségét a <a href="/honositas-kalkulator/">honosítás kalkulátor</a> mutatja.</p>
+</section>
 
 <section class="sec">
   <h2>A hivatalos illetéktábla</h2>

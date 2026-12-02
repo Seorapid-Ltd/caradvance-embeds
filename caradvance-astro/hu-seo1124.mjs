@@ -23,6 +23,16 @@ const META = {
 const TITLE = {
   '/berles-elonyei/': 'Tartós bérlet előnyei – prémium autó havidíjért, 6 hónaptól', // 2026-12-02: a régi cím „…, 6”-ra csonkolódott
   '/kapcsolat/': 'Kapcsolat – CarAdvance autóimport és tartós bérlet',
+  '/atiras-kalkulator/': 'Átírás kalkulátor 2026 – autó átírási költség és illeték', // 2026-12-02: „autó átírás” + „átírási költség” keresések
+  // 2026-12-02: fő kulcsszó elöl („autó tartós bérlet”), „önerő nélkül” (erre már a 6. helyen vagyunk); az ár a meglévő címből jön, nem változik
+  '/tartos-berlet/': (t) => { const m = /(\d{1,3}(?:[\s\u00a0]\d{3})+) Ft\/hó-tól/.exec(t); return m ? `Autó tartós bérlet 2026 – önerő nélkül, ${m[1]} Ft/hó-tól` : ''; },
+};
+/* 2026-12-02: H1/H2 a fő kulcsszavakra (csak a magyar oldalon; a szöveg többi része változatlan) */
+const HEADS = {
+  '/tartos-berlet/': [
+    [/(<h1\b[^>]*>)Tartós bérlet —/, '$1Autó tartós bérlet —'],
+    [/(<h2\b[^>]*>)Tartós bérlet cégeknek<\/h2>/, '$1Tartós bérlet cégeknek — céges autó önerő nélkül</h2>'],
+  ],
 };
 
 function walk(d, rel = '', out = []) {
@@ -93,11 +103,12 @@ try {
     /* 2. belső linkek */
     h = h.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, p, q) => { const k = norm(p); if (!MAP.has(k) && !(k.startsWith('/berelheto-auto/') && k.split('/').length === 4 && !PAGESET.has(k))) return m; st.link++; return `href="${fin(k)}${q || ''}"`; });
     /* 3–4. title / meta */
-    h = h.replace(/<title>([^<]*)<\/title>/, (m, t) => { const a = unesc(t).trim(); const n = TITLE[rel] || fitTitle(a); if (n === a) return m; st.t++; return `<title>${esc(n)}</title>`; });
+    h = h.replace(/<title>([^<]*)<\/title>/, (m, t) => { const a = unesc(t).trim(); const n = (typeof TITLE[rel] === 'function' ? TITLE[rel](a) : TITLE[rel]) || fitTitle(a); if (n === a) return m; st.t++; return `<title>${esc(n)}</title>`; });
     const tt = (/<title>([^<]*)<\/title>/.exec(h) || [])[1];
     if (tt) h = h.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, (m, a) => a + tt + '"');
     if (/<meta name="description"/.test(h)) h = h.replace(/(<meta name="description" content=")([^"]*)"/, (m, a, d) => { const x = unesc(d); const n = fitMeta(x); if (n === x) return m; st.d++; return a + esc(n) + '"'; });
     else if (META[rel]) { h = h.replace(/<\/title>/, `</title>\n<meta name="description" content="${esc(META[rel])}">`); st.d++; }
+    for (const [re, to] of HEADS[rel] || []) h = h.replace(re, to);
     /* kulcsszótérkép: a konfigurátor főoldal H1-e (bmw konfigurátor 900, mercedes 3 400, audi 800, mini 150 keresés/hó) */
     if (rel === '/egyedi-auto-rendeles/' && /<h1 id="eglTitle">/.test(h)) {
       const H = 'BMW, Mercedes, Audi és MINI konfigurátor – egyedi autó rendelés';
