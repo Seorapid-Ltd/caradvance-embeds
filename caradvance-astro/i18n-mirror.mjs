@@ -137,6 +137,7 @@ try {
     if (!CHILD) fs.writeFileSync(path.join(DIST, rel), huh.replace(/<\/head>/i, cluster + '\n</head>'));
 
     for (const l of doLangs) {
+      if (/^\/(sales|icons)\//.test(p) && !DL.includes(l)) continue; // 2026-12-02: belső eszközoldalak (Sales Desk, ikonstúdió) — nyelvi tükör nélkül (a tükörben a relatív szkriptek/képek 404-et adtak)
       const D = dicts[l];
       const TP = TPL[l];
       // a fordítási mag gyorsítótárral (tcache.mjs)

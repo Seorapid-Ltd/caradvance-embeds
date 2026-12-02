@@ -91,7 +91,7 @@ const crumbJson = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
 const serviceJson = {
   '@context': 'https://schema.org', '@type': 'Service', name: 'Tartós bérlet', serviceType: 'Tartós autóbérlés (minimum 6 hónap)', url,
   areaServed: { '@type': 'Country', name: 'Magyarország' },
-  provider: { '@type': 'AutoRental', name: 'CarAdvance', url: SITE + '/', telephone: '+36 30 233 6060' },
+  provider: { '@type': 'AutoRental', name: 'CarAdvance', url: SITE + '/', telephone: '+36 30 233 6060', address: { '@type': 'PostalAddress', streetAddress: 'Ibolya utca 18.', postalCode: '2083', addressLocality: 'Solymár', addressCountry: 'HU' } },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Tartós bérlet — bérelhető autók', itemListElement: cars.slice(0, 40).map((c) => ({
     '@type': 'Offer', url: SITE + href(c), itemOffered: { '@type': 'Car', name: c.name, brand: { '@type': 'Brand', name: c.brand } },
     priceSpecification: { '@type': 'UnitPriceSpecification', price: c.huf, priceCurrency: 'HUF', unitCode: 'MON', valueAddedTaxIncluded: false } })) },
