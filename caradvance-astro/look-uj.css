@@ -136,10 +136,10 @@ html.look-uj .lu-dark .pair .p2{margin-top:160px}
 html.look-uj .lu-dark .pair .media{aspect-ratio:4/3;border-radius:24px}
 html.look-uj .lu-dark .pair h3{font-size:26px;margin-top:24px}
 html.look-uj .lu-dark .pair .lk{display:block;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C8D0D3}
-html.look-uj .lu-dark .stats{max-width:1200px;margin:90px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #39424a;text-align:left}
-html.look-uj .lu-dark .stats div{padding:30px 20px 0 0}
+html.look-uj .lu-dark .stats{max-width:1200px;margin:90px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #39424a;text-align:center}
+html.look-uj .lu-dark .stats div{padding:30px 12px 0}
 html.look-uj .lu-dark .stats b{display:block;font-size:44px;font-weight:500;letter-spacing:-.03em}
-html.look-uj .lu-dark .stats span{display:block;margin-top:10px;color:#A9B2B6;font-size:15px}
+html.look-uj .lu-dark .stats span{display:block;margin:10px auto 0;max-width:230px;color:#A9B2B6;font-size:15px}
 html.look-uj .lu-dark .end{margin-top:120px}
 html.look-uj .lu-dark .end p{font-size:clamp(24px,2.2vw,32px);max-width:640px;margin:18px auto 30px;line-height:1.3}
 html.look-uj:is(#lu,html):is(#lu2,html) body .lu-dark .ca-cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
