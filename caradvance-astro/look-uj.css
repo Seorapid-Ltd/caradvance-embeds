@@ -256,3 +256,9 @@ html.look-uj:is(#lu,html):is(#lu2,html) body #ca-contact .cc-grid{grid-template-
 
 /* a régi bizalmi számsor (a sötét blokk számai kiváltják) */
 html.look-uj:is(#lu,html):is(#lu2,html) body>div.stats{display:none!important}
+
+/* Rólunk: a két oszlop egyforma — szöveg és gomb egy vonalban */
+html.look-uj .lu-about .trio>div{display:flex;flex-direction:column;align-items:center}
+html.look-uj .lu-about .trio>div .media{width:100%}
+html.look-uj .lu-about .trio h4{flex:1 0 auto}
+html.look-uj .lu-about .trio .btn{margin-top:22px!important}
