@@ -67,7 +67,7 @@ html.look-uj .lu-strip .sep{width:1px;height:34px;background:var(--lu-line)}
 html.look-uj.ca-dark .lu-strip img{filter:grayscale(1) invert(1);opacity:.55}
 
 /* széles kép */
-html.look-uj .lu-sx{height:240vh;position:relative;background:var(--lu-bg)}
+html.look-uj .lu-sx{height:200vh;position:relative;background:var(--lu-bg)}
 html.look-uj .lu-sx .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 20px}
 html.look-uj .lu-sx .box{position:relative;width:100%;max-width:1400px;margin:0 auto;height:calc(100vh - 40px)}
 html.look-uj .lu-sx .img{position:absolute;left:0;top:0;bottom:0;width:calc(50% - 10px);border-radius:var(--lu-r);overflow:hidden;will-change:width}
@@ -87,7 +87,7 @@ html.look-uj:is(#lu,html):is(#lu2,html) body #autoink h2{font-weight:500!importa
 html.look-uj:is(#lu,html):is(#lu2,html) body #autoink .card h3,html.look-uj:is(#lu,html):is(#lu2,html) body #autoink .card .title{font-weight:600!important}
 
 /* szólista */
-html.look-uj .lu-wl{height:420vh;position:relative;background:var(--lu-bg)}
+html.look-uj .lu-wl{height:340vh;position:relative;background:var(--lu-bg)}
 html.look-uj .lu-wl .stick{position:sticky;top:0;height:100vh;padding:20px;display:grid;grid-template-columns:.82fr 1.18fr;gap:20px;max-width:1440px;margin:0 auto;align-content:center}
 html.look-uj .lu-wl .stick>*{height:min(calc(100vh - 40px),calc((min(100vw,1440px) - 60px)*1.18/2/1.333))}
 html.look-uj .lu-wl .card{background:var(--lu-card);border-radius:var(--lu-r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:36px 40px;position:relative}
@@ -136,7 +136,7 @@ html.look-uj .lu-dark .pair .p2{margin-top:160px}
 html.look-uj .lu-dark .pair .media{aspect-ratio:4/3;border-radius:24px}
 html.look-uj .lu-dark .pair h3{font-size:26px;margin-top:24px}
 html.look-uj .lu-dark .pair .lk{display:block;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C8D0D3}
-html.look-uj .lu-dark .stats{max-width:1200px;margin:150px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #39424a;text-align:left}
+html.look-uj .lu-dark .stats{max-width:1200px;margin:90px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #39424a;text-align:left}
 html.look-uj .lu-dark .stats div{padding:30px 20px 0 0}
 html.look-uj .lu-dark .stats b{display:block;font-size:44px;font-weight:500;letter-spacing:-.03em}
 html.look-uj .lu-dark .stats span{display:block;margin-top:10px;color:#A9B2B6;font-size:15px}
@@ -263,3 +263,16 @@ html.look-uj .lu-about .trio>div{display:flex;flex-direction:column;align-items:
 html.look-uj .lu-about .trio>div .media{width:100%}
 html.look-uj .lu-about .trio h4{flex:1 0 auto}
 html.look-uj .lu-about .trio .btn{margin-top:22px!important}
+
+/* bizalmi sor */
+html.look-uj:is(#lu,html):is(#lu2,html) body section.hero .lu-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0;font-size:14px;color:var(--lu-mut);text-shadow:none}
+html.look-uj .lu-trust b{color:var(--lu-ink);font-weight:600}
+/* telefonos gyors gombok */
+#lu-bar{display:none}
+@media(max-width:900px){
+html.look-uj #lu-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));background:var(--lu-card);box-shadow:0 -1px 0 var(--lu-line),0 -8px 24px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .3s}
+html.look-uj #lu-bar.on{transform:none}
+html.look-uj #lu-bar a{flex:1;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+html.look-uj #lu-bar .b1{background:var(--lu-bg);color:var(--lu-ink)}
+html.look-uj #lu-bar .b2{background:var(--lu-red);color:#fff}
+}

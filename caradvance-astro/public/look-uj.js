@@ -21,7 +21,7 @@
 
     /* 1. logósáv a nyitórész után */
     var strip = el('<section class="lu lu-strip"><div class="w lu-rvl"><div class="grp"><span class="ey">Ahol hirdetünk</span><img src="' + I + 'mobile-de.webp" alt="mobile.de" class="md"><img src="' + I + 'hasznaltauto-hu-logo-sotet.svg" alt="Használtautó.hu" class="md"></div><span class="sep"></span><div class="grp"><span class="ey">Márkáink</span><img src="/bl-bmw-dark.webp" alt="BMW" class="sm"><img src="/bl-mercedes-dark.webp" alt="Mercedes-Benz" class="sm"><img src="/bl-audi-dark.webp" alt="Audi"><img src="/brand-porsche.png" alt="Porsche" class="sm"><img src="/bl-mini-dark.webp" alt="MINI"><img src="/bl-vw-dark.webp" alt="Volkswagen" class="sm"><img src="/bl-cupra-dark.webp" alt="CUPRA" class="sm"><img src="/bl-hyundai-dark.webp" alt="Hyundai"></div></div></section>');
-    /* sorrend: nyitóvideó → autóink → autó Németországból → logósáv */
+    /* sorrend: nyitóvideó → autóink → logósáv → autó Németországból */
     hero.parentNode.insertBefore(autoink, hero.nextSibling);
     autoink.parentNode.insertBefore(strip, autoink.nextSibling);
 
@@ -30,7 +30,7 @@
     if (fl) {
       var ul = $$('.cav-ul li', fl).map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('');
       var sx = el('<section class="lu lu-sx" id="lu-sx"><div class="stick"><div class="box"><div class="img" id="lu-sxImg"><img src="' + I + 'm4cs.webp" alt="Autó rendelés Németországból — kulcsrakészen" loading="lazy"><div class="cap" id="lu-sxCap"><h3>Megkeressük, behozzuk, honosítjuk — te csak a kulcsot veszed át.</h3>' + (filmBtn ? '<button type="button" class="btn dark" id="lu-film">▶ Megnézem a filmet · ' + esc(txt($('.cav-dur', filmBtn)) || '1:11') + '</button>' : '<a class="btn dark" href="/auto-rendeles/">Autót rendelek' + ARW + '</a>') + '</div></div><div class="txt" id="lu-sxTxt"><span class="ey">' + esc(txt($('.cav-eb', fl))) + '</span><h2>' + esc(txt($('.cav-h', fl))) + '</h2><ul>' + ul + '</ul></div></div></div></section>');
-      autoink.parentNode.insertBefore(sx, autoink.nextSibling);
+      strip.parentNode.insertBefore(sx, strip.nextSibling);
       var fb = $('#lu-film', sx); if (fb) fb.addEventListener('click', function () { filmBtn.click(); });
     }
 
@@ -80,7 +80,7 @@
     var rate = txt($('.rev-summary b', rev)) || '5,0';
     var allSale = $$('a.ca-all').map(txt).filter(function (t) { return /eladó/i.test(t); })[0] || '';
     var nSale = (allSale.match(/\((\d+)\)/) || [])[1];
-    var ds = el('<section class="lu lu-dark"><span class="ey lu-rvl">Saját kínálatunkból</span><h2 class="lu-rvl">Válaszd ki az autód.</h2><div class="pair"><a class="pz" data-k="-0.06" href="/autoink/#berelheto"><div class="media"><img src="' + I + 'own_berles.webp" alt="Bérelhető BMW X3" class="cut" loading="lazy"></div><h3>Bérelhető autók</h3><span class="lk">Bérlés fél évtől ›</span></a><a class="pz p2" data-k="0.06" href="/autoink/"><div class="media"><img src="' + I + 'own_993.webp" alt="Megvásárolható Porsche 911 (993)" loading="lazy"></div><h3>Megvásárolható autók</h3><span class="lk">' + (nSale ? nSale + ' autó a kínálatban' : 'Teljes kínálat') + ' ›</span></a></div><div class="stats lu-rvl"><div><b>23 év</b><span>Megbízható partner — a Caradvance GmbH 2003 óta</span></div><div><b>5000+</b><span>Eladott prémium autó, elégedett ügyfelekkel</span></div><div><b>Prémium</b><span>Kedvezőbb áraink a prémium márkákhoz</span></div><div><b>' + esc(rate) + ' ★</b><span>Kiváló Google-értékelés</span></div></div><div class="end lu-rvl"></div></section>');
+    var ds = el('<section class="lu lu-dark"><span class="ey lu-rvl">Miért a CarAdvance?</span><h2 class="lu-rvl">Számokban.</h2><div class="stats lu-rvl"><div><b>23 év</b><span>Megbízható partner — a Caradvance GmbH 2003 óta</span></div><div><b>5000+</b><span>Eladott prémium autó, elégedett ügyfelekkel</span></div><div><b>Prémium</b><span>Kedvezőbb áraink a prémium márkákhoz</span></div><div><b>' + esc(rate) + ' ★</b><span>Kiváló Google-értékelés</span></div></div><div class="end lu-rvl"></div></section>');
     var end = $('.end', ds);
     if (cta) {
       end.innerHTML = '<span class="ey">' + esc(txt($('h2', cta))) + '</span><p>' + esc(txt($('p', cta))) + '</p>';
@@ -139,6 +139,28 @@
     /* lábléc: sötét helyett világos — sötét logó */
     var fl2 = $('footer.cafoot .cafoot-brand img');
     if (fl2 && !H.classList.contains('ca-dark')) { fl2.setAttribute('data-lu-src', fl2.getAttribute('src')); fl2.setAttribute('src', '/caradvance-logo.webp'); }
+
+    /* bizalmi sor a nyitócím alatt */
+    var sub = $('.sub', hero);
+    if (sub && !$('.lu-trust', hero)) sub.insertAdjacentHTML('afterend', '<p class="lu-trust"><span><b>★ ' + esc(rate) + '</b> Google</span><span><b>5000+</b> eladott autó</span><span><b>1 év</b> szavatosság</span></p>');
+
+    /* telefonon kisebb nyitóvideó (1,7 MB a 6,7 MB helyett) */
+    if (matchMedia('(max-width:900px)').matches) {
+      var hv = $('video.video-bg', hero), so = hv && $('source', hv), M = I + 'hero-mobil.mp4';
+      if (so) {
+        if (so.getAttribute('data-src')) so.setAttribute('data-src', M);
+        else if (so.getAttribute('src') && so.getAttribute('src').indexOf(M) < 0) { so.setAttribute('src', M); try { hv.load(); hv.play().catch(function () {}); } catch (e) {} }
+      }
+    }
+
+    /* telefonon mindig látható gyors gombok */
+    if (!$('#lu-bar')) {
+      var offer = $('.lu-dark .ca-cta-btns .btn-red'), oh = offer ? offer.getAttribute('href') : '/autot-keresek/';
+      document.body.insertAdjacentHTML('beforeend', '<div id="lu-bar"><a href="tel:+36302336060" class="b1">Hívás</a><a href="' + oh + '" class="b2">Ajánlatot kérek</a></div>');
+      var bar = $('#lu-bar'), ft = $('footer.cafoot');
+      var upd = function () { var show = scrollY > innerHeight * .6 && !(ft && ft.getBoundingClientRect().top < innerHeight); bar.classList.toggle('on', show); };
+      addEventListener('scroll', upd, { passive: true }); upd();
+    }
 
     motion();
   }
