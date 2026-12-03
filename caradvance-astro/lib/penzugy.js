@@ -93,6 +93,7 @@ export async function ensureFin(env) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS fin_recurring (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, partner TEXT DEFAULT '', amount REAL NOT NULL, currency TEXT DEFAULT 'HUF', cat_id INTEGER, split TEXT, vat INTEGER, doc_mode TEXT, day INTEGER DEFAULT 1, start TEXT NOT NULL, end_month TEXT DEFAULT '', active INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')))`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS fin_deleted (uid TEXT PRIMARY KEY, bdate TEXT, partner TEXT, amount REAL, currency TEXT, account_id INTEGER, deleted_at TEXT DEFAULT (datetime('now')), deleted_by TEXT)`).run();
   await migrateVehV5(env);
+  await migrateRentV6(env);
   READY = true;
 }
 
@@ -100,6 +101,15 @@ export async function ensureFin(env) {
  * fin_tx.plate / fin_docs.plate: rendszám; fin_tx.parent_id + is_split: egy banki tétel több részre bontható
  * (pl. egy átutalás több bérleti számlát / autót fizet). A felbontott szülő-tétel kimarad az eredményből,
  * helyette a részei számítanak (saját rendszámmal, bizonylattal). */
+/** v6 (2026-12): bérlések — full_from: ettől a naptári hónaptól minden időszak teljes naptári hónap teljes díjjal;
+ * open_end: határozatlan idejű (nincs vége, havonta folytatódik); waived: elengedett (lezártnak tekintett) időszakok sorszámai, JSON-tömb. */
+async function migrateRentV6(env) {
+  const c = new Set((await env.DB.prepare(`PRAGMA table_info(fin_rentals)`).all()).results.map((x) => x.name));
+  if (!c.size) return;
+  if (!c.has('full_from')) await env.DB.prepare(`ALTER TABLE fin_rentals ADD COLUMN full_from TEXT`).run();
+  if (!c.has('open_end')) await env.DB.prepare(`ALTER TABLE fin_rentals ADD COLUMN open_end INTEGER DEFAULT 0`).run();
+  if (!c.has('waived')) await env.DB.prepare(`ALTER TABLE fin_rentals ADD COLUMN waived TEXT DEFAULT ''`).run();
+}
 async function migrateVehV5(env) {
   const cols = async (t) => new Set((await env.DB.prepare(`PRAGMA table_info(${t})`).all()).results.map((c) => c.name));
   const tx = await cols('fin_tx'), dc = await cols('fin_docs');
@@ -151,35 +161,68 @@ export function addMonthsKeepDay(date, n) { // 2026-09-23 + 1 → 2026-10-23 (h�
 /** Díjütemezés naptári hónapok szerint: az első időszak a kezdőnaptól a hónap végéig (időarányos díj), utána teljes naptári
  * hónapok, az utolsó a bérlés végéig (szintén időarányos). 30 napos konvenció: 09.23-tól 8/30, a végén 03.22-ig 22/30 –
  * így az összes díj pontosan „hónapok × havidíj”. Esedékesség: az első díj a kezdőnapon, a többi a hónap 5. napjáig. */
-export function rentalSchedule(r) {
-  const out = [], start = r.start_date, end = addDays(addMonthsKeepDay(start, r.months || 1), -1), amt = Number(r.amount) || 0;
+export function rentalSchedule(r, horizon) {
+  // horizon: határozatlan bérlésnél eddig a hónapig (ÉÉÉÉ-HH) generál időszakokat (alapból: a mai hónap + 2)
+  const out = [], start = r.start_date, amt = Number(r.amount) || 0, open = !!Number(r.open_end);
+  const ff = /^\d{4}-\d{2}$/.test(String(r.full_from || '')) && `${r.full_from}-01` > start ? String(r.full_from) : null;
   const r2c = (x) => Math.round(x * 100) / 100;
+  const lastOf = (ym) => { const [y, m] = ym.split('-').map(Number); return `${ym}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`; };
+  const nextM = (ym) => { const [y, m] = ym.split('-').map(Number); return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`; };
+  let hz = horizon;
+  if (!hz) { const d = new Date(); let ym = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; ym = nextM(nextM(ym)); hz = ym; }
+  let end = addDays(addMonthsKeepDay(start, r.months || 1), -1);
+  if (open) end = lastOf(hz > (ff || start.slice(0, 7)) ? hz : (ff || start.slice(0, 7)));
+  const proEnd = ff ? addDays(`${ff}-01`, -1) : end; // eddig időarányos (30 napos hónapokkal), utána teljes naptári hónapok
   let from = start, seq = 1;
-  while (from <= end && seq < 200) {
-    const [y, m] = from.split('-').map(Number), last = `${y}-${String(m).padStart(2, '0')}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`;
-    const to = last < end ? last : end, d1 = Math.min(30, Number(from.slice(8, 10))), d2 = to === last ? 30 : Math.min(30, Number(to.slice(8, 10)));
+  while (from <= proEnd && from <= end && seq < 400) {
+    const last = lastOf(from.slice(0, 7)), lim = proEnd < end ? proEnd : end;
+    const to = last < lim ? last : lim, d1 = Math.min(30, Number(from.slice(8, 10))), d2 = to === last ? 30 : Math.min(30, Number(to.slice(8, 10)));
     const frac = Math.max(0, d2 - d1 + 1) / 30;
     out.push({ seq, from, to, month: from.slice(0, 7), days: Math.round(frac * 30), expected: r2c(amt * frac), due: seq === 1 ? from : `${from.slice(0, 7)}-05` });
     from = addDays(to, 1); seq++;
   }
-  const diff = r2c(amt * (r.months || 1) - out.reduce((a, x) => a + x.expected, 0)); // kerekítési különbség az utolsó időszakra
-  if (out.length && Math.abs(diff) < 1) out[out.length - 1].expected = r2c(out[out.length - 1].expected + diff);
+  if (ff) {
+    let ym = ff;
+    while (`${ym}-01` <= end && seq < 400) { out.push({ seq, from: `${ym}-01`, to: lastOf(ym), month: ym, days: 30, expected: r2c(amt), due: `${ym}-05`, full: true }); ym = nextM(ym); seq++; }
+  } else if (!open) {
+    const diff = r2c(amt * (r.months || 1) - out.reduce((a, x) => a + x.expected, 0)); // kerekítési különbség az utolsó időszakra
+    if (out.length && Math.abs(diff) < 1) out[out.length - 1].expected = r2c(out[out.length - 1].expected + diff);
+  }
   return out;
+}
+function waivedSet(r) { try { const a = JSON.parse(r.waived || '[]'); return new Set(Array.isArray(a) ? a.map(Number) : []); } catch (e) { return new Set(); } }
+export async function waiveRental(env, id, seq, on, who) {
+  const r = await env.DB.prepare(`SELECT * FROM fin_rentals WHERE id = ?`).bind(id).first(); if (!r) throw new Error('Nincs ilyen bérlés.');
+  const w = waivedSet(r); if (on) w.add(Number(seq)); else w.delete(Number(seq));
+  await env.DB.prepare(`UPDATE fin_rentals SET waived = ?, updated_by = ? WHERE id = ?`).bind(JSON.stringify([...w].sort((a, b) => a - b)), who || '', id).run();
+  return [...w];
 }
 export async function listRentals(env) {
   const rs = (await env.DB.prepare(`SELECT r.*, d.file_size AS doc_file FROM fin_rentals r LEFT JOIN fin_docs d ON d.id = r.doc_id ORDER BY r.status = 'active' DESC, r.start_date DESC`).all()).results;
   const pays = (await env.DB.prepare(`SELECT t.id, t.rental_id, t.rental_seq, t.bdate, t.amount, t.currency, t.fx, t.amount_huf, t.src, t.uid, a.name AS account_name FROM fin_tx t LEFT JOIN fin_accounts a ON a.id = t.account_id WHERE t.rental_id IS NOT NULL ORDER BY t.bdate, t.id`).all()).results;
-  return rs.map((r) => ({ ...r, end_date: addDays(addMonthsKeepDay(r.start_date, r.months || 1), -1), schedule: rentalSchedule(r).map((s) => {
-    const p = pays.filter((x) => x.rental_id === r.id && x.rental_seq === s.seq);
-    const paidAmt = Math.round(p.reduce((a, x) => a + (x.currency === r.currency ? Number(x.amount) : 0), 0) * 100) / 100;
-    return { ...s, payments: p, paid_amount: paidAmt, paid_huf: p.reduce((a, x) => a + (Number(x.amount_huf) || 0), 0), status: paidAmt >= s.expected - 0.005 && p.length ? 'paid' : p.length ? 'partial' : 'open' };
-  }) }));
+  return rs.map((r) => {
+    const w = waivedSet(r), maxSeq = pays.filter((x) => x.rental_id === r.id).reduce((a, x) => Math.max(a, Number(x.rental_seq) || 0), 0);
+    let sch = rentalSchedule(r);
+    if (Number(r.open_end) && maxSeq > sch.length) { // határozatlan bérlés: a már kifizetett későbbi időszakok is látszódjanak
+      let hz = sch.length ? sch[sch.length - 1].month : r.start_date.slice(0, 7);
+      for (let k = 0; k < maxSeq - sch.length + 1 && k < 240; k++) { const [y, m] = hz.split('-').map(Number); hz = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`; }
+      sch = rentalSchedule(r, hz);
+    }
+    return { ...r, waived_seqs: [...w], end_date: Number(r.open_end) ? null : addDays(addMonthsKeepDay(r.start_date, r.months || 1), -1), schedule: sch.map((s) => {
+      const p = pays.filter((x) => x.rental_id === r.id && x.rental_seq === s.seq);
+      const paidAmt = Math.round(p.reduce((a, x) => a + (x.currency === r.currency ? Number(x.amount) : 0), 0) * 100) / 100;
+      const st = paidAmt >= s.expected - 0.005 && p.length ? 'paid' : w.has(s.seq) ? 'waived' : p.length ? 'partial' : 'open';
+      return { ...s, payments: p, paid_amount: paidAmt, paid_huf: p.reduce((a, x) => a + (Number(x.amount_huf) || 0), 0), status: st };
+    }) };
+  });
 }
 /** Egy időszak (rész)fizetése: kp. esetén új tétel a Házipénztárban, átutalásnál a meglévő banki jóváírás párosítása.
  * A bevétel az időszak naptári hónapjába kerül (period_from = a hónap 1. napja). */
 export async function payRental(env, id, seq, o, who) {
   const r = await env.DB.prepare(`SELECT * FROM fin_rentals WHERE id = ?`).bind(id).first(); if (!r) throw new Error('Nincs ilyen bérlés.');
-  const s = rentalSchedule(r).find((x) => x.seq === Number(seq)); if (!s) throw new Error('Nincs ilyen időszak.');
+  let s = rentalSchedule(r).find((x) => x.seq === Number(seq));
+  if (!s && Number(r.open_end)) { const d = new Date(); d.setUTCMonth(d.getUTCMonth() + Number(seq) + 2); s = rentalSchedule(r, `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`).find((x) => x.seq === Number(seq)); }
+  if (!s) throw new Error('Nincs ilyen időszak.');
   const cat = await env.DB.prepare(`SELECT id FROM fin_cats WHERE code = 'REV_BERLES'`).first();
   const line = await env.DB.prepare(`SELECT id FROM fin_lines WHERE name LIKE 'Bérlés%' ORDER BY id LIMIT 1`).first();
   const split = line ? JSON.stringify([{ l: line.id, p: 100 }]) : null;
