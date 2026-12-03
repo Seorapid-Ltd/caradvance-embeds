@@ -55,7 +55,7 @@ const CSS = `<style id="cafoot-css">
 .cafoot-brand img{height:68px;width:auto;max-width:100%;display:block;margin:0 0 18px}
 .cafoot-brand p{margin:0 0 12px;font-size:14px;line-height:1.6;max-width:34ch;color:#aab1bf}
 .cafoot h4{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 14px;font-weight:800}
-.cafoot a,.cafoot button.cafoot-link{display:block;color:#cfd4de;text-decoration:none;font-size:14px;line-height:1.4;padding:5px 0;background:none;border:0;font-family:inherit;cursor:pointer;text-align:left}
+.cafoot a,.cafoot button.cafoot-link{display:block;width:fit-content;max-width:100%;color:#cfd4de;text-decoration:none;font-size:14px;line-height:1.4;padding:5px 0;background:none;border:0;font-family:inherit;cursor:pointer;text-align:left}
 .cafoot a:hover,.cafoot button.cafoot-link:hover{color:#fff}
 .cafoot .cafoot-ct a{padding:3px 0;color:#fff;font-weight:700}
 .cafoot-soc{display:grid;grid-template-columns:repeat(8,minmax(0,42px));gap:8px;margin-top:18px}
