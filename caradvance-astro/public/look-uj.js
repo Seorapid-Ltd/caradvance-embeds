@@ -64,6 +64,8 @@
         };
         f.addEventListener('submit', function (e) { e.preventDefault(); openS(f.q.value.trim()); f.q.value = ''; });
         f.q.addEventListener('focus', function () { var q = f.q.value; f.q.value = ''; f.q.blur(); openS(q); });
+        /* a gyors gombok olyan kérdést adjanak, amire eladó autók jönnek */
+        $$('.cav-chip', chips).forEach(function (c) { if (/családi/i.test(c.textContent)) c.textContent = '„Eladó családi SUV”'; });
         chips.addEventListener('click', function (e) {
           var c = e.target.closest('.cav-chip'); if (!c) return;
           e.preventDefault(); e.stopPropagation();
