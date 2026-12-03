@@ -21,14 +21,16 @@
 
     /* 1. logósáv a nyitórész után */
     var strip = el('<section class="lu lu-strip"><div class="w lu-rvl"><div class="grp"><span class="ey">Ahol hirdetünk</span><img src="' + I + 'mobile-de.webp" alt="mobile.de" class="md"><img src="' + I + 'hasznaltauto-hu-logo-sotet.svg" alt="Használtautó.hu" class="md"></div><span class="sep"></span><div class="grp"><span class="ey">Márkáink</span><img src="/bl-bmw-dark.webp" alt="BMW" class="sm"><img src="/bl-mercedes-dark.webp" alt="Mercedes-Benz" class="sm"><img src="/bl-audi-dark.webp" alt="Audi"><img src="/brand-porsche.png" alt="Porsche" class="sm"><img src="/bl-mini-dark.webp" alt="MINI"><img src="/bl-vw-dark.webp" alt="Volkswagen" class="sm"><img src="/bl-cupra-dark.webp" alt="CUPRA" class="sm"><img src="/bl-hyundai-dark.webp" alt="Hyundai"></div></div></section>');
-    hero.parentNode.insertBefore(strip, hero.nextSibling);
+    /* sorrend: nyitóvideó → autóink → autó Németországból → logósáv */
+    hero.parentNode.insertBefore(autoink, hero.nextSibling);
+    autoink.parentNode.insertBefore(strip, autoink.nextSibling);
 
     /* 2. széles kép — autórendelés Németországból (a #miert filmes blokkjából) */
     var fl = miert && $('.cav-fl-txt', miert), filmBtn = miert && $('.cav-btn[data-cav-film]', miert);
     if (fl) {
       var ul = $$('.cav-ul li', fl).map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('');
       var sx = el('<section class="lu lu-sx" id="lu-sx"><div class="stick"><div class="box"><div class="img" id="lu-sxImg"><img src="' + I + 'm4cs.webp" alt="Autó rendelés Németországból — kulcsrakészen" loading="lazy"><div class="cap" id="lu-sxCap"><h3>Megkeressük, behozzuk, honosítjuk — te csak a kulcsot veszed át.</h3>' + (filmBtn ? '<button type="button" class="btn dark" id="lu-film">▶ Megnézem a filmet · ' + esc(txt($('.cav-dur', filmBtn)) || '1:11') + '</button>' : '<a class="btn dark" href="/auto-rendeles/">Autót rendelek' + ARW + '</a>') + '</div></div><div class="txt" id="lu-sxTxt"><span class="ey">' + esc(txt($('.cav-eb', fl))) + '</span><h2>' + esc(txt($('.cav-h', fl))) + '</h2><ul>' + ul + '</ul></div></div></div></section>');
-      autoink.parentNode.insertBefore(sx, autoink);
+      autoink.parentNode.insertBefore(sx, autoink.nextSibling);
       var fb = $('#lu-film', sx); if (fb) fb.addEventListener('click', function () { filmBtn.click(); });
     }
 
