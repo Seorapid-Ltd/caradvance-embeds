@@ -42,9 +42,9 @@
       /* SEO: a régi kártyák belső linkjei (az élő oldalon is megvannak) — kis linksorként a gomb alatt */
       var MORE = [
         [['/berlesi-folyamat/', 'Autóbérlés folyamata'], ['/berles-elonyei/', 'Autóbérlés előnyei'], ['/beszerzesi-folyamat/', 'Új autó bérlésre']],
-        [['/egyedi-auto-rendeles/', 'Egyedi autórendelés'], ['/finanszirozas-lizing/', 'Finanszírozás és lízing'], ['/vasarlas-elonyei/', 'Vásárlás előnyei']],
-        [['/beszerzesi-folyamat/', 'Beszerzés és honosítás'], ['/elonyok/', 'Az import előnyei'], ['/egyedul-vagy-velunk/', 'Egyedül vagy velünk?']],
-        [['/bizomanyos/', 'Eladó bizományos autóink'], ['/ertekesitesi-folyamat/', 'Bizományos értékesítés folyamata'], ['/jotekonysag/', 'Jótékonyság']]
+        [['/egyedi-auto-rendeles/', 'Egyedi rendelés'], ['/finanszirozas-lizing/', 'Finanszírozás, lízing'], ['/vasarlas-elonyei/', 'Vásárlás előnyei']],
+        [['/beszerzesi-folyamat/', 'Honosítás menete'], ['/elonyok/', 'Import előnyei'], ['/egyedul-vagy-velunk/', 'Egyedül vagy velünk?']],
+        [['/bizomanyos/', 'Bizományos autóink'], ['/ertekesitesi-folyamat/', 'Bizományos eladás'], ['/jotekonysag/', 'Jótékonyság']]
       ];
       cards.slice(0, 4).forEach(function (c, k) {
         var a = $('a.btn', c), p = $('p', c), img = $('img', c);
