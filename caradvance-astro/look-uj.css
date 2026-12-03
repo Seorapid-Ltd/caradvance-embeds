@@ -129,7 +129,7 @@ html.look-uj:is(#lu,html):is(#lu2,html) body #ai-autokereso .cav-chip{background
 html.look-uj .lu-dark{background:#1C2124;color:#fff;padding:150px 20px 140px;text-align:center}
 html.look-uj.ca-dark .lu-dark{background:#0F1112}
 html.look-uj .lu-dark .ey{color:#9AA4A8}
-html.look-uj .lu-dark h2{font-size:clamp(44px,5.4vw,84px);margin-top:18px;color:#fff}
+html.look-uj .lu-dark .lu-big{font-size:clamp(44px,5.4vw,84px);margin-top:18px;color:#fff;font-weight:500;letter-spacing:-.025em;line-height:1.1}
 html.look-uj .lu-dark .pair{max-width:1300px;margin:100px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;text-align:center}
 html.look-uj .lu-dark .pair a{color:#fff;text-decoration:none;display:block;will-change:transform}
 html.look-uj .lu-dark .pair .p2{margin-top:160px}
@@ -169,8 +169,8 @@ html.look-uj.ca-dark .lu-about .lu-charity img{filter:grayscale(1) invert(1);opa
 html.look-uj.ca-dark .lu-about .lu-charity img:hover{filter:invert(1) hue-rotate(180deg);opacity:1}
 html.look-uj .lu-about .vals{max-width:1100px;margin:110px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1px solid var(--lu-line)}
 html.look-uj .lu-about .vals div,html.look-uj .lu-about .steps div{padding-top:26px}
-html.look-uj .lu-about .vals h4,html.look-uj .lu-about .steps h4{font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
-html.look-uj .lu-about .steps h4{margin-top:8px}
+html.look-uj .lu-about .vals h3,html.look-uj .lu-about .steps h3{font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+html.look-uj .lu-about .steps h3{margin-top:8px}
 html.look-uj .lu-about .vals p,html.look-uj .lu-about .steps p{color:var(--lu-mut);font-size:15px}
 html.look-uj .lu-about .steps{max-width:1100px;margin:40px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
 html.look-uj .lu-about .steps small{color:var(--lu-mut);font-weight:600;font-size:12.5px;letter-spacing:.1em}
@@ -276,3 +276,9 @@ html.look-uj #lu-bar a{flex:1;height:48px;border-radius:14px;display:flex;align-
 html.look-uj #lu-bar .b1{background:var(--lu-bg);color:var(--lu-ink)}
 html.look-uj #lu-bar .b2{background:var(--lu-red);color:#fff}
 }
+
+/* SEO-címsorok: a kinézet ugyanaz marad */
+html.look-uj .lu h2.ey,html.look-uj .lu h3.ey{font-size:12.5px;font-weight:600;letter-spacing:.12em;line-height:1.4;text-transform:uppercase;color:var(--lu-mut);margin:0}
+html.look-uj .lu-dark h2.ey{color:#9AA4A8}
+html.look-uj .lu-wl .desc h3.ey{margin-bottom:0}
+html.look-uj .lu-h2s{font-weight:inherit}

@@ -43,10 +43,10 @@
         var a = $('a.btn', c), p = $('p', c), img = $('img', c);
         var alt = img ? img.getAttribute('alt') : '';
         words += '<span' + (k ? '' : ' class="on"') + '>' + W[k] + '</span>';
-        desc += '<div' + (k ? '' : ' class="on"') + '><img src="' + I + P[k] + '" alt="' + esc(alt) + '" class="' + C[k] + '" loading="lazy"><span class="ey">' + esc(txt($('.tag', c))) + '</span><p>' + (p ? p.innerHTML : '') + '</p>' + (a ? '<a class="btn dark" href="' + a.getAttribute('href') + '">' + esc(txt(a).replace(/\s*→\s*$/, '')) + ARW + '</a>' : '') + '</div>';
+        desc += '<div' + (k ? '' : ' class="on"') + '><img src="' + I + P[k] + '" alt="' + esc(alt) + '" class="' + C[k] + '" loading="lazy"><h3 class="ey">' + esc(txt($('h3', c)) || txt($('.tag', c))) + '</h3><p>' + (p ? p.innerHTML : '') + '</p>' + (a ? '<a class="btn dark" href="' + a.getAttribute('href') + '">' + esc(txt(a).replace(/\s*→\s*$/, '')) + ARW + '</a>' : '') + '</div>';
         pics += '<img src="' + I + P[k] + '" alt="' + esc(alt) + '" class="' + C[k] + (k ? '' : ' on') + '" loading="lazy">';
       });
-      var wl = el('<section class="lu lu-wl" id="lu-wl"><div class="stick"><div class="card"><span class="ey">' + esc(txt($('.eyebrow', svc))) + ' · ' + esc(txt($('.sec-title', svc))) + '</span><div class="words">' + words + '</div><div class="desc">' + desc + '</div></div><div class="pics">' + pics + '</div></div></section>');
+      var wl = el('<section class="lu lu-wl" id="lu-wl"><div class="stick"><div class="card"><h2 class="ey">' + esc(txt($('.eyebrow', svc))) + ' · ' + esc(txt($('.sec-title', svc))) + '</h2><div class="words">' + words + '</div><div class="desc">' + desc + '</div></div><div class="pics">' + pics + '</div></div></section>');
       (ai || svc).parentNode.insertBefore(wl, ai || svc);
       svc.classList.add('lu-old');
     }
@@ -80,10 +80,10 @@
     var rate = txt($('.rev-summary b', rev)) || '5,0';
     var allSale = $$('a.ca-all').map(txt).filter(function (t) { return /eladó/i.test(t); })[0] || '';
     var nSale = (allSale.match(/\((\d+)\)/) || [])[1];
-    var ds = el('<section class="lu lu-dark"><span class="ey lu-rvl">Miért a CarAdvance?</span><h2 class="lu-rvl">Számokban.</h2><div class="stats lu-rvl"><div><b>23 év</b><span>Megbízható partner — a Caradvance GmbH 2003 óta</span></div><div><b>5000+</b><span>Eladott prémium autó, elégedett ügyfelekkel</span></div><div><b>Prémium</b><span>Kedvezőbb áraink a prémium márkákhoz</span></div><div><b>' + esc(rate) + ' ★</b><span>Kiváló Google-értékelés</span></div></div><div class="end lu-rvl"></div></section>');
+    var ds = el('<section class="lu lu-dark"><h2 class="ey lu-rvl">Miért a CarAdvance?</h2><p class="lu-big lu-rvl">Számokban.</p><div class="stats lu-rvl"><div><b>23 év</b><span>Megbízható partner — a Caradvance GmbH 2003 óta</span></div><div><b>5000+</b><span>Eladott prémium autó, elégedett ügyfelekkel</span></div><div><b>Prémium</b><span>Kedvezőbb áraink a prémium márkákhoz</span></div><div><b>' + esc(rate) + ' ★</b><span>Kiváló Google-értékelés</span></div></div><div class="end lu-rvl"></div></section>');
     var end = $('.end', ds);
     if (cta) {
-      end.innerHTML = '<span class="ey">' + esc(txt($('h2', cta))) + '</span><p>' + esc(txt($('p', cta))) + '</p>';
+      end.innerHTML = '<h2 class="ey">' + esc(txt($('h2', cta))) + '</h2><p>' + esc(txt($('p', cta))) + '</p>';
       var bt = $('.ca-cta-btns', cta); if (bt) end.appendChild(bt);
       var alt2 = $('.ca-cta-alt', cta); if (alt2) end.appendChild(alt2);
       cta.classList.add('lu-old');
@@ -93,8 +93,8 @@
     /* 6. Rólunk — idézet, két kép, támogatottak, értékek, lépések (a #rolunk és a #miert tartalmából) */
     if (rol) {
       var lead = $('.ca-lead', rol), q = $('.ca-q', rol);
-      var vals = $$('.ca-vrow p', rol).map(function (p) { var b = $('b', p), s = $('span', p); return '<div><h4>' + esc(txt(b)) + '</h4><p>' + esc(txt(s)) + '</p></div>'; }).join('');
-      var steps = miert ? $$('.values-grid .value', miert).map(function (v, k) { return '<div><small>0' + (k + 1) + (k ? '' : ' · Így dolgozunk') + '</small><h4>' + esc(txt($('h3', v))) + '</h4><p>' + esc(txt($('p', v))) + '</p></div>'; }).join('') : '';
+      var vals = $$('.ca-vrow p', rol).map(function (p) { var b = $('b', p), s = $('span', p); return '<div><h3>' + esc(txt(b)) + '</h3><p>' + esc(txt(s)) + '</p></div>'; }).join('');
+      var steps = miert ? $$('.values-grid .value', miert).map(function (v, k) { return '<div><small>0' + (k + 1) + (k ? '' : ' · <b class="lu-h2s">Így dolgozunk</b>') + '</small><h3>' + esc(txt($('h3', v))) + '</h3><p>' + esc(txt($('p', v))) + '</p></div>'; }).join('') : '';
       var orgs = $$('.org-list img', rol).map(function (i) { return '<img src="' + I + 'org' + i.getAttribute('src').replace(/\.(png|jpe?g)$/,'.webp') + '" alt="' + esc(i.getAttribute('alt')) + '" loading="lazy">'; }).join('');
       var ch = $('#jotekonysag', rol), chP = ch && $('p', ch);
       var about = el('<section class="lu lu-about" id="lu-rolunk"><div class="st lu-rvl"><span class="ey">Rólunk · Kik vagyunk?</span><h2>' + (q ? esc(txt(q)) : '') + ' <em>2003 óta a német autópiac megbízható szereplője.</em></h2><p>' + (lead ? lead.innerHTML : '') + '</p></div><div class="trio"><div class="lu-rvl"><div class="media"><img src="' + I + 'm2lime2.webp" alt="Személyes tanácsadás autóvásárlásnál" loading="lazy"></div><h4>Az első kérdéstől az átadásig veled vagyunk — <strong>nincs apró betű</strong>, nincs rejtett költség.</h4><a class="btn dark" href="/miert-mi/">Tudj meg többet rólunk' + ARW + '</a></div><div class="lu-rvl"><div class="media"><img src="' + I + 'm3green.webp" alt="Jótékonyság — közös ügy" loading="lazy"></div><h4>Minden eladott autóval jót teszünk — a jutalék <strong>30%-át</strong> magyar nonprofit szervezeteknek ajánljuk fel.</h4><a class="btn dark" href="/jotekonysag/">Tegyünk jót együtt' + ARW + '</a></div></div><div class="lu-charity lu-rvl"><span class="ey">Akiket támogatunk</span><div class="row">' + orgs + '</div></div><div class="vals lu-rvl">' + vals + '</div><div class="steps lu-rvl">' + steps + '</div></section>');
@@ -109,7 +109,7 @@
       var ga = $('.rev-foot a', rev), gnote = $('.rev-foot', rev);
       var G = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>';
       var noteT = gnote ? txt(gnote.firstChild && gnote.firstChild.nodeType === 3 ? gnote.firstChild : null) : '';
-      var rv = el('<section class="lu lu-rv" id="lu-velemenyek"><span class="ey lu-rvl">' + esc(txt($('.sec-title', rev))) + '</span><div class="sc lu-rvl">' + esc(rate) + ' ★</div><p class="lu-rvl"><span class="gline">' + G + 'Google-értékelés · valódi vélemények</span></p><div class="q">' + qs + '</div>' + (noteT ? '<p class="lu-rvl note2">' + esc(noteT) + '</p>' : '') + (ga ? '<p class="lu-rvl" style="margin-top:16px"><a class="lnk" href="' + ga.getAttribute('href') + '" target="_blank" rel="noopener">' + esc(txt(ga)) + '</a></p>' : '') + '</section>');
+      var rv = el('<section class="lu lu-rv" id="lu-velemenyek"><h2 class="ey lu-rvl">' + esc(txt($('.sec-title', rev))) + '</h2><div class="sc lu-rvl">' + esc(rate) + ' ★</div><p class="lu-rvl"><span class="gline">' + G + 'Google-értékelés · valódi vélemények</span></p><div class="q">' + qs + '</div>' + (noteT ? '<p class="lu-rvl note2">' + esc(noteT) + '</p>' : '') + (ga ? '<p class="lu-rvl" style="margin-top:16px"><a class="lnk" href="' + ga.getAttribute('href') + '" target="_blank" rel="noopener">' + esc(txt(ga)) + '</a></p>' : '') + '</section>');
       rev.parentNode.insertBefore(rv, rev);
       rev.classList.add('lu-old');
     }
