@@ -57,11 +57,18 @@
       if (chips) {
         var f = el('<form class="lu-field" role="search"><input type="text" name="q" placeholder="Milyen autót keresel?" aria-label="Milyen autót keresel?" autocomplete="off"><button type="submit" class="btn red">Keresés</button></form>');
         chips.parentNode.insertBefore(f, chips);
-        f.addEventListener('submit', function (e) {
-          e.preventDefault(); var q = f.q.value.trim(); if (!q) { f.q.focus(); return; }
-          var s = document.createElement('span'); s.className = 'cav-chip'; s.setAttribute('data-q', q); s.style.display = 'none';
-          chips.appendChild(s); s.click(); setTimeout(function () { s.remove(); }, 0); f.q.value = '';
-        });
+        /* ugyanaz a kereső nyílik meg, mint a menü nagyítójával — a beírt szöveggel, élő találatokkal */
+        var openS = function (q) {
+          if (window.caSearchOpen) window.caSearchOpen(q);
+          else { var b = document.querySelector('[data-ca-search]'); if (b) b.click(); }
+        };
+        f.addEventListener('submit', function (e) { e.preventDefault(); openS(f.q.value.trim()); f.q.value = ''; });
+        f.q.addEventListener('focus', function () { var q = f.q.value; f.q.value = ''; f.q.blur(); openS(q); });
+        chips.addEventListener('click', function (e) {
+          var c = e.target.closest('.cav-chip'); if (!c) return;
+          e.preventDefault(); e.stopPropagation();
+          openS(c.textContent.replace(/[„”"“]/g, '').trim());
+        }, true);
       }
     }
 

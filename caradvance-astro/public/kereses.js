@@ -574,6 +574,8 @@
         if (!/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !(t && t.isContentEditable)) { e.preventDefault(); open(); }
       }
     });
+    // más elemek (pl. a főoldali AI-mező) is megnyithatják a keresőt egy kérdéssel
+    window.caSearchOpen = function (q) { open(q || ''); };
     // ?kereses=… paraméterrel nyitva érkezik (megosztható keresés)
     try { var qp = new URLSearchParams(location.search).get('kereses'); if (qp) open(qp); } catch (e) { /* régi böngésző */ }
   }
