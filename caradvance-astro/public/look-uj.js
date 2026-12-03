@@ -43,7 +43,7 @@
         var a = $('a.btn', c), p = $('p', c), img = $('img', c);
         var alt = img ? img.getAttribute('alt') : '';
         words += '<span' + (k ? '' : ' class="on"') + '>' + W[k] + '</span>';
-        desc += '<div' + (k ? '' : ' class="on"') + '><img src="' + I + P[k] + '" alt="' + esc(alt) + '" class="' + C[k] + '" loading="lazy"><h3 class="ey">' + esc(txt($('h3', c)) || txt($('.tag', c))) + '</h3><p>' + (p ? p.innerHTML : '') + '</p>' + (a ? '<a class="btn dark" href="' + a.getAttribute('href') + '">' + esc(txt(a).replace(/\s*→\s*$/, '')) + ARW + '</a>' : '') + '</div>';
+        desc += '<div' + (k ? '' : ' class="on"') + '><img src="' + I + P[k] + '" alt="' + esc(alt) + '" class="' + C[k] + '" loading="lazy"><h3 class="ey">' + esc(txt($('h3', c)) || txt($('.tag', c))) + '</h3><p>' + (p ? p.innerHTML : '') + '</p>' + ($('ul', c) ? '<ul class="lu-pts">' + $$('ul li', c).map(function (li) { return '<li>' + esc(txt(li)) + '</li>'; }).join('') + '</ul>' : '') + (a ? '<a class="btn dark" href="' + a.getAttribute('href') + '">' + esc(txt(a).replace(/\s*→\s*$/, '')) + ARW + '</a>' : '') + '</div>';
         pics += '<img src="' + I + P[k] + '" alt="' + esc(alt) + '" class="' + C[k] + (k ? '' : ' on') + '" loading="lazy">';
       });
       var wl = el('<section class="lu lu-wl" id="lu-wl"><div class="stick"><div class="card"><h2 class="ey">' + esc(txt($('.eyebrow', svc))) + ' · ' + esc(txt($('.sec-title', svc))) + '</h2><div class="words">' + words + '</div><div class="desc">' + desc + '</div></div><div class="pics">' + pics + '</div></div></section>');
