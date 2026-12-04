@@ -11,6 +11,25 @@
     return '<div class="cc-head"><div><div class="cc-eyebrow">' + eyebrow + '</div><h2 class="cc-h2">' + title + '</h2></div>' + (right || '') + '</div>';
   }
 
+  function cars(tries) {
+    /* 5. kiemelt autók — a valódi eladó autókból (az első három fotós) */
+    var items = [].slice.call(d.querySelectorAll('#cw-elado .cw-item a.card')).filter(function (a) { return a.querySelector('.media img'); }).slice(0, 3);
+    if (!items.length) { if ((tries = (tries || 0) + 1) < 40) setTimeout(function () { cars(tries); }, 250); return; }
+    {
+      var list = items.map(function (a) {
+        var img = a.querySelector('.media img');
+        var price = txt(a, '.price') || 'Ár kérésre';
+        var meta = [txt(a, '.cond'), txt(a, '.year'), txt(a, '.specs')].filter(Boolean).join(' · ');
+        return '<a class="cc-car" href="' + esc(a.getAttribute('href')) + '"><div class="cc-car-img"><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.getAttribute('alt')) + '" loading="lazy" referrerpolicy="no-referrer"><span class="cc-badge">Azonnal elérhető</span></div>' +
+          '<div class="cc-car-data"><h3>' + esc(txt(a, '.title')) + '</h3><div class="cc-car-meta">' + esc(meta) + '</div><div class="cc-car-price"><b>' + esc(price) + '</b><span class="cc-link">Részletek →</span></div></div></a>';
+      }).join('');
+      var home = d.getElementById('cc-home'); if (!home || d.getElementById('cc-cars')) return;
+      var sec = el('section', 'cc-sec', head('Friss kínálat', 'Kiemelt autóink', '<a class="cc-link" href="/autoink/">Összes autó megtekintése →</a>') + '<div class="cc-car-grid">' + list + '</div>'); sec.id = 'cc-cars'; home.appendChild(sec);
+      var ak = d.getElementById('autoink'); if (ak) ak.classList.add('cc-hide');
+    }
+
+  }
+
   function build() {
     var hero = d.querySelector('section.hero');
     if (!hero || d.getElementById('cc-home')) return;
@@ -63,20 +82,6 @@
       miert.classList.add('cc-hide');
     }
 
-    /* 5. kiemelt autók — a valódi eladó autókból (az első három fotós) */
-    var items = [].slice.call(d.querySelectorAll('#cw-elado .cw-item a.card')).filter(function (a) { return a.querySelector('.media img'); }).slice(0, 3);
-    if (items.length) {
-      var cars = items.map(function (a) {
-        var img = a.querySelector('.media img');
-        var price = txt(a, '.price') || 'Ár kérésre';
-        var meta = [txt(a, '.cond'), txt(a, '.year'), txt(a, '.specs')].filter(Boolean).join(' · ');
-        return '<a class="cc-car" href="' + esc(a.getAttribute('href')) + '"><div class="cc-car-img"><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.getAttribute('alt')) + '" loading="lazy" referrerpolicy="no-referrer"><span class="cc-badge">Azonnal elérhető</span></div>' +
-          '<div class="cc-car-data"><h3>' + esc(txt(a, '.title')) + '</h3><div class="cc-car-meta">' + esc(meta) + '</div><div class="cc-car-price"><b>' + esc(price) + '</b><span class="cc-link">Részletek →</span></div></div></a>';
-      }).join('');
-      home.appendChild(el('section', 'cc-sec', head('Friss kínálat', 'Kiemelt autóink', '<a class="cc-link" href="/autoink/">Összes autó megtekintése →</a>') + '<div class="cc-car-grid">' + cars + '</div>'));
-      var ak = d.getElementById('autoink'); if (ak) ak.classList.add('cc-hide');
-    }
-
     hero.insertAdjacentElement('afterend', home);
     var st = d.querySelector('body > .stats'); if (st) st.classList.add('cc-hide');
 
@@ -84,6 +89,7 @@
     var foot = d.querySelector('footer.cafoot');
     var cta = el('section', 'cc-sec cc-slim', '<div class="cc-faq-row"><b>Kérdésed van vagy személyre szabott ajánlatot kérnél?</b><a class="cc-link" href="/kapcsolat/">Beszéljünk →</a></div>');
     if (foot) foot.parentNode.insertBefore(cta, foot);
+    cars(0);
   }
 
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', build); else build();
