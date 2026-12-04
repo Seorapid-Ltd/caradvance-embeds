@@ -89,6 +89,14 @@ starting on a frame close to the card photo — and add the car's id to `CAR_PRE
 ffmpeg -i source.mp4 -vf "scale=854:480" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -an -movflags +faststart <car>-preview.mp4
 ```
 
+### Replacing a photo or video
+
+Images and videos are cached by browsers for 30 days (`public/_headers`), so a replaced file needs
+a **new file name** (`296-intro-2.mp4`, not the old name again) — otherwise returning visitors keep
+seeing the old one. For a start and end without a jump, use one still for the card photo and the
+car page hero: the exact frame the hover preview starts on and the film ends on (the 296 GTS film
+ends on the frame its preview starts from).
+
 ## Not done yet
 
 - `/vip/hogyan-mukodik/` and `/vip/gyakori-kerdesek/` are still in the earlier look.
