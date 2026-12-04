@@ -25,6 +25,10 @@
 §.vp-carpage .vc-hero-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 70%; opacity:0; transition:opacity .8s}
 §.vp-carpage .vc-hero-video[hidden]{display:none}
 §.vp-carpage .vc-hero.vc-vid .vc-hero-video{opacity:1}
+/* Ha a film magától indul (asztali gép), a fejléc sötéten kezd: az állókép nem látszik a film előtt, és a film áttűnés nélkül jelenik meg.
+   A vc-auto osztályt a fejléc elején lévő apró szkript teszi rá; a lejátszó veszi le, amikor a film véget ér, megáll, vagy nem tud elindulni. */
+§.vp-carpage .vc-hero.vc-auto .vc-hero-media img{opacity:0}
+§.vp-carpage .vc-hero.vc-auto .vc-hero-video{transition:none}
 §.vp-carpage .vc-play svg + svg{display:none}
 §.vp-carpage .vc-play[aria-pressed="true"] svg:first-child{display:none}
 §.vp-carpage .vc-play[aria-pressed="true"] svg + svg{display:block}

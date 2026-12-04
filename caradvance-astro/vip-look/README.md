@@ -97,12 +97,24 @@ seeing the old one. For a start and end without a jump, use one still for the ca
 car page hero: the exact frame the hover preview starts on and the film ends on (the 296 GTS film
 ends on the frame its preview starts from).
 
+### How the film starts on a car page
+
+On desktop the film starts by itself, muted. The hero then begins dark and the film plays straight
+away — the still image is not shown first (the films open in the dark, so a lit still in front of
+them would jump). When the film ends, is stopped, or cannot start within 6 seconds, the still
+appears; the film should end on that same frame. On phones, and with "reduce motion" or data saver
+on, the still is shown and the film starts from the Videó button. Code: `VIP_HERO_AUTO` and
+`VIP_HERO_JS` in `hu-pages.mjs`, class `vc-auto` in `vip-car.src.css`.
+
+For the web, compress a film to about 2–2.5 Mbit/s (`-crf 24`, 1280×720, no audio, `-movflags +faststart`).
+
 ### A film in original quality that is over 25 MB
 
 The hosting takes at most 25 MiB per file. A larger film can still go up untouched: cut it into
 parts **without re-encoding**, at a hard cut of the film and on a keyframe, and list the parts as an
-array in `CAR_VIDEO` — the car page plays them back to back with no gap. The 296 GTS film (27.6 MB)
-is cut at its only hard cut, at 30 s:
+array in `CAR_VIDEO` — the car page plays them back to back with no gap. This was tried with the
+296 GTS film (27.6 MB, cut at its only hard cut, at 30 s). It showed no visible gain over the 10 MB
+compressed version, so no car uses it at the moment; the player still supports it:
 
 ```
 ffmpeg -i film.mp4 -frames:v 720 -c copy -movflags +faststart 296-film-1.mp4
