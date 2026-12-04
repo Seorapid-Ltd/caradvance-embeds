@@ -54,6 +54,23 @@ try {
         if (h !== h0) { fs.writeFileSync(p, h); n++; }
       }
     })(dist);
-    console.log('[hu-navhub] ' + n + ' magyar oldal; alapoldal: ' + (Object.values(HUB).join(', ') || '—'));
+    /* Ár nélküli (_np) változat a külföldi látogatóknak (a functions/_middleware.js ezt szolgálja ki nekik):
+       a seo-noprice.mjs a build elején fut, az alapoldalak később készülnek — ezért itt, ugyanúgy „Ár kérésre” felirattal. */
+    let np = 0;
+    if (fs.existsSync(path.join(dist, '_np'))) {
+      for (const href of Object.values(HUB)) {
+        const src = path.join(dist, href, 'index.html');
+        if (!fs.existsSync(src)) continue;
+        let t = fs.readFileSync(src, 'utf8');
+        if (t.indexOf('class="hb-pr"') < 0) continue;
+        t = t.replace(/<span class="hb-pr">[\s\S]*?<\/span>(?=<\/span><span class="hb-ck">)/g, '<span class="hb-pr"><b>Ár kérésre</b></span>')
+             .replace(/<span class="hb-ck">[^<]*<\/span>/g, '')
+             .replace(/ Az árak nettó havidíjak\./g, '');
+        if (/\d\s?€|Ft\/hó/.test(t.slice(t.indexOf('id="ca-hub"'), t.indexOf('</main>')))) { console.log('[hu-navhub] FIGYELEM: ár maradt a ' + href + ' ár nélküli változatában — kihagyva'); continue; }
+        fs.mkdirSync(path.join(dist, '_np', href), { recursive: true });
+        fs.writeFileSync(path.join(dist, '_np', href, 'index.html'), t); np++;
+      }
+    }
+    console.log('[hu-navhub] ' + n + ' magyar oldal; alapoldal: ' + (Object.values(HUB).join(', ') || '—') + (np ? '; ár nélküli változat: ' + np : ''));
   }
 } catch (e) { console.log('[hu-navhub] hiba:', e.message); }
