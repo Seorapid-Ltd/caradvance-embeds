@@ -167,7 +167,7 @@ const FLEET = [ // [név, kategória, napidíj, hétvége, hét, adatok, mappa, 
   ['Ferrari F8 Spider', 'Cabrio', 1660, 4980, 11841, ['Automata', '720 LE', '2 ülés'], '5537', ['IMG_9021.jpg', 'IMG_9023.jpg', 'IMG_9022.jpg', 'IMG_9024.jpg']],
   ['Ferrari F8 Spider', 'Cabrio', 1660, 4980, 9960, ['Automata', 'Benzin'], '5531', ['IMG_7951.jpg', 'IMG_7955.jpg', 'IMG_7959.jpg', 'IMG_7952.jpg', 'IMG_7953.jpg']],
   ['Ferrari Amalfi', 'Sportautó', 1541, 7081, 15411, ['Automata', 'Benzin'], '5599', ['IMG_8940.jpg', 'IMG_8934.jpg', 'IMG_8941.jpg', 'IMG_8936.jpg']],
-  ['Ferrari Roma Spider', 'Cabrio', 1541, 4701, 9461, ['Automata', 'Benzin'], '5628', ['IMG_4179.jpg', 'IMG_4180.jpg', 'IMG_4184.jpg', 'IMG_4190.jpg', 'IMG_4195.jpg', 'IMG_4189.jpg']],
+  ['Ferrari Roma Spider', 'Cabrio', 1541, 4701, 9461, ['Automata', 'Benzin'], '5628', ['/vip/roma/roma-01.jpg', '/vip/roma/roma-02.jpg', '/vip/roma/roma-03.jpg', '/vip/roma/roma-04.jpg', '/vip/roma/roma-05.jpg', '/vip/roma/roma-06.jpg']],
   ['Porsche 911 Targa 4S', 'Sportautó', 1184, 3511, 6486, ['Automata', '480 LE', 'Összkerék'], '5680', ['/vip/targa/targa-01.jpg', '/vip/targa/targa-02.jpg', '/vip/targa/targa-03.jpg', '/vip/targa/targa-04.jpg', '/vip/targa/targa-05.jpg', '/vip/targa/targa-06.jpg']],
   ['Porsche 911 Carrera GTS Cabriolet', 'Cabrio', 1184, 3209, 6486, ['Automata', '541 LE', '2 ülés'], '5532', ['1730194-2026.04.16.09.54.32-WP0ZZZ990TS239222_0.jpg']],
   ['Bentley Continental GTC', 'Cabrio', 1131, 4701, 7081, ['Automata', '4 ülés'], '5541', ['Bentley_Continental_GTC_schwarz_front.jpg']],
@@ -181,7 +181,7 @@ const AVAIL = { '5532': '2026. dec. 1-től', '4946': '2026. dec. 1-től', '1110'
 const NOPHOTO = { '5532': 1 }; // a caradvance.de-n is hiányzik a fotója // a caradvance.de-n is hiányzik a fotója
 // Borítókép autónként: flottakártya, a foglalás autóválasztója és az autóoldal telefonos fejléce ezt mutatja,
 // ha az első fotó ezekhez túl szűk kivágású (a teljes autó nem fér bele). Ha nincs megadva, az első fotó megy.
-const CAR_COVER = { '5538': '/vip/812/812-cover.jpg', '5680': '/vip/targa/targa-cover.jpg', '4946': '/vip/amggtr/amggtr-cover.jpg', '5706': '/vip/296/296-cover-2.jpg' };
+const CAR_COVER = { '5538': '/vip/812/812-cover.jpg', '5680': '/vip/targa/targa-cover.jpg', '4946': '/vip/amggtr/amggtr-cover.jpg', '5706': '/vip/296/296-cover-2.jpg', '5628': '/vip/roma/roma-02.jpg' };
 const COVER = (id, imgs, w) => CAR_COVER[id] || IMG(id, imgs[0], w);
 // Rövid, néma videóelőnézet a flottakártyán (2. változat: rámutatásra / érintésre indul a fotó helyén). Ahol nincs, a kártya csak megnő.
 const CAR_PREVIEW = { '5569': '/vip/sf90/sf90-preview.mp4', '5538': '/vip/812/812-preview.mp4', '5680': '/vip/targa/targa-preview.mp4', '4946': '/vip/amggtr/amggtr-preview.mp4', '5706': '/vip/296/296-preview-2.mp4' };
