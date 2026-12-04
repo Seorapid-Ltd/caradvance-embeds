@@ -1,0 +1,79 @@
+/* Design-koncepció (caradvance-design-concept.html) — CSAK a magyar főoldalon, sötét módban.
+   A tartalom változatlan; a betű (DM Sans), a színek, kártyák, gombok, szekciócímek és térközök egységesek.
+   Minden szabály a html.ca-concept.ca-dark alá van zárva; a P előtag két azonosítónyi erősséget ad. */
+html.ca-concept.ca-dark{--cc-ink:#0b0c0e;--cc-bg:#0e1011;--cc-panel:#15171a;--cc-panel2:#1c1e21;--cc-line:#34383c;--cc-ivory:#f5f6f7;--cc-muted:#a6abb1;--cc-red:#e21e2b;--cc-red2:#f0333d}
+
+/* betű és alapszín */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body{font-family:"DM Sans",Arial,sans-serif!important;background:var(--cc-bg)!important;color:var(--cc-ivory)!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(h1,h2,h3,h4,p,a,button,span,div,li,summary,b,strong,small,label,select,input){font-family:"DM Sans",Arial,sans-serif!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(h1,h2,h3){font-weight:650!important;letter-spacing:-.035em!important;text-transform:none!important;font-size-adjust:none!important;text-wrap:balance}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body #ca-orbs{display:none!important}
+
+/* fejléc: sötét, áttetsző sáv, alsó vonallal */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .ca-nav{background:rgba(10,11,13,.94)!important;border:1px solid #292d2f!important;box-shadow:0 12px 40px rgba(0,0,0,.4)!important}
+
+/* hero: balra igazított tartalom, bal oldali sötét átmenet a videón */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero .overlay{background:linear-gradient(90deg,rgba(7,8,10,.92) 0%,rgba(9,10,12,.72) 39%,rgba(9,10,12,.15) 100%),linear-gradient(0deg,rgba(9,10,12,.58),transparent 55%)!important;opacity:1!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero{justify-content:flex-start!important;align-items:center!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero .inner{text-align:left!important;margin:0!important;padding:0 clamp(24px,7vw,94px)!important;max-width:860px!important;width:100%!important;align-items:flex-start!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero .inner > :is(img,picture,svg,.logo,[class*=logo]){margin-left:0!important;margin-right:auto!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero h1{font-weight:700!important;font-size:clamp(38px,5.4vw,69px)!important;line-height:1.02!important;letter-spacing:-.035em!important;text-shadow:none!important;white-space:normal!important;margin:0 0 15px!important;max-width:780px!important;text-align:left!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero .sub{color:#c4c5c1!important;font-size:16px!important;line-height:1.7!important;max-width:560px!important;margin:0!important;text-align:left!important;text-shadow:none!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero .cta-row{justify-content:flex-start!important;gap:10px!important;margin-top:26px!important}
+
+/* gombok: lekerekített „pill”, piros fő gomb, szellem másodlagos */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(.btn,.chip.cta){border-radius:999px!important;font-weight:600!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;padding:0 22px!important;min-height:48px!important;height:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;transition:background .2s,transform .2s!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(.btn-primary,.chip.cta,.autok-more a){background:var(--cc-red)!important;color:#fff!important;border:1px solid var(--cc-red)!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(.btn-primary,.chip.cta,.autok-more a):hover{background:var(--cc-red2)!important;transform:translateY(-1px)}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .btn-white{background:rgba(10,11,13,.28)!important;color:#fff!important;border:1px solid #767b80!important}
+
+/* szekciók: egységes térköz, balra igazított cím, felette kis nagybetűs felirat */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.block{padding-top:66px!important;padding-bottom:66px!important;background:transparent!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(#miert,#ertekek,#gyik){background:#131516!important;border-top:1px solid #272a2b!important;border-bottom:1px solid #272a2b!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(.sec-title,#autoink h2){text-align:left!important;font-size:clamp(27px,3.4vw,40px)!important;line-height:1.14!important;margin-left:0!important;margin-right:0!important;max-width:none!important;color:var(--cc-ivory)!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .sec-title::after{display:none!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(.feyebrow,.tag,.ca-sh-eb,.eyebrow){color:#b2b7bd!important;font-size:11px!important;font-weight:600!important;letter-spacing:.18em!important;text-transform:uppercase!important;background:none!important;border:0!important;padding:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .seo-copy{max-width:820px!important;color:#b3b6b3!important;line-height:1.8!important;text-align:left!important;margin-left:0!important}
+
+/* kártyák: lapos, hajszálvonal kerettel, 16 px sarok, árnyék és üveg nélkül */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body :is(.card,.stat,.faq-item,.rev-summary){background:var(--cc-panel)!important;background-image:none!important;border:1px solid #373b3c!important;border-radius:16px!important;box-shadow:none!important;backdrop-filter:none!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .card.charity{background:linear-gradient(145deg,#1c1e21,#141617)!important;border-color:#373b3c!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .card:hover{border-color:#686b68!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .card :is(h3){color:var(--cc-ivory)!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .card :is(p,li){color:#a8abaa!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .ic-num{background:none!important;border:0!important;box-shadow:none!important;color:var(--cc-red2)!important;font-weight:400!important;font-size:30px!important;width:auto!important;height:auto!important;justify-content:flex-start!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .card.value{border-width:1px 0 0!important;border-radius:0!important;background:transparent!important;padding-left:6px!important;padding-right:6px!important}
+
+/* statisztika: egy sáv négy egyforma cellával */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats{background:#111314!important;border-top:1px solid #3b3e3e!important;border-bottom:1px solid #3b3e3e!important;padding:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats-in{gap:0!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;max-width:1440px!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .stat{border:0!important;border-right:1px solid #343738!important;border-radius:0!important;background:transparent!important;text-align:left!important;align-items:flex-start!important;padding:24px 25px!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .stat:last-child{border-right:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .stat-top{text-align:left!important;width:100%!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .n{font-size:26px!important;font-weight:650!important;letter-spacing:-.035em!important;color:var(--cc-ivory)!important;justify-content:flex-start!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .n *{color:inherit!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .l{color:#9da19e!important;font-size:12.5px!important;text-align:left!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .stat-logos{justify-content:flex-start!important}
+
+/* GYIK: sorok vonallal elválasztva, piros jel */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .faq-list{margin-left:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .faq-item{background:transparent!important;border:0!important;border-bottom:1px solid #36393a!important;border-radius:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .faq-item summary{color:#d9dad6!important;font-weight:500!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .faq-item summary::after,html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .faq-item summary::marker{color:var(--cc-red2)!important}
+
+/* autó-sáv fül gombjai */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .autok-tab{background:#1b1d1e!important;border:1px solid #484c4d!important;color:#c2c3bf!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .autok-tab.on{background:#2a2d2e!important;border-color:#767b80!important;color:#fff!important}
+
+/* lábléc */
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body footer.cafoot{background:#111314!important;border-top:1px solid #303333!important}
+
+/* telefon */
+@media(max-width:720px){
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero .inner{padding:0 23px!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.hero h1{font-size:40px!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body section.block{padding-top:45px!important;padding-bottom:45px!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats-in{grid-template-columns:repeat(2,1fr)!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .stat{border-bottom:1px solid #303333!important;padding:16px 14px!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .stats .stat:nth-child(2n){border-right:0!important}
+}
