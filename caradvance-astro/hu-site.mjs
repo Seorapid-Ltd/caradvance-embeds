@@ -1,5 +1,5 @@
 // Build lépés: a magyar (lang="hu") ALOLDALAK a főoldal stílusában — a főoldal (index.html) és a belső oldalak kivételével.
-//  - téma a készülék szerint (világos / sötét / automatikus), mint a főoldalon; sötétben a dark-mode.js színez
+//  - téma: a látogató választása (fejléc / lábléc kapcsoló, theme-switch.mjs), ennek híján a készülék szerint (világos / sötét / automatikus); sötétben a dark-mode.js színez
 //  - a főoldal háttere (#F6F6F3 / #0D0F13) és halk színes fények az oldal mögött
 //  - a kártyák „liquid glass” üvegkártyák lesznek (világosban és sötétben is), a teljes szélességű sávok átlátszók
 //  - a hero sáv teljes szélességű, lekerekítés nélkül, és lágyan olvad az oldal hátterébe
@@ -16,7 +16,8 @@ const cutList = () => { for (const d of [path.join(DIST, 'berles-cut'), path.joi
 const BC = cutList();
 
 const DECIDE = '<script id="ca-site-theme">(function(){var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null,t=mq&&mq.matches?"dark":"light",q=null;'
-  + 'try{localStorage.removeItem("ca-tema");q=location.search.match(/[?&]tema=(sotet|feher)/);if(q)t=q[1]==="sotet"?"dark":"light"}catch(e){}'
+  // q = a látogató választása: ?tema=sotet|feher, vagy a kapcsolóval elmentett localStorage "ca-theme" (theme-switch.mjs); ennek híján a készülék dönt (VIP oldalon: sötét)
+  + 'try{localStorage.removeItem("ca-tema");q=location.search.match(/[?&]tema=(sotet|feher)/);if(q)q=q[1]==="sotet"?"dark":"light";else{q=localStorage.getItem("ca-theme");if(q!=="dark"&&q!=="light")q=null}}catch(e){q=null}if(q)t=q;else if(document.documentElement.hasAttribute("data-vip"))t="dark";'
   + 'var d=document.documentElement;d.classList.add("ca-site");if(t==="dark"){window.__CA_FORCE_DARK=1;d.classList.add("ca-dark")}else d.classList.add("ca-light");window.__caTheme=t;'
   + 'try{var y=sessionStorage.getItem("ca-theme-y");if(y){sessionStorage.removeItem("ca-theme-y");addEventListener("load",function(){setTimeout(function(){scrollTo(0,+y)},60)})}}catch(e){}'
   + 'if(mq&&!q){var f=function(e){if((e.matches?"dark":"light")!==t){try{sessionStorage.setItem("ca-theme-y",String(scrollY))}catch(x){}location.reload()}};mq.addEventListener?mq.addEventListener("change",f):mq.addListener&&mq.addListener(f)}})();</script>';
@@ -73,7 +74,8 @@ const CSS = '<style id="ca-site-css">'
   + '</style>';
 
 const JS = '<script id="ca-site-js">(function(){var BC=' + JSON.stringify(BC) + ';'
-  + 'var HERO=' + JSON.stringify(HERO) + ',EX=".ca-navwrap,.mm-panel,.mobilepanel,footer,.cafoot,.cac,.cacb,[role=dialog],dialog,table,form .ca-gl,input,select,textarea,video,img,svg,picture,canvas,iframe";'
+  + 'var HERO=' + JSON.stringify(HERO) + ',EX=".ca-navwrap,.mm-panel,.mobilepanel,footer,.cafoot,.cac,.cacb,[role=dialog],dialog,table,form .ca-gl,input,select,textarea,video,img,svg,picture,canvas,iframe,html.vp-o2 #ca-vipp,html.vp-rsv #ca-vipp";'
+  // (a VIP oldal 2. változata és az autóoldalak saját, sík kártyákat használnak világosban is: ott nincs üveghatás — vip-look/README.md)
   // az oldal eredeti (világos) színei alapján döntünk, még mielőtt a dark-mode.js átszínez
   + 'function rgb(s){var m=String(s).match(/rgba?\\(([\\d.]+),\\s*([\\d.]+),\\s*([\\d.]+)(?:,\\s*([\\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]==null?1:+m[4]]:null}'
   + 'function light(c){return c&&c[3]>.6&&c[0]>=228&&c[1]>=228&&c[2]>=228}'

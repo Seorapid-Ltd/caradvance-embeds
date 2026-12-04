@@ -20,7 +20,8 @@ try {
       h = h.replace(/<script id="ca-home-dark">[\s\S]*?<\/script>/, '');
       h = h.replace(/<script id="ca-home-light">[\s\S]*?<\/script>/, '');
       const decide = '<script id="ca-theme">(function(){var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null,t=mq&&mq.matches?"dark":"light";'
-        + 'var q=null;try{localStorage.removeItem("ca-tema");q=location.search.match(/[?&]tema=(sotet|feher)/);if(q)t=q[1]==="sotet"?"dark":"light"}catch(e){}'
+        // q = a látogató választása: ?tema=sotet|feher, vagy a kapcsolóval elmentett localStorage "ca-theme" (theme-switch.mjs); ennek híján a készülék dönt
+        + 'var q=null;try{localStorage.removeItem("ca-tema");q=location.search.match(/[?&]tema=(sotet|feher)/);if(q)q=q[1]==="sotet"?"dark":"light";else{q=localStorage.getItem("ca-theme");if(q!=="dark"&&q!=="light")q=null}}catch(e){q=null}if(q)t=q;else if(document.documentElement.hasAttribute("data-vip"))t="dark";'
         + 'var d=document.documentElement;if(t==="dark"){window.__CA_FORCE_DARK=1;d.classList.add("ca-dark");document.addEventListener("DOMContentLoaded",function(){try{document.querySelectorAll(\'.stats img[src*="brand-bmw"]\').forEach(function(i){i.dataset.dm="keep"})}catch(e){}var s=document.createElement("script");s.src="' + dmSrc + '";document.head.appendChild(s)})}else d.classList.add("ca-light");'
         + 'window.__caTheme=t;try{var y=sessionStorage.getItem("ca-theme-y");if(y){sessionStorage.removeItem("ca-theme-y");addEventListener("load",function(){setTimeout(function(){scrollTo(0,+y)},60)})}}catch(e){}'
         // ha a készülék közben vált (pl. automatikus mód este), az oldal átvált, és ugyanott marad

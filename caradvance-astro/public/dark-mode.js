@@ -1,6 +1,8 @@
 /* CarAdvance — automatikus sötét mód (a készülék beállítását követi). Minden piac (hu, sk, cz, pl, ch, eu) és nyelv; a belső admin oldalak kivételével. */
 (function () {
   var d = document.documentElement;
+  // a látogató világos témát választott (kapcsoló / ?tema=feher), vagy a magyar oldal döntő szkriptje világosra döntött: nincs teendő
+  if (window.__caTheme === 'light') return;
   var host = location.hostname.replace(/^www\./, '');
   // egyszer fusson (a főoldal maga is betöltheti, ha window.__CA_FORCE_DARK be van állítva)
   if (window.__caDM) return; window.__caDM = 1;
