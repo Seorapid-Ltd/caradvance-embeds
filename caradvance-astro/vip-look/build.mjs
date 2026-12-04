@@ -3,15 +3,22 @@
 //            node caradvance-astro/vip-look/build.mjs --check  (csak ellenőriz: 1-gyel lép ki, ha a beépített stílus eltér a forrástól)
 //
 // A forrásokban a "§" jel a szűkítő előtag rövidítése, és minden deklaráció automatikusan !important-et kap
-// (az oldal alap stílusait így írjuk felül). Részletek: README.md.
+// (az oldal alap stílusait így írjuk felül). A megjelenés sötét és világos módban is él: a szabályok közösek,
+// a színek változókból jönnek (:dark{…} és :light{…} blokk). Részletek: README.md.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GEN = join(HERE, '..', 'hu-pages.mjs');
-const ROOT = 'html[data-vip].ca-dark.vp-rsv';
-const PRE = ROOT + ' #ca-vipp';
+// Szűkítő előtagok egy megjelenéshez (cls = a <html> elemre kerülő osztály: vp-rsv vagy vp-o2).
+//  root  = mindkét témában él ([data-vip] kétszer: így ugyanolyan erős, mint a .ca-dark-os előtag)
+//  dark  = csak sötét módban, light = csak világos módban (a színváltozókhoz)
+const scope = cls => ({
+  root: 'html[data-vip][data-vip].' + cls,
+  dark: 'html[data-vip].ca-dark.' + cls,
+  light: 'html[data-vip]:not(.ca-dark).' + cls,
+});
 
 // deklarációk szétvágása pontosvesszőnél (idézőjelen és zárójelen belül nem)
 function split(body) {
@@ -28,14 +35,39 @@ function split(body) {
 }
 const imp = (body, force) => split(body).map(d => (!force || /!important$/.test(d)) ? d : d + '!important').join(';');
 
-export function build(src) {
+// a forrás :dark{…} blokkjának tartalma (a sötét mód színváltozói)
+export function darkVars(src) {
+  const m = src.match(/(?:^|[\s}\/]):dark\s*\{([^{}]*)\}/);
+  return m ? split(m[1]).join(';') : '';
+}
+
+/**
+ * Forrás -> kész CSS.
+ *  sc   = scope('vp-…')
+ *  dark = a "dark-vars" szó helyére kerülő deklarációk (alapból a forrás saját :dark blokkja)
+ * Különleges választók:
+ *  :vars{…}   témától független változók (lekerekítés, betű) — !important nélkül
+ *  :dark{…}   a sötét mód színváltozói      :light{…}  a világos mód színváltozói
+ *  :page{…}   az egész oldal (html + body)
+ * A "dark-vars" szó egy szabály törzsében a :dark blokk változóit teszi oda: az a rész világos módban is sötét marad
+ * (fotó fölötti feliratok, nyitókép, képnézegető).
+ */
+export function build(src, sc, dark) {
   const m = src.match(/^\s*\/\*[\s\S]*?\*\//);
   const head = m ? m[0].trim() : '';
   let body = m ? src.slice(m[0].length) : src;
+  const dv = dark || darkVars(src);
+  const PRE = sc.root + ' #ca-vipp';
   body = body.replace(/([^{}\/]+?)\{([^{}]*)\}/g, (_, sel, b) => {
     sel = sel.trim();
-    if (sel === ':vars') return '\n' + ROOT + '{' + imp(b, false) + '}\n';            // változók: !important nélkül
-    if (sel === ':page') return '\n' + ROOT + ',' + ROOT + ' body{' + imp(b, true) + '}\n'; // az egész oldal (html + body)
+    if (sel === ':vars') return '\n' + sc.root + '{' + imp(b, false) + '}\n';
+    if (sel === ':dark') return '\n' + sc.dark + '{' + imp(b, false) + '}\n';
+    if (sel === ':light') return '\n' + sc.light + '{' + imp(b, false) + '}\n';
+    if (sel === ':page') return '\n' + sc.root + ',' + sc.root + ' body{' + imp(b, true) + '}\n'; // az egész oldal (html + body)
+    if (/(^|[;\s])dark-vars\s*(;|$)/.test(b)) {
+      if (!dv) throw new Error('dark-vars: nincs :dark blokk, amiből a változók jönnének');
+      b = b.replace(/(^|[;\s])dark-vars\s*(;|$)/, (_m, a) => a + dv + ';');
+    }
     return '\n' + sel.replace(/\s*,\s*/g, ',').replace(/§/g, PRE) + '{' + imp(b, true) + '}\n';
   });
   body = body.replace(/\n\s*\n+/g, '\n').trim();
@@ -45,17 +77,20 @@ export function build(src) {
 const stripHead = css => css.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, '');
 
 // forrás -> a generátor melyik <style> blokkja
+const RSV = scope('vp-rsv'), O2 = scope('vp-o2');
+const read = f => readFileSync(join(HERE, f), 'utf8');
 const TARGETS = [
-  { src: 'vip-reserve.src.css', id: 'ca-dark-hu-vip-rsv', make: s => stripHead(build(s)).trim() },
+  { src: 'vip-reserve.src.css', id: 'ca-dark-hu-vip-rsv', make: s => stripHead(build(s, RSV)).trim() },
   { src: 'vip-o2.src.css', id: 'ca-dark-hu-vip-o2',
-    make: s => 'html[data-vip]:not(.vp-o2) #ca-vipp [data-o2]{display:none!important}\n' + stripHead(build(s)).split(ROOT).join('html[data-vip].ca-dark.vp-o2').trim() },
-  { src: 'vip-car.src.css', id: 'ca-dark-hu-vip-car', make: s => build(s).trim() },
+    make: s => 'html[data-vip]:not(.vp-o2) #ca-vipp [data-o2]{display:none!important}\n' + stripHead(build(s, O2)).trim() },
+  // az autóoldalak a vp-rsv alapra épülnek: a "dark-vars" itt a vip-reserve.src.css sötét változóit jelenti
+  { src: 'vip-car.src.css', id: 'ca-dark-hu-vip-car', make: s => stripHead(build(s, RSV, darkVars(read('vip-reserve.src.css')))).trim() },
 ];
 
 const check = process.argv.includes('--check');
 let gen = readFileSync(GEN, 'utf8'), changed = 0;
 for (const t of TARGETS) {
-  const css = t.make(readFileSync(join(HERE, t.src), 'utf8'));
+  const css = t.make(read(t.src));
   if (/[`\\]|\$\{/.test(css)) throw new Error(t.src + ': a stílusban nem lehet ` \\ vagy ${ (sablonszövegbe kerül)');
   const o = (css.match(/\{/g) || []).length, c = (css.match(/\}/g) || []).length;
   if (o !== c) throw new Error(t.src + ': a kapcsos zárójelek nem párosak (' + o + ' / ' + c + ')');

@@ -1,3 +1,11 @@
+/* ==========================================================================
+   CarAdvance VIP — autóoldalak (/vip/flotta/<slug>/), sötét és világos mód
+   A vip-reserve.src.css alapjára épül (vp-rsv osztály): a színváltozók onnan jönnek (:dark / :light).
+   A fejléckép és a fotónézegető világos módban is sötét: ott a "dark-vars" szó a sötét mód változóit adja.
+   ========================================================================== */
+/* ---- Mindig sötét részek: fejléckép (fotó), fotónézegető ---- */
+§.vp-carpage .vc-hero,§.vp-carpage .vc-lb{dark-vars; color:var(--vp-ink)}
+
 /* ---- Fejléckép ---- */
 §.vp-carpage .vc-hero{position:relative; display:flex; align-items:flex-end; min-height:max(min(76vh,780px,62vw),460px); margin-top:calc(0px - var(--navh,80px)); background:#0B0B0D; overflow:hidden}
 §.vp-carpage .vc-hero-media{position:absolute; inset:0}
@@ -51,7 +59,7 @@
 §.vp-carpage .vc-buy .vp-btn{width:100%; height:54px; margin:0; justify-content:center}
 §.vp-carpage .vc-contact{display:flex; gap:12px}
 §.vp-carpage .vc-contact a{flex:1; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border:1px solid var(--vp-line); color:var(--vp-ink); text-decoration:none; font-size:14px; font-weight:600}
-§.vp-carpage .vc-contact a:hover{background:rgba(232,235,240,.08)}
+§.vp-carpage .vc-contact a:hover{background:rgba(var(--vp-ink-rgb),.08)}
 §.vp-carpage .vc-note{margin:0; font-size:13px; line-height:1.5; color:var(--vp-mut)}
 
 /* ---- Galéria ---- */
@@ -66,7 +74,7 @@
 §.vp-carpage .vc-g-pl{position:absolute; left:50%; top:50%; display:flex; align-items:center; justify-content:center; width:64px; height:64px; margin:-32px 0 0 -32px; padding-left:3px; border:1px solid rgba(232,235,240,.7); border-radius:50%; background:rgba(11,11,13,.55); color:#fff; pointer-events:none; transition:background .3s}
 §.vp-carpage .vc-g-v:hover .vc-g-pl{background:rgba(11,11,13,.85)}
 §.vp-carpage .vc-backsec{padding-top:0}
-§.vp-carpage .vc-back{display:inline-block; padding:12px 0; color:var(--rsv-red-soft); font-size:15px; font-weight:700; text-decoration:none}
+§.vp-carpage .vc-back{display:inline-block; padding:12px 0; color:var(--vp-ink); font-size:15px; font-weight:700; text-decoration:none}
 
 /* ---- Fotónézegető ---- */
 §.vp-carpage .vc-lb{position:fixed; inset:0; z-index:9500; display:flex; flex-direction:column; background:#050507}
@@ -115,16 +123,18 @@
 §.vp-carpage .vc-lb-p,§.vp-carpage .vc-lb-nx{display:none}
 }
 
-/* ---- 2. változat (alapértelmezett; vp-o2r osztály): lekerekített formák és a design-változat címbetűje. Az 1. változatból (?look=1) érkezve ez a rész nem él. ---- */
-html[data-vip].ca-dark.vp-rsv.vp-o2r{--rsv-r:14px; --rsv-head:#F4F1EA; --vp-btn:#F4F1EA}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp .vp-btn{border-radius:999px; font-weight:600; letter-spacing:.01em}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp .vp-ey{font-size:12px; font-weight:600; letter-spacing:.28em}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-buy{border-radius:16px}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-g{border-radius:12px}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-contact a{border-radius:999px}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage h1{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:clamp(40px,5vw,72px); line-height:1.02; letter-spacing:-.01em}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage h2{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:clamp(28px,2.7vw,38px); line-height:1.08; letter-spacing:-.01em}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-prices b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:27px; letter-spacing:0}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-prices div:first-child b{font-size:40px}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-lb-top b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:24px; letter-spacing:0}
-html[data-vip].ca-dark.vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-hero-np b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; letter-spacing:.12em}
+/* ---- 2. változat (alapértelmezett; vp-o2r osztály): lekerekített formák és a design-változat címbetűje. Az 1. változatból (?look=1) érkezve ez a rész nem él. ----
+   A címsorok és a fő gomb színe sötét módban törtfehér (#F4F1EA) — a mindig sötét részeken (fejléckép, fotónézegető) világos módban is. */
+html[data-vip][data-vip].vp-rsv.vp-o2r{--rsv-r:14px}
+html[data-vip].ca-dark.vp-rsv.vp-o2r,html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-hero,html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-lb{--rsv-head:#F4F1EA; --vp-btn:#F4F1EA}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp .vp-btn{border-radius:999px; font-weight:600; letter-spacing:.01em}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp .vp-ey{font-size:12px; font-weight:600; letter-spacing:.28em}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-buy{border-radius:16px}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-g{border-radius:12px}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-contact a{border-radius:999px}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage h1{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:clamp(40px,5vw,72px); line-height:1.02; letter-spacing:-.01em}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage h2{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:clamp(28px,2.7vw,38px); line-height:1.08; letter-spacing:-.01em}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-prices b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:27px; letter-spacing:0}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-prices div:first-child b{font-size:40px}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-lb-top b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; font-size:24px; letter-spacing:0}
+html[data-vip][data-vip].vp-rsv.vp-o2r #ca-vipp.vp-carpage .vc-hero-np b{font-family:"Cormorant Garamond","Times New Roman",serif; font-weight:500; letter-spacing:.12em}

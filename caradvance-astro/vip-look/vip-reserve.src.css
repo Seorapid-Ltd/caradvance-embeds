@@ -1,17 +1,35 @@
 /* ==========================================================================
-   CarAdvance VIP — "Reserve" megjelenés (sötét mód)
+   CarAdvance VIP — "Reserve" megjelenés (1. változat) + az autóoldalak alapja
    A /vip/ oldal meglévő szerkezetére épül, csak megjelenést ír felül.
    Bekapcsolás: <html> elemre a "vp-rsv" osztály. Nélküle az oldal változatlan.
    Betűk: ugyanaz, mint az alap /vip/ oldalon (Plus Jakarta Sans, a címsorok 800-as
    vastagsággal) – ez a nézet csak az elrendezést, a formákat és a színeket írja felül.
-   Színek: fekete alap (#0B0B0D), fehér kiemelés piros helyett (#DDE1E7), fehér gombok.
+   Színek: változókból. Sötét mód (:dark): fekete alap (#0B0B0D), fehér kiemelés piros helyett, fehér gombok.
+   Világos mód (:light): meleg törtfehér alap, fehér kártyák, majdnem fekete címsorok és gombok.
+   Az autóoldalak (/vip/flotta/…) mindkét módban élnek. A /vip/?look=1 nézet csak sötétben készült el:
+   ott a kapcsoló szkript sötétre vált (a világos módját senki nem nézte át).
    ========================================================================== */
 :vars{
+  --rsv-r:2px
+}
+/* --vp-hi = a legerősebb kiemelés; --rsv-btn-h = a fő gomb színe rámutatáskor; --vp-ink-rgb = áttetsző vonalakhoz, rgba(var(…),.42) formában */
+:dark{
   --vp-bg:#0B0B0D; --vp-card:#121316; --vp-soft:#1A1B1F; --vp-line:rgba(232,235,240,.16);
   --vp-ink:#E8EBF0; --vp-mut:#A3ADBC; --vp-red:#DDE1E7; --vp-btn:#FFFFFF; --vp-btn-t:#0B0B0D;
-  --rsv-head:#E8EBF0; --rsv-r:2px
+  --rsv-head:#E8EBF0; --vp-hi:#FFFFFF; --rsv-btn-h:#DDE1E7; --vp-ink-rgb:232,235,240;
+  --rsv-ic-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8EBF0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --rsv-ic-chev-on:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --rsv-ic-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
 }
-:page{background-color:#0B0B0D}
+:light{
+  --vp-bg:#F6F4EF; --vp-card:#FFFFFF; --vp-soft:#EFECE5; --vp-line:rgba(22,23,27,.16);
+  --vp-ink:#16171B; --vp-mut:#565B66; --vp-red:#16171B; --vp-btn:#16171B; --vp-btn-t:#FFFFFF;
+  --rsv-head:#121317; --vp-hi:#000000; --rsv-btn-h:#000000; --vp-ink-rgb:22,23,27;
+  --rsv-ic-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316171B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --rsv-ic-chev-on:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --rsv-ic-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+}
+:page{background-color:var(--vp-bg)}
 
 /* ---- Általános: szélesség, gombok, címkék, címsorok ---- */
 §{font-variant-numeric:lining-nums}
@@ -19,9 +37,9 @@
 § .vp-btn{border-radius:var(--rsv-r)}
 § .vp-btn .cbx-sh{border-radius:var(--rsv-r)}
 § .vp-gold,§ .vp-hero .vp-gold{background:var(--vp-btn); border-color:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t); box-shadow:none}
-§ .vp-gold:hover,§ .vp-hero .vp-gold:hover{background:#DDE1E7; border-color:#DDE1E7}
-§ .vp-ghost{background:transparent; color:var(--vp-ink); border-color:rgba(232,235,240,.42)}
-§ .vp-ghost:hover{background:rgba(232,235,240,.08)}
+§ .vp-gold:hover,§ .vp-hero .vp-gold:hover{background:var(--rsv-btn-h); border-color:var(--rsv-btn-h)}
+§ .vp-ghost{background:transparent; color:var(--vp-ink); border-color:rgba(var(--vp-ink-rgb),.42)}
+§ .vp-ghost:hover{background:rgba(var(--vp-ink-rgb),.08)}
 § .vp-ey{color:var(--vp-mut); text-align:left}
 § .vp-ey::before{content:""; display:inline-block; width:28px; height:1px; margin-right:14px; vertical-align:middle; background:var(--vp-red)}
 § h2{margin-left:0; margin-right:0; color:var(--rsv-head); text-align:left}
@@ -35,7 +53,7 @@
 § .vp-steps{margin-top:22px}
 § .vp-howmore{margin-top:22px}
 § .vp-howmore a,§ .vp-faqmore a{color:var(--vp-red)}
-§ .vp-howmore a:hover,§ .vp-faqmore a:hover{color:#FFFFFF}
+§ .vp-howmore a:hover,§ .vp-faqmore a:hover{color:var(--vp-hi)}
 § .vp-howmore{justify-content:flex-start}
 § .vp-faqmore{text-align:left}
 
@@ -78,8 +96,8 @@
 § .vp-gi-av i{width:9px; height:9px}
 § .vp-gi-np b{font-weight:800; letter-spacing:-.02em; color:var(--rsv-head)}
 § .vp-gi-tx{position:relative; flex:1; display:flex; flex-direction:column; padding:18px 22px 18px}
-§ .vp-gi-tx::after{content:""; position:absolute; right:20px; top:14px; width:36px; height:36px; border:1px solid rgba(232,235,240,.42); border-radius:var(--rsv-r); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8EBF0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat; transition:background-color .2s,border-color .2s}
-§ .vp-gi:hover .vp-gi-tx::after{background-color:#FFFFFF; border-color:#FFFFFF; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E")}
+§ .vp-gi-tx::after{content:""; position:absolute; right:20px; top:14px; width:36px; height:36px; border:1px solid rgba(var(--vp-ink-rgb),.42); border-radius:var(--rsv-r); background:var(--rsv-ic-chev) center/18px no-repeat; transition:background-color .2s,border-color .2s}
+§ .vp-gi:hover .vp-gi-tx::after{background-color:var(--vp-hi); border-color:var(--vp-hi); background-image:var(--rsv-ic-chev-on)}
 § .vp-gi-ey,§ .vp-gi-btns{display:none}
 § .vp-gi h3{margin:0; padding:0 50px 0 0; border:0; font-size:20px; font-weight:800; line-height:1.2; letter-spacing:-.02em; text-wrap:balance; color:var(--rsv-head)}
 § .vp-gi-b,§ .vp-gi-m{display:inline}
@@ -89,8 +107,8 @@
 § .vp-gi-pr span{font-size:14px; font-weight:600; color:var(--vp-mut)}
 § .vp-gi-sp{margin:0; font-size:13.5px; letter-spacing:0; text-transform:none}
 § .vp-rsv-nav{display:flex; justify-content:flex-end; gap:12px; margin-top:18px}
-§ .vp-rsv-nav button{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; padding:0; border-radius:50%; background:transparent; color:var(--vp-ink); border:1px solid rgba(232,235,240,.42); cursor:pointer}
-§ .vp-rsv-nav button:hover{background:rgba(232,235,240,.08)}
+§ .vp-rsv-nav button{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; padding:0; border-radius:50%; background:transparent; color:var(--vp-ink); border:1px solid rgba(var(--vp-ink-rgb),.42); cursor:pointer}
+§ .vp-rsv-nav button:hover{background:rgba(var(--vp-ink-rgb),.08)}
 § .vp-rsv-nav button:disabled{opacity:.35; cursor:default; background:transparent}
 @media(min-width:1241px){
 § .vp-gi-row{flex-direction:row-reverse; align-items:baseline; justify-content:space-between; gap:14px}
@@ -121,9 +139,9 @@
 § .vp-prog li{border-top-width:2px}
 § .vp-prog li.on i{background:var(--vp-btn); border-color:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t)}
 § .vp-seg input:checked+span{background:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t); box-shadow:none}
-§ .vp-pc:has(input:checked)::after{background-color:var(--vp-btn); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+§ .vp-pc:has(input:checked)::after{background-color:var(--vp-btn); background-image:var(--rsv-ic-check)}
 § .vp-ok-ic{background:var(--vp-btn); color:var(--vp-btn-t); -webkit-text-fill-color:var(--vp-btn-t)}
-§ .vp-fl :is(input,select,textarea):focus{box-shadow:0 0 0 3px rgba(221,225,231,.14)}
+§ .vp-fl :is(input,select,textarea):focus{box-shadow:0 0 0 3px rgba(var(--vp-ink-rgb),.14)}
 § .vp-ck a{text-decoration:underline; text-underline-offset:3px}
 § .vp-tile:hover .vp-tarr,§ .vp-tile:focus-visible .vp-tarr{color:var(--vp-btn-t)}
 § .vp-pc{background:var(--vp-soft)}
@@ -132,7 +150,7 @@
 /* ---- Gyakori kérdések ---- */
 § .vp-faq{gap:0; border-top:1px solid var(--vp-line)}
 § .vp-faq details{background:none; border:0; border-bottom:1px solid var(--vp-line); border-radius:0}
-§ .vp-faq summary::after{background-color:var(--vp-red); background-image:linear-gradient(#0B0B0D,#0B0B0D),linear-gradient(#0B0B0D,#0B0B0D); box-shadow:none}
+§ .vp-faq summary::after{background-color:var(--vp-red); background-image:linear-gradient(var(--vp-btn-t),var(--vp-btn-t)),linear-gradient(var(--vp-btn-t),var(--vp-btn-t)); box-shadow:none}
 § .vp-faq summary{padding-left:0; padding-right:0; color:var(--rsv-head)}
 § .vp-faq details p{padding-left:0; padding-right:0}
 
