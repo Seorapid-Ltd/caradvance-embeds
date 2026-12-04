@@ -2,7 +2,7 @@
 // Csak dist/index.html és dist/_np/index.html. A tartalom változatlan — csak a megjelenés (concept-home.css).
 //   - a <html> ca-concept osztályt kap (?koncepcio=ki → a régi megjelenés, összehasonlításhoz)
 //   - DM Sans betű; a vip-font (Cormorant) címbetű itt kimarad
-//   - a koncepció sötét: választás nélkül a főoldal sötét (a kapcsolóval továbbra is válthat világosra — ott a régi megjelenés marad)
+//   - a koncepció csak sötét: a főoldal mindig sötét (a mentett világos választás itt nem érvényes; ?koncepcio=ki → a régi működés)
 // Idempotens; hiba esetén nem állítja meg a buildet.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +30,7 @@ try {
       h = h.replace(VIPFONT, '')
         .replace(/<script id="ca-concept-tog">[\s\S]*?<\/script>/, '')
         .replace(/<link rel="preconnect"[^>]*id="ca-concept-pc">|<link rel="stylesheet" id="ca-concept-(font|css)"[^>]*>/g, '');
-      h = h.replace('else if(document.documentElement.hasAttribute("data-vip"))t="dark"', 'else t="dark"');
+      h = h.replace('else if(document.documentElement.hasAttribute("data-vip"))t="dark"', 'else t="dark";if(!/[?&]koncepcio=ki/.test(location.search))t="dark"');
       h = h.replace(/<head>/i, (m) => m + TOG).replace('</head>', tags + '</head>');
       if (h !== h0) { fs.writeFileSync(f, h); n++; }
     }
