@@ -97,6 +97,21 @@ seeing the old one. For a start and end without a jump, use one still for the ca
 car page hero: the exact frame the hover preview starts on and the film ends on (the 296 GTS film
 ends on the frame its preview starts from).
 
+### A film in original quality that is over 25 MB
+
+The hosting takes at most 25 MiB per file. A larger film can still go up untouched: cut it into
+parts **without re-encoding**, at a hard cut of the film and on a keyframe, and list the parts as an
+array in `CAR_VIDEO` — the car page plays them back to back with no gap. The 296 GTS film (27.6 MB)
+is cut at its only hard cut, at 30 s:
+
+```
+ffmpeg -i film.mp4 -frames:v 720 -c copy -movflags +faststart 296-film-1.mp4
+ffmpeg -ss 30 -i film.mp4 -c copy -movflags +faststart 296-film-2.mp4
+```
+
+Check the result with `ffmpeg -i <file> -f framemd5 -`: the parts together must give the same
+frames as the source.
+
 ## Not done yet
 
 - `/vip/hogyan-mukodik/` and `/vip/gyakori-kerdesek/` are still in the earlier look.
