@@ -95,6 +95,8 @@
 § .vp-gi-ph{position:relative; aspect-ratio:5/3; width:100%; height:auto; min-height:0; margin:0; border-radius:0}
 § .vp-gi-ph img{border-radius:0; transition:transform .6s}
 § .vp-gi:hover .vp-gi-ph img{transform:scale(1.04)}
+/* ahol videóelőnézet van, a fotó nem nagyít rá: a ráúszó videó így pontosan a fotó helyén indul, nem ugrik */
+§ .vp-gi[data-pv]:hover .vp-gi-ph img{transform:none}
 § .vp-gi-av{left:12px; top:12px; padding:7px 12px; gap:8px; border-radius:999px; background:rgba(11,11,13,.74); color:var(--vp-ink); font-size:12px; font-weight:700; letter-spacing:0; text-transform:none}
 § .vp-gi-av i{width:8px; height:8px}
 § .vp-gi-np b{font-family:var(--o2-serif); font-weight:500; letter-spacing:.12em; color:var(--o2-head)}

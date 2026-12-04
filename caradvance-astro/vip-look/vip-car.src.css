@@ -13,7 +13,8 @@
 §.vp-carpage .vc-hero-btns{display:flex; flex-wrap:wrap; gap:12px}
 §.vp-carpage .vc-view,§.vp-carpage .vc-play{gap:10px; height:50px; padding:0 22px; background:rgba(11,11,13,.55); color:#fff; border-color:rgba(232,235,240,.55); font-size:14.5px}
 §.vp-carpage .vc-view:hover,§.vp-carpage .vc-play:hover{background:rgba(11,11,13,.8)}
-§.vp-carpage .vc-hero-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s}
+/* a videó kivágása pontosan egyezzen a fejlécképével (object-position), különben induláskor függőlegesen megugrik a kép */
+§.vp-carpage .vc-hero-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 70%; opacity:0; transition:opacity .8s}
 §.vp-carpage .vc-hero-video[hidden]{display:none}
 §.vp-carpage .vc-hero.vc-vid .vc-hero-video{opacity:1}
 §.vp-carpage .vc-play svg + svg{display:none}

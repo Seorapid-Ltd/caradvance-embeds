@@ -1499,6 +1499,8 @@ html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi{flex:0 0 calc((100% - 32px) / 3)!im
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-ph{position:relative!important;aspect-ratio:5/3!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;border-radius:0!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-ph img{border-radius:0!important;transition:transform .6s!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi:hover .vp-gi-ph img{transform:scale(1.04)!important}
+/* ahol videóelőnézet van, a fotó nem nagyít rá: a ráúszó videó így pontosan a fotó helyén indul, nem ugrik */
+html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi[data-pv]:hover .vp-gi-ph img{transform:none!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-av{left:12px!important;top:12px!important;padding:7px 12px!important;gap:8px!important;border-radius:999px!important;background:rgba(11,11,13,.74)!important;color:var(--vp-ink)!important;font-size:12px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-av i{width:8px!important;height:8px!important}
 html[data-vip].ca-dark.vp-o2 #ca-vipp .vp-gi-np b{font-family:var(--o2-serif)!important;font-weight:500!important;letter-spacing:.12em!important;color:var(--o2-head)!important}
@@ -1655,7 +1657,8 @@ html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-crumb a:hover{border-botto
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-btns{display:flex!important;flex-wrap:wrap!important;gap:12px!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-view,html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-play{gap:10px!important;height:50px!important;padding:0 22px!important;background:rgba(11,11,13,.55)!important;color:#fff!important;border-color:rgba(232,235,240,.55)!important;font-size:14.5px!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-view:hover,html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-play:hover{background:rgba(11,11,13,.8)!important}
-html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0!important;transition:opacity .8s!important}
+/* a videó kivágása pontosan egyezzen a fejlécképével (object-position), különben induláskor függőlegesen megugrik a kép */
+html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 70%!important;opacity:0!important;transition:opacity .8s!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero-video[hidden]{display:none!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-hero.vc-vid .vc-hero-video{opacity:1!important}
 html[data-vip].ca-dark.vp-rsv #ca-vipp.vp-carpage .vc-play svg + svg{display:none!important}
@@ -1769,7 +1772,7 @@ const VIP_CAR_JS = `<script id="ca-vip-car-js">(function(){var R=document.getEle
 // Bemutatóvideó (intro) autónként: az autóoldal fejlécképén indul (asztali gépen magától, némán; telefonon gombnyomásra),
 // a végén visszaáll a képre. Kulcs: a FLEET mappa-azonosítója. CAR_HERO: külön fejléckép az autóoldalra (ha nincs, az első fotó).
 const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro-2.mp4', '5680': '/vip/targa/targa-intro.mp4', '4946': '/vip/amggtr/amggtr-intro.mp4', '5706': '/vip/296/296-intro.mp4' };
-const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-wide.jpg', '5680': '/vip/targa/targa-wide.jpg', '4946': '/vip/amggtr/amggtr-wide.jpg', '5706': '/vip/296/296-wide.jpg' };
+const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-wide.jpg', '5680': '/vip/targa/targa-wide.jpg', '4946': '/vip/amggtr/amggtr-wide.jpg', '5706': '/vip/296/296-cover.jpg' };
 // Az autóoldal galériáját (és a fotónézegetőt) nyitó rövid videó autónként; poster: a csempén látszó állókép.
 const CAR_GAL_VIDEO = {
   '5569': { src: '/vip/sf90/sf90-lights.mp4', poster: '/vip/sf90/sf90-lights.jpg' },
