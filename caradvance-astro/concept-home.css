@@ -160,3 +160,7 @@ html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body footer.cafoot{padding-le
 html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .cc-faq-row{padding-left:0!important;padding-right:0!important}
 html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body #gyik .faq-list{max-width:none!important;margin-right:0!important}
 @media(max-width:720px){html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .cc-stat:nth-child(odd){padding-left:0!important}html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .cc-stat:nth-child(even){padding-right:0!important;padding-left:14px!important}html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .cc-sec{padding-top:46px!important;padding-bottom:46px!important}}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .ca-nav .brand{flex-shrink:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .ca-nav .menu{flex:1 1 auto!important;min-width:0!important;justify-content:center!important;margin:0!important}
+html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .ca-nav .navright{margin-left:auto!important;flex-shrink:0!important}
+@media(min-width:1001px){html.ca-concept.ca-dark:is(#cc,html):is(#cc2,html) body .ca-nav .navlink{padding-left:11px!important;padding-right:11px!important}}
