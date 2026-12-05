@@ -1516,7 +1516,6 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in>p{margin-top:auto!important}
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero .vp-ey{margin-bottom:12px!important}
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero h1{font-size:clamp(32px,9.4vw,40px)!important;margin-bottom:0!important}
 }
-/* telefonon a szöveg a fotó alatt áll: legyen levegő a fotó széle és a felirat között */
 /* ---- VIP flotta: lapozható sor, 3 lekerekített kártya (kattintásra az autó saját oldala) ---- */
 html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap{display:flex!important;flex-direction:column!important}
 html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap>.vp-ey,html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap>h2,html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap>p{align-self:center!important}
