@@ -108,6 +108,10 @@
 § .vp-hero-bg{background-image:url('/vip/812/812-night-hero-3.jpg'); background-position:50% 50%; background-color:#000}
 @media(min-width:701px){
 § .vp-hero-bg::after{background:linear-gradient(0deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 22%,rgba(11,11,13,0) 42%)}
+/* felirat és cím fent, az autó fölött; a bevezető és a gombok lent */
+§ .vp-hero{min-height:max(min(90vh,880px),640px); align-items:stretch; padding-top:clamp(100px,12vh,132px)}
+§ .vp-hero-in{display:flex; flex-direction:column; align-items:flex-start}
+§ .vp-hero-in>p{margin-top:auto}
 }
 @media(max-width:700px){
 § .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m2.jpg'); background-position:50% 50%}

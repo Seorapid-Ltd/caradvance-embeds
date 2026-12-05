@@ -1498,6 +1498,10 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{content:""!important;
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-3.jpg')!important;background-position:50% 50%!important;background-color:#000!important}
 @media(min-width:701px){
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{background:linear-gradient(0deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 22%,rgba(11,11,13,0) 42%)!important}
+/* felirat és cím fent, az autó fölött; a bevezető és a gombok lent */
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero{min-height:max(min(90vh,880px),640px)!important;align-items:stretch!important;padding-top:clamp(100px,12vh,132px)!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in>p{margin-top:auto!important}
 }
 @media(max-width:700px){
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m2.jpg')!important;background-position:50% 50%!important}
