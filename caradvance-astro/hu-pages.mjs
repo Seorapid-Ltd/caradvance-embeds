@@ -1507,12 +1507,16 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero h1{font-size:clamp(40px,4.4vw,6
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero .vp-ey{margin-bottom:14px!important}
 }
 @media(max-width:700px){
-html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m3.jpg')!important;background-position:50% 50%!important}
+/* telefonon is olyan, mint gépen: a kép a teljes nyitóblokk háttere, cím fent, autó középen, bevezető és gombok lent */
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero{display:flex!important;flex-direction:column!important;position:relative!important;min-height:max(min(100svh,860px),620px)!important;padding:104px 0 34px!important;background:#000!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{position:absolute!important;inset:0!important;aspect-ratio:auto!important;margin-top:0!important;background-image:url('/vip/812/812-night-hero-p1.jpg')!important;background-size:cover!important;background-position:50% 50%!important;background-color:#000!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;background:linear-gradient(0deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.45) 26%,rgba(11,11,13,0) 44%)!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in{flex:1!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding-top:0!important;background:transparent!important;position:relative!important;z-index:1!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in>p{margin-top:auto!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero .vp-ey{margin-bottom:12px!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero h1{font-size:clamp(32px,9.4vw,40px)!important;margin-bottom:0!important}
 }
 /* telefonon a szöveg a fotó alatt áll: legyen levegő a fotó széle és a felirat között */
-@media(max-width:700px){
-html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in{padding-top:28px!important}
-}
 /* ---- VIP flotta: lapozható sor, 3 lekerekített kártya (kattintásra az autó saját oldala) ---- */
 html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap{display:flex!important;flex-direction:column!important}
 html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap>.vp-ey,html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap>h2,html[data-vip][data-vip].vp-o2 #ca-vipp #flotta .vp-wrap>p{align-self:center!important}
