@@ -1502,6 +1502,9 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{background:linear-gra
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero{min-height:max(min(90vh,880px),640px)!important;align-items:stretch!important;padding-top:clamp(100px,12vh,132px)!important}
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in>p{margin-top:auto!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero{padding-top:clamp(124px,15vh,156px)!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero h1{font-size:clamp(40px,4.4vw,66px)!important;margin-bottom:0!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero .vp-ey{margin-bottom:14px!important}
 }
 @media(max-width:700px){
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m2.jpg')!important;background-position:50% 50%!important}
