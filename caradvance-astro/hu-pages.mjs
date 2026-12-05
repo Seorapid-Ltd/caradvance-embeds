@@ -1497,7 +1497,7 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{content:""!important;
    és a hu-pages.mjs-ben a .vp-hero-bg aria-label szövegét írd vissza („Fekete Porsche 911 GT3 RS a garázsban"). */
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero.jpg')!important;background-position:50% 50%!important;background-color:#000!important}
 @media(max-width:700px){
-html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m.jpg')!important;background-position:50% 50%!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m2.jpg')!important;background-position:50% 50%!important}
 }
 /* telefonon a szöveg a fotó alatt áll: legyen levegő a fotó széle és a felirat között */
 @media(max-width:700px){
