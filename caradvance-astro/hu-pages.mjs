@@ -456,7 +456,7 @@ const VIP = `<main id="ca-vipp" data-dm-skip="1">
   <a class="vp-back" href="/">← caradvance.hu</a>
 </div></header>
 <section class="vp-hero">
-  <div class="vp-hero-bg" role="img" aria-label="Fekete Porsche 911 GT3 RS a garázsban"></div>
+  <div class="vp-hero-bg" role="img" aria-label="Ferrari 812 GTS hátsó lámpái a sötétben"></div>
   <div class="vp-wrap vp-hero-in">
     <div class="vp-ey">Privát luxusautó-bérlés</div>
     <h1>Egy nap.<br><span class="vp-g">Egy élmény.</span></h1>
@@ -1492,6 +1492,12 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in{grid-template-columns:minmax
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-in>.vp-btns{grid-column:1!important;grid-row:auto!important;justify-content:flex-start!important;margin-top:24px!important}
 /* bal oldali sötétítés, hogy a feljebb kerülő szöveg a kép világos részein is olvasható maradjon */
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(11,11,13,.88) 0%,rgba(11,11,13,.62) 30%,rgba(11,11,13,0) 64%)!important}
+}
+/* IDEIGLENES PRÓBA (2026-12): Ferrari 812 GTS éjszakai kép a Porsche helyett. Visszaállítás: ezt a blokkot töröld,
+   és a hu-pages.mjs-ben a .vp-hero-bg aria-label szövegét írd vissza („Fekete Porsche 911 GT3 RS a garázsban"). */
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero.jpg')!important;background-position:50% 50%!important;background-color:#000!important}
+@media(max-width:700px){
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m.jpg')!important;background-position:50% 50%!important}
 }
 /* telefonon a szöveg a fotó alatt áll: legyen levegő a fotó széle és a felirat között */
 @media(max-width:700px){
