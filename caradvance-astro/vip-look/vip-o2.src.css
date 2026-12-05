@@ -105,9 +105,9 @@
 }
 /* IDEIGLENES PRÓBA (2026-12): Ferrari 812 GTS éjszakai kép a Porsche helyett. Visszaállítás: ezt a blokkot töröld,
    és a hu-pages.mjs-ben a .vp-hero-bg aria-label szövegét írd vissza („Fekete Porsche 911 GT3 RS a garázsban"). */
-§ .vp-hero-bg{background-image:url('/vip/812/812-night-hero-2.jpg'); background-position:50% 50%; background-color:#000}
+§ .vp-hero-bg{background-image:url('/vip/812/812-night-hero-3.jpg'); background-position:50% 50%; background-color:#000}
 @media(min-width:701px){
-§ .vp-hero-bg::after{background:linear-gradient(0deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.55) 28%,rgba(11,11,13,0) 55%)}
+§ .vp-hero-bg::after{background:linear-gradient(0deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 22%,rgba(11,11,13,0) 42%)}
 }
 @media(max-width:700px){
 § .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m2.jpg'); background-position:50% 50%}
