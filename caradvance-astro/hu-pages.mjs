@@ -216,7 +216,7 @@ const FLEET_HTML = FLEET.map(([name, cat, price, we, wk, specs, id, imgs]) => `<
   </article>`).join('\n  ');
 // VIP flotta: magazinos rács (vegyes méretek, éles sarkú fotók), kattintásra oldalról becsúszó részletes panel
 const PAD = n => String(n).padStart(2, '0');
-const GRID_ORDER = [0, 7, 1, 10, 6, 11, 4, 2, 12, 5, 9, 3, 13, 8, 14]; // látvány szerint vegyes sorrend
+const GRID_ORDER = [0, 7, 1, 10, 11, 6, 4, 2, 12, 5, 9, 3, 13, 8, 14]; // látvány szerint vegyes sorrend
 const GRID_SIZE = ['s7', 's5', 's4', 's4', 's4', 's5', 's7', 's4', 's4', 's4', 's6', 's6', 's4', 's4', 's4'];
 const SHORT = (cat, specs) => [cat, ...specs.filter(x => x !== 'Automata')].slice(0, 3).join(' · ');
 const AVTXT = id => AVAIL[id] ? 'Elérhető ' + AVAIL[id] : 'Azonnal elérhető';
