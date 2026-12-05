@@ -169,7 +169,7 @@ const FLEET = [ // [név, kategória, napidíj, hétvége, hét, adatok, mappa, 
   ['Ferrari Amalfi', 'Sportautó', 1541, 7081, 15411, ['Automata', 'Benzin'], '5599', ['IMG_8940.jpg', 'IMG_8934.jpg', 'IMG_8941.jpg', 'IMG_8936.jpg']],
   ['Ferrari Roma Spider', 'Cabrio', 1541, 4701, 9461, ['Automata', 'Benzin'], '5628', ['/vip/roma/roma-02.jpg', '/vip/roma/roma-03.jpg', '/vip/roma/roma-04.jpg', '/vip/roma/roma-05.jpg', '/vip/roma/roma-06.jpg', '/vip/roma/roma-07.jpg', '/vip/roma/roma-08.jpg', '/vip/roma/roma-09.jpg', '/vip/roma/roma-10.jpg', '/vip/roma/roma-11.jpg']],
   ['Porsche 911 Targa 4S', 'Sportautó', 1184, 3511, 6486, ['Automata', '480 LE', 'Összkerék'], '5680', ['/vip/targa/targa-01.jpg', '/vip/targa/targa-02.jpg', '/vip/targa/targa-03.jpg', '/vip/targa/targa-04.jpg', '/vip/targa/targa-05.jpg', '/vip/targa/targa-06.jpg']],
-  ['Porsche 911 Carrera GTS Cabriolet', 'Cabrio', 1184, 3209, 6486, ['Automata', '541 LE', '2 ülés'], '5532', ['1730194-2026.04.16.09.54.32-WP0ZZZ990TS239222_0.jpg']],
+  ['Porsche 911 Carrera GTS Cabriolet', 'Cabrio', 1184, 3209, 6486, ['Automata', '541 LE', '2 ülés'], '5532', ['/vip/gts/gts-01.jpg', '/vip/gts/gts-02.jpg', '/vip/gts/gts-03.jpg', '/vip/gts/gts-04.jpg', '/vip/gts/gts-05.jpg', '/vip/gts/gts-06.jpg', '/vip/gts/gts-07.jpg', '/vip/gts/gts-08.jpg', '/vip/gts/gts-09.jpg', '/vip/gts/gts-10.jpg', '/vip/gts/gts-11.jpg', '/vip/gts/gts-12.jpg', '/vip/gts/gts-13.jpg']],
   ['Bentley Continental GTC', 'Cabrio', 1131, 4701, 7081, ['Automata', '4 ülés'], '5541', ['Bentley_Continental_GTC_schwarz_front.jpg']],
   ['Mercedes-AMG GT R', 'Sportautó', 1070, 3273, 4701, ['Automata', '585 LE', '2 ülés'], '4946', ['1712986-2026.02.11.13.02.50-WMX1903791A018427_0.jpg', '1712986-2026.02.11.13.02.55-WMX1903791A018427_6.jpg', '1712986-2026.02.11.13.02.54-WMX1903791A018427_4.jpg', '1712986-2026.02.11.13.02.52-WMX1903791A018427_2.jpg']],
   ['BMW M3 Competition', 'Limuzin', 1070, 2678, 4701, ['Automata'], '5623', ['IMG_0364.jpg', 'IMG_0358.jpg', 'IMG_0368.jpg', 'IMG_0370.jpg']],
@@ -178,13 +178,13 @@ const FLEET = [ // [név, kategória, napidíj, hétvége, hét, adatok, mappa, 
   ['Mercedes S 350', 'Limuzin', 0, 0, 0, ['Automata'], '5589', ['/vip/s350/s350-01.jpg', '/vip/s350/s350-02.jpg', '/vip/s350/s350-03.jpg', '/vip/s350/s350-04.jpg', '/vip/s350/s350-05.jpg', '/vip/s350/s350-06.jpg', '/vip/s350/s350-07.jpg', '/vip/s350/s350-08.jpg', '/vip/s350/s350-09.jpg', '/vip/s350/s350-10.jpg', '/vip/s350/s350-11.jpg', '/vip/s350/s350-12.jpg', '/vip/s350/s350-13.jpg']],
 ];
 const AVAIL = { '5532': '2026. dec. 1-től', '4946': '2026. dec. 1-től', '1110': '2026. dec. 29-től', '4940': '2027. febr. 1-től' };
-const NOPHOTO = { '5532': 1 }; // a caradvance.de-n is hiányzik a fotója // a caradvance.de-n is hiányzik a fotója
+const NOPHOTO = {}; // ide kerül az autó mappa-azonosítója, ha nincs fotója
 // Borítókép autónként: flottakártya, a foglalás autóválasztója és az autóoldal telefonos fejléce ezt mutatja,
 // ha az első fotó ezekhez túl szűk kivágású (a teljes autó nem fér bele). Ha nincs megadva, az első fotó megy.
-const CAR_COVER = { '5538': '/vip/812/812-cover.jpg', '5680': '/vip/targa/targa-cover.jpg', '4946': '/vip/amggtr/amggtr-cover.jpg', '5706': '/vip/296/296-cover-2.jpg', '5628': '/vip/roma/roma-cover.jpg' };
+const CAR_COVER = { '5538': '/vip/812/812-cover.jpg', '5680': '/vip/targa/targa-cover.jpg', '4946': '/vip/amggtr/amggtr-cover.jpg', '5706': '/vip/296/296-cover-2.jpg', '5628': '/vip/roma/roma-cover.jpg', '5532': '/vip/gts/gts-cover.jpg' };
 const COVER = (id, imgs, w) => CAR_COVER[id] || IMG(id, imgs[0], w);
 // Rövid, néma videóelőnézet a flottakártyán (2. változat: rámutatásra / érintésre indul a fotó helyén). Ahol nincs, a kártya csak megnő.
-const CAR_PREVIEW = { '5569': '/vip/sf90/sf90-preview.mp4', '5538': '/vip/812/812-preview.mp4', '5680': '/vip/targa/targa-preview.mp4', '4946': '/vip/amggtr/amggtr-preview.mp4', '5706': '/vip/296/296-preview-2.mp4', '5628': '/vip/roma/roma-preview.mp4' };
+const CAR_PREVIEW = { '5569': '/vip/sf90/sf90-preview.mp4', '5538': '/vip/812/812-preview.mp4', '5680': '/vip/targa/targa-preview.mp4', '4946': '/vip/amggtr/amggtr-preview.mp4', '5706': '/vip/296/296-preview-2.mp4', '5628': '/vip/roma/roma-preview.mp4', '5532': '/vip/gts/gts-preview.mp4' };
 const eur = n => '€' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 const BRAND = n => n.split(/[ -]/)[0];
 // adatsorok a Romans-féle tiszta kártyához (címke: érték)
@@ -1824,8 +1824,8 @@ const VIP_CAR_JS = `<script id="ca-vip-car-js">(function(){var R=document.getEle
 // telefonon gombnyomásra, az állóképről), a végén visszaáll a képre. Kulcs: a FLEET mappa-azonosítója. CAR_HERO: külön fejléckép az autóoldalra (ha nincs, az első fotó).
 // Egy film több részből is állhat (tömb): a részek egymás után, megszakítás nélkül mennek le. Erre akkor van szükség, ha az eredeti,
 // újratömörítés nélküli fájl nagyobb 25 MB-nál (a tárhely fájlonkénti korlátja) — a vágás ilyenkor a film egy snittjénél legyen. Most egyik autó sem használja.
-const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro-2.mp4', '5680': '/vip/targa/targa-intro.mp4', '4946': '/vip/amggtr/amggtr-intro.mp4', '5706': '/vip/296/296-intro-2.mp4', '5628': '/vip/roma/roma-intro.mp4' };
-const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-wide.jpg', '5680': '/vip/targa/targa-wide.jpg', '4946': '/vip/amggtr/amggtr-wide.jpg', '5706': '/vip/296/296-cover-2.jpg', '5628': '/vip/roma/roma-cover.jpg' };
+const CAR_VIDEO = { '5569': '/vip/sf90/sf90-intro.mp4', '5538': '/vip/812/812-intro-2.mp4', '5680': '/vip/targa/targa-intro.mp4', '4946': '/vip/amggtr/amggtr-intro.mp4', '5706': '/vip/296/296-intro-2.mp4', '5628': '/vip/roma/roma-intro.mp4', '5532': '/vip/gts/gts-intro.mp4' };
+const CAR_HERO = { '5569': '/vip/sf90/sf90-hero.jpg', '5538': '/vip/812/812-wide.jpg', '5680': '/vip/targa/targa-wide.jpg', '4946': '/vip/amggtr/amggtr-wide.jpg', '5706': '/vip/296/296-cover-2.jpg', '5628': '/vip/roma/roma-cover.jpg', '5532': '/vip/gts/gts-cover.jpg' };
 // Az autóoldal galériáját (és a fotónézegetőt) nyitó rövid videó autónként; poster: a csempén látszó állókép.
 const CAR_GAL_VIDEO = {
   '5569': { src: '/vip/sf90/sf90-lights.mp4', poster: '/vip/sf90/sf90-lights.jpg' },
@@ -1834,6 +1834,7 @@ const CAR_GAL_VIDEO = {
   '4946': { src: '/vip/amggtr/amggtr-lights.mp4', poster: '/vip/amggtr/amggtr-lights.jpg' },
   '5706': { src: '/vip/296/296-lights.mp4', poster: '/vip/296/296-lights.jpg' },
   '5628': { src: '/vip/roma/roma-lights.mp4', poster: '/vip/roma/roma-lights.jpg' },
+  '5532': { src: '/vip/gts/gts-lights.mp4', poster: '/vip/gts/gts-lights.jpg' },
 };
 const CAR_ABOUT = (name, cat, price) => `${name}: ${cat === 'SUV' ? cat : cat.toLowerCase()} a CarAdvance VIP flottájából, napi, hétvégi vagy heti bérlésre. Minden bérlésben napi 200 km benne van${price ? ', az árak áfával értendők' : ''}. ${price ? 'A végleges árat' : 'Az árat'}, a kauciót és a feltételeket a személyes, írásos ajánlat tartalmazza; az autót a telephelyünkön vagy egy egyeztetett helyszínen veheted át.`;
 const CAR_PAGE = ix => {
