@@ -1495,7 +1495,7 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{content:""!important;
 }
 /* IDEIGLENES PRÓBA (2026-12): Ferrari 812 GTS éjszakai kép a Porsche helyett. Visszaállítás: ezt a blokkot töröld,
    és a hu-pages.mjs-ben a .vp-hero-bg aria-label szövegét írd vissza („Fekete Porsche 911 GT3 RS a garázsban"). */
-html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-3.jpg')!important;background-position:50% 50%!important;background-color:#000!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-4.jpg')!important;background-position:50% 50%!important;background-color:#000!important}
 @media(min-width:701px){
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg::after{background:linear-gradient(0deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 22%,rgba(11,11,13,0) 42%)!important}
 /* felirat és cím fent, az autó fölött; a bevezető és a gombok lent */
@@ -1507,7 +1507,7 @@ html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero h1{font-size:clamp(40px,4.4vw,6
 html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero .vp-ey{margin-bottom:14px!important}
 }
 @media(max-width:700px){
-html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m2.jpg')!important;background-position:50% 50%!important}
+html[data-vip][data-vip].vp-o2 #ca-vipp .vp-hero-bg{background-image:url('/vip/812/812-night-hero-m3.jpg')!important;background-position:50% 50%!important}
 }
 /* telefonon a szöveg a fotó alatt áll: legyen levegő a fotó széle és a felirat között */
 @media(max-width:700px){
